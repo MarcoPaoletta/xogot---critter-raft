@@ -3,7 +3,7 @@
 A cozy 3D physics game built for Xogot (Xogot x Letta Corporation, video 2 of the 6 month agreement). Stack round little animals onto a tiny log raft drifting down a river: every dock adds new passengers with their own shape and weight, the waves rock your wobbly tower, and the taller the tower that reaches the picnic at the end of the river, the bigger the feast. Nobody gets hurt: a critter that tips over just paddles back.
 
 - **Engine:** [Xogot for Mac](https://xogot.com/mac) (Godot 4.8), Mobile renderer, landscape, mouse and touch.
-- **Builder:** Gemini 4 Neon in Google Antigravity, driving Xogot for Mac through Xogot's `xo` command line in codemode.
+- **Builder:** Gemini 4 Neon through Google Antigravity, running as an external agent inside Xogot Chat (ACP), with the Xogot editor tools and Xogot's `xo` command line in codemode.
 - **Art:** free CC0 packs by Gobkit (animals and nature) and Tiny Treats (picnic). The raft, docks, river and water are made in the project.
 
 ## State

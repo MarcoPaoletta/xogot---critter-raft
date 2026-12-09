@@ -1,6 +1,6 @@
 # Critter Raft: Build GDD
 
-Xogot x Letta Corporation, video 2 of the 6 month agreement (Xogot for Mac). Gemini 4 Neon, running in Google Antigravity on the Mac, builds the whole game in Xogot for Mac through Xogot's `xo` command line in codemode, guided by Xogot's skill file for external agents.
+Xogot x Letta Corporation, video 2 of the 6 month agreement (Xogot for Mac). Gemini 4 Neon, running through Google Antigravity as an external agent inside Xogot Chat (ACP), builds the whole game in Xogot for Mac with the Xogot editor tools and Xogot's `xo` command line in codemode, guided by Xogot's skill file for external agents.
 
 > A cozy physics game: you stack round little animals onto a tiny log raft drifting down a river. Every dock adds new passengers with their own shape and weight, and the river rocks your wobbly tower, so each drop is a small balancing puzzle. Nobody gets hurt: a critter that tips over just paddles back, and the taller the tower that reaches the picnic at the end of the river, the bigger the feast.
 
@@ -25,7 +25,7 @@ Xogot x Letta Corporation, video 2 of the 6 month agreement (Xogot for Mac). Gem
 
 ## Hard rules for this build
 
-1. **Xogot for Mac only.** You work in Xogot for Mac with Xogot's own tooling: the `xo` command line in codemode, as documented by Xogot's skill file in `.agents/skills/xogot/SKILL.md`. No other editor bridge, MCP server or plugin. If the skill file and this GDD disagree about a command, the skill file wins for commands, this GDD wins for the game.
+1. **Xogot for Mac only.** You work inside Xogot Chat with Xogot's own tooling: the Xogot editor tools that Xogot exposes to you over ACP, and the `xo` command line in codemode, as documented by Xogot's skill file in `.agents/skills/xogot/SKILL.md`. No other editor bridge, MCP server or plugin. If the skill file and this GDD disagree about a command, the skill file wins for commands, this GDD wins for the game.
 2. **Never change the engine stamp after Xogot converts the project once.** The project is stamped `4.8` Mobile. Never open it in a desktop Godot.
 3. **No Kenney, anywhere:** no models, UI, audio or fonts from Kenney. Packs: the four CC0 packs in `docs/ASSETS.md`. Everything else is authored in this project from simple shapes and materials.
 4. **Every game element is its own saved scene with named, editable nodes**, and levels compose instances (Section 15). Marco must be able to select a dock, a rock or a critter in the editor and move it while recording. Runtime spawns instantiate saved scenes.
@@ -38,7 +38,7 @@ Xogot x Letta Corporation, video 2 of the 6 month agreement (Xogot for Mac). Gem
 | Piece | What |
 | :-- | :-- |
 | Engine | Xogot for Mac (Godot 4.8), Mobile renderer, landscape, 1920 x 1080 design size, `canvas_items` stretch with `expand`. Physics: Jolt Physics at 120 ticks per second with physics interpolation on (already in `project.godot`). If this Xogot build has no Jolt, switch to the default 3D physics, keep every rule of Section 5 and raise solver iterations to 16; log it. |
-| You | Gemini 4 Neon in Google Antigravity, project open in Xogot for Mac. Start with `xo doctor` and `xo list`, then follow the codemode workflow of the Xogot skill file. |
+| You | Gemini 4 Neon through Google Antigravity, running as an external agent inside Xogot Chat, with the project open in Xogot for Mac. Start by reading the open scene with the Xogot editor tools, then check `xo doctor` and `xo list` and follow the codemode workflow of the Xogot skill file. |
 | Game dev skill | `skills/game-dev/SKILL.md` and its references, especially `references/quick-gameplay/`, `references/xogot-xo/` (measured `xo` traps), `references/playtest-qa-gates/` and `references/game-optimization/`. It holds the quality bar. This GDD wins where they differ. |
 | Concepts | `Concepts/Critter Raft - 1 Gameplay.png` (sailing with the HUD), `Concepts/Critter Raft - 2 Rapids on iPad.png` (rapids, touch controls), `Concepts/Critter Raft - 3 Picnic Ending.png` (docking at the picnic, stars). They are AI illustrations of the target, not renders: match their mood, palette, camera and HUD layout, never their exact models. |
 | Assets | `docs/ASSETS.md`: the four packs, the 12 critters with scale, size, mass, collider and friction, the nature kit scale. |

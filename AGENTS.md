@@ -7,8 +7,8 @@ Read this whole file before you touch the project. It applies to every agent (An
 Critter Raft, a cozy 3D physics game: stack round little animals onto a log raft drifting down a river, lean against the waves, reach the picnic with the tallest tower you can. Xogot x Letta Corporation, video 2 of the 6 month agreement.
 
 - **Engine: Xogot for Mac (Godot 4.8), Mobile renderer, macOS.** The project is stamped `4.8` Mobile. If Xogot asks to convert it on the first open, accept once and never change the stamp again. Never open this project in a desktop Godot.
-- **Builder: Gemini 4 Neon in Google Antigravity** (the model named in Marco's kickoff line), driving Xogot for Mac through Xogot's `xo` command line in **codemode**, following Xogot's skill file for external agents in `.agents/skills/xogot/SKILL.md` (installed from Xogot for Mac, Settings, AI, External Agents; ignored by Git). Use only Xogot's own tools: no other editor bridge, MCP server or plugin.
-- **You open and reconnect Xogot yourself.** If no editor instance of this project shows in `xo list`, launch it with `xo` (for example `xo launch --editor <this folder>`, or what the skill file says) and poll until it answers. Never ask Marco to open the editor or to do a setup step.
+- **Builder: Gemini 4 Neon through Google Antigravity, running INSIDE Xogot Chat as an external agent** (Xogot starts `agy acp` and talks to it over the Agent Client Protocol). Marco types the kickoff in Xogot's chat. You use the **Xogot editor tools** that Xogot exposes to you (scene, nodes, Play, screenshots) and, from your shell, Xogot's `xo` command line in **codemode**, following Xogot's skill file in `.agents/skills/xogot/SKILL.md` (installed from Xogot for Mac, Editor Settings, AI, External agents; ignored by Git). Use only Xogot's own tools: no other editor bridge, MCP server or plugin.
+- **Xogot is already open: you run inside it.** If the editor tools stop answering, retry and diagnose with `xo doctor` and `xo list`. Never ask Marco to do a setup step.
 
 ## Read first, in this order
 
