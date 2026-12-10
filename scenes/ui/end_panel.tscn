@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://c00g4a33a330p"]
+
+[ext_resource type="Theme" uid="uid://j2g6w85gill4" path="res://assets/ui/critter_theme.tres" id="1_asxtq"]
+[ext_resource type="Script" uid="uid://bd5ql8w5hvgkd" path="res://scripts/ui/end_panel.gd" id="2_r83b7"]
+[ext_resource type="StyleBox" uid="uid://bwplryd077lu0" path="res://assets/ui/sb_cream_card.tres" id="3_graij"]
+[ext_resource type="Texture2D" uid="uid://d1vbgrit2fjd0" path="res://assets/ui/icons/star_empty.png" id="4_o5o1j"]
+[ext_resource type="StyleBox" uid="uid://mhr2oi617nv5" path="res://assets/ui/sb_stat_inset.tres" id="5_4l1y5"]
+[ext_resource type="Texture2D" uid="uid://d2xwcrsjvrpvy" path="res://assets/ui/icons/coin_stack.png" id="6_a06jj"]
+[ext_resource type="Texture2D" uid="uid://clissu5g7x84i" path="res://assets/ui/icons/ruler.png" id="7_0kuhg"]
+[ext_resource type="StyleBox" uid="uid://2d4d2sohql3a" path="res://assets/ui/sb_btn_green_n.tres" id="8_lc08x"]
+[ext_resource type="StyleBox" uid="uid://10j77d7fx07v" path="res://assets/ui/sb_btn_green_p.tres" id="9_i20bt"]
+[ext_resource type="StyleBox" uid="uid://de6ax3xmfxstb" path="res://assets/ui/sb_btn_green_h.tres" id="10_31he8"]
+
+[node name="EndPanel" type="Control" unique_id=676651784]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_asxtq")
+script = ExtResource("2_r83b7")
+
+[node name="TopCard" type="PanelContainer" parent="." unique_id=485209192]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -310.0
+offset_top = 38.0
+offset_right = 310.0
+offset_bottom = 346.0
+theme_override_styles/panel = ExtResource("3_graij")
+
+[node name="VBox" type="VBoxContainer" parent="TopCard" unique_id=1421518010]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="StarsRow" type="HBoxContainer" parent="TopCard/VBox" unique_id=577226364]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Star0" type="TextureRect" parent="TopCard/VBox/StarsRow" unique_id=1469592679]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 2
+texture = ExtResource("4_o5o1j")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star1" type="TextureRect" parent="TopCard/VBox/StarsRow" unique_id=1732599373]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = ExtResource("4_o5o1j")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="TopCard/VBox/StarsRow" unique_id=463358185]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 2
+texture = ExtResource("4_o5o1j")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatsRow" type="HBoxContainer" parent="TopCard/VBox" unique_id=956539337]
+layout_mode = 2
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="CritterStat" type="PanelContainer" parent="TopCard/VBox/StatsRow" unique_id=17819065]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("5_4l1y5")
+
+[node name="Row" type="HBoxContainer" parent="TopCard/VBox/StatsRow/CritterStat" unique_id=66888537]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Icon" type="TextureRect" parent="TopCard/VBox/StatsRow/CritterStat/Row" unique_id=2023834269]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+texture = ExtResource("6_a06jj")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="TopCard/VBox/StatsRow/CritterStat/Row" unique_id=541984102]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "12"
+
+[node name="HeightStat" type="PanelContainer" parent="TopCard/VBox/StatsRow" unique_id=1222834780]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("5_4l1y5")
+
+[node name="Row" type="HBoxContainer" parent="TopCard/VBox/StatsRow/HeightStat" unique_id=2076504863]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Icon" type="TextureRect" parent="TopCard/VBox/StatsRow/HeightStat/Row" unique_id=1461566340]
+custom_minimum_size = Vector2(66, 66)
+layout_mode = 2
+texture = ExtResource("7_0kuhg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="TopCard/VBox/StatsRow/HeightStat/Row" unique_id=1327872876]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "3.5m"
+
+[node name="ScoreLabel" type="Label" parent="TopCard/VBox" unique_id=1363125810]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Score  0"
+horizontal_alignment = 1
+
+[node name="PlayAgainBtn" type="Button" parent="." unique_id=307628734]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -390.0
+offset_top = -150.0
+offset_right = -36.0
+offset_bottom = -36.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 52
+theme_override_styles/normal = ExtResource("8_lc08x")
+theme_override_styles/pressed = ExtResource("9_i20bt")
+theme_override_styles/hover = ExtResource("10_31he8")
+text = "Play Again"
+
+[node name="TitleBtn" type="Button" parent="." unique_id=2116334710]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = -124.0
+offset_right = 270.0
+offset_bottom = -36.0
+theme_override_font_sizes/font_size = 40
+text = "Title"

@@ -103,6 +103,8 @@ ambient_energy = 0.72
 fog_color = Color(0.6627451, 0.8627451, 0.98039216, 1)
 fog_begin = 75
 fog_end = 195
+water_shallow_color = Color(0.29803923, 0.7921569, 0.78039217, 1)
+water_deep_color = Color(0.11764706, 0.56078434, 0.6392157, 1)
 
 [node name="Section2_PineBend" type="Node3D" parent="Sections" unique_id=2108979871]
 script = ExtResource("9_gq5oa")

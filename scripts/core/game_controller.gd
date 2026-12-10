@@ -346,6 +346,8 @@ func _on_dock_completed() -> void:
 
 
 func _begin_sailing() -> void:
+	if drop_controller != null:
+		drop_controller.stop_dock()
 	state = GameState.SAILING
 	_sail_accel_t = 0.0
 	_event_timer = 2.8
@@ -373,12 +375,15 @@ func _begin_docking_approach(next_dist: float) -> void:
 
 
 func _begin_picnic() -> void:
+	if drop_controller != null:
+		drop_controller.stop_dock()
 	state = GameState.PICNIC
 	if floater != null:
 		floater.moored = true
 		floater.lean_input = 0.0
 	current_speed = 0.0
 	_set_rapids_spray(false)
+	_recompute_tower_height_now()
 	_award_arrival_score()
 	var arriving_count: int = _count_on_raft()
 	var stars: int = 0
@@ -419,6 +424,17 @@ func _count_on_raft() -> int:
 		if is_instance_valid(c) and c.state == Critter.State.STACKED:
 			n += 1
 	return n
+
+
+func _recompute_tower_height_now() -> void:
+	if floater == null:
+		return
+	var deck_y: float = floater.get_deck_top_world_pos().y
+	var max_h: float = 0.0
+	for c in active_critters:
+		if is_instance_valid(c) and c.state == Critter.State.STACKED:
+			max_h = maxf(max_h, c.get_top_world_y() - deck_y)
+	tower_height = max_h
 
 
 func _apply_current_section_waves() -> void:

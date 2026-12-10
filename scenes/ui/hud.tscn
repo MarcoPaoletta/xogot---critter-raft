@@ -1,0 +1,270 @@
+[gd_scene format=3 uid="uid://xr3iqnrrufgo"]
+
+[ext_resource type="Theme" uid="uid://j2g6w85gill4" path="res://assets/ui/critter_theme.tres" id="1_erw67"]
+[ext_resource type="Script" uid="uid://b0m4gmsxq45ke" path="res://scripts/ui/hud.gd" id="2_gonto"]
+[ext_resource type="StyleBox" uid="uid://bay1ywe5wtars" path="res://assets/ui/sb_cream_pill.tres" id="3_cwdlq"]
+[ext_resource type="Texture2D" uid="uid://d2xwcrsjvrpvy" path="res://assets/ui/icons/coin_stack.png" id="4_o6xly"]
+[ext_resource type="StyleBox" uid="uid://dj3t51sfqv7u6" path="res://assets/ui/sb_btn_circle_n.tres" id="5_we3sy"]
+[ext_resource type="StyleBox" uid="uid://cxkktacnmaygg" path="res://assets/ui/sb_btn_circle_p.tres" id="6_65nxt"]
+[ext_resource type="StyleBox" uid="uid://smwo38c8cxhp" path="res://assets/ui/sb_btn_circle_h.tres" id="7_el1dq"]
+[ext_resource type="Texture2D" uid="uid://dibd8utpqieeo" path="res://assets/ui/icons/pause.png" id="8_gmc6u"]
+[ext_resource type="Script" uid="uid://dxsweyulff3ee" path="res://scripts/ui/river_progress_bar.gd" id="9_1e6lo"]
+[ext_resource type="Script" uid="uid://bsqj4u15rgls8" path="res://scripts/ui/balance_meter.gd" id="10_4mi7y"]
+[ext_resource type="StyleBox" uid="uid://doggvgk0cvfwv" path="res://assets/ui/sb_cream_circle.tres" id="11_pkwgd"]
+[ext_resource type="StyleBox" uid="uid://d1cqsd0egbfis" path="res://assets/ui/sb_hint_pill.tres" id="12_d5po8"]
+[ext_resource type="Texture2D" uid="uid://vt4ylssojopu" path="res://assets/ui/icons/rotate_left.png" id="13_7yoph"]
+[ext_resource type="Texture2D" uid="uid://cty5agfg2mhrw" path="res://assets/ui/icons/rotate_right.png" id="14_qmm8d"]
+
+[node name="HUD" type="Control" unique_id=1220236406]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_erw67")
+script = ExtResource("2_gonto")
+
+[node name="TopLeftCounter" type="PanelContainer" parent="." unique_id=1138278938]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 26.0
+offset_right = 292.0
+offset_bottom = 146.0
+theme_override_styles/panel = ExtResource("3_cwdlq")
+
+[node name="HBox" type="HBoxContainer" parent="TopLeftCounter" unique_id=1654434890]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="TopLeftCounter/HBox" unique_id=1659929178]
+custom_minimum_size = Vector2(82, 82)
+layout_mode = 2
+texture = ExtResource("4_o6xly")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CountLabel" type="Label" parent="TopLeftCounter/HBox" unique_id=1321926074]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3529412, 0.21960784, 0.12156863, 1)
+theme_override_font_sizes/font_size = 72
+text = "0"
+
+[node name="PauseBtn" type="Button" parent="." unique_id=1786378436]
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -38.0
+offset_top = 26.0
+offset_right = 38.0
+offset_bottom = 102.0
+theme_override_styles/normal = ExtResource("5_we3sy")
+theme_override_styles/pressed = ExtResource("6_65nxt")
+theme_override_styles/hover = ExtResource("7_el1dq")
+icon = ExtResource("8_gmc6u")
+icon_alignment = 1
+expand_icon = true
+
+[node name="RiverProgressBar" type="Control" parent="." unique_id=955335812]
+anchors_preset = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -692.0
+offset_top = 26.0
+offset_right = -32.0
+offset_bottom = 116.0
+mouse_filter = 2
+script = ExtResource("9_1e6lo")
+
+[node name="BalanceMeter" type="Control" parent="." unique_id=6845767]
+anchors_preset = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -206.0
+offset_right = 352.0
+offset_bottom = -26.0
+mouse_filter = 2
+script = ExtResource("10_4mi7y")
+
+[node name="NextBubbles" type="HBoxContainer" parent="." unique_id=673424117]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -255.0
+offset_top = -176.0
+offset_right = 255.0
+offset_bottom = -26.0
+mouse_filter = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Bubble0" type="PanelContainer" parent="NextBubbles" unique_id=774918829]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_pkwgd")
+
+[node name="Portrait" type="TextureRect" parent="NextBubbles/Bubble0" unique_id=858004931]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bubble1" type="PanelContainer" parent="NextBubbles" unique_id=32498443]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_pkwgd")
+
+[node name="Portrait" type="TextureRect" parent="NextBubbles/Bubble1" unique_id=1160193407]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bubble2" type="PanelContainer" parent="NextBubbles" unique_id=2020664303]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("11_pkwgd")
+
+[node name="Portrait" type="TextureRect" parent="NextBubbles/Bubble2" unique_id=1518013828]
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HintPanel" type="PanelContainer" parent="." unique_id=515080134]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -430.0
+offset_top = -252.0
+offset_right = 430.0
+offset_bottom = -190.0
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("12_d5po8")
+
+[node name="HintLabel" type="Label" parent="HintPanel" unique_id=1279099431]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3529412, 0.21960784, 0.12156863, 1)
+theme_override_font_sizes/font_size = 38
+text = "Drop critters on the raft. Q and E rotate."
+horizontal_alignment = 1
+
+[node name="TouchRotateBox" type="HBoxContainer" parent="." unique_id=174171317]
+visible = false
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -336.0
+offset_top = -168.0
+offset_right = -32.0
+offset_bottom = -28.0
+theme_override_constants/separation = 24
+
+[node name="RotateLeftBtn" type="Button" parent="TouchRotateBox" unique_id=103083684]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+theme_override_styles/normal = ExtResource("5_we3sy")
+theme_override_styles/pressed = ExtResource("6_65nxt")
+theme_override_styles/hover = ExtResource("7_el1dq")
+icon = ExtResource("13_7yoph")
+icon_alignment = 1
+expand_icon = true
+
+[node name="RotateRightBtn" type="Button" parent="TouchRotateBox" unique_id=405084090]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+theme_override_styles/normal = ExtResource("5_we3sy")
+theme_override_styles/pressed = ExtResource("6_65nxt")
+theme_override_styles/hover = ExtResource("7_el1dq")
+icon = ExtResource("14_qmm8d")
+icon_alignment = 1
+expand_icon = true
+
+[node name="ScorePops" type="Control" parent="." unique_id=1813736561]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Pop0" type="Label" parent="ScorePops" unique_id=27003507]
+visible = false
+custom_minimum_size = Vector2(360, 72)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_colors/font_outline_color = Color(0.2901961, 0.1764706, 0.08627451, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 56
+horizontal_alignment = 1
+
+[node name="Pop1" type="Label" parent="ScorePops" unique_id=229835097]
+visible = false
+custom_minimum_size = Vector2(360, 72)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_colors/font_outline_color = Color(0.2901961, 0.1764706, 0.08627451, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 56
+horizontal_alignment = 1
+
+[node name="Pop2" type="Label" parent="ScorePops" unique_id=1797105333]
+visible = false
+custom_minimum_size = Vector2(360, 72)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_colors/font_outline_color = Color(0.2901961, 0.1764706, 0.08627451, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 56
+horizontal_alignment = 1
+
+[node name="Pop3" type="Label" parent="ScorePops" unique_id=1873317790]
+visible = false
+custom_minimum_size = Vector2(360, 72)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_colors/font_outline_color = Color(0.2901961, 0.1764706, 0.08627451, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 56
+horizontal_alignment = 1
+
+[node name="Pop4" type="Label" parent="ScorePops" unique_id=359420966]
+visible = false
+custom_minimum_size = Vector2(360, 72)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_colors/font_outline_color = Color(0.2901961, 0.1764706, 0.08627451, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 56
+horizontal_alignment = 1
+
+[node name="Pop5" type="Label" parent="ScorePops" unique_id=691911425]
+visible = false
+custom_minimum_size = Vector2(360, 72)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_colors/font_outline_color = Color(0.2901961, 0.1764706, 0.08627451, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 56
+horizontal_alignment = 1

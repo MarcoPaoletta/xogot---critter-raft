@@ -4,4 +4,4 @@ All audio and font assets added during the Critter Raft build. Zero Kenney asset
 
 | Path | Type | Author | License | Source / Notes |
 | :-- | :-- | :-- | :-- | :-- |
-| *(populated as fonts and audio are added in Steps 10–11)* | | | | |
+| `assets/fonts/Fredoka.ttf` | Font | Milena Brandão / Hafontia | SIL Open Font License 1.1 (`assets/fonts/OFL.txt`) | [Google Fonts (GitHub)](https://github.com/google/fonts/tree/main/ofl/fredoka) |

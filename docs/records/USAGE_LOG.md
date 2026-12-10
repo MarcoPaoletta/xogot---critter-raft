@@ -45,3 +45,15 @@ PLAN LIMITS NOT READABLE by this tool and no reading given: stop before building
 | **All conversations** | 103 | 503,606 | 0 | 14,961,039 | 150,427 | 39,116 | | |
 
 First playable achieved: Dock 1 with 4 critters droppable, squash/dust/shadow/cast-off verified
+
+## step9_dressing
+Snapshot at 2026-12-10 03:31 UTC (00:31 -0300 local). Conversations counted from 2026-12-09T23:20:00-03:00.
+
+PLAN LIMITS NOT READABLE by this tool and no reading given: stop before building and ask Marco for a screenshot of the Antigravity model selector, Five Hour and Weekly Limit Remaining, then run again with --five-hour and --weekly.
+
+| Conversation | Generations | Input | Cache write | Cache read | Output (thinking incl.) | Thinking | Created | Last change |
+| :-- | --: | --: | --: | --: | --: | --: | :-- | :-- |
+| antigravity-cli cbee3dc9 | 142 | 905,159 | 0 | 28,459,458 | 208,683 | 51,618 | 2026-12-10 00:31 | 2026-12-10 00:31 |
+| **All conversations** | 142 | 905,159 | 0 | 28,459,458 | 208,683 | 51,618 | | |
+
+Steps 5-9 complete: T1-T8 passing, 4 dressed sections visually verified

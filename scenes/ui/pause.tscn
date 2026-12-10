@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://c63e4a0ub2dkm"]
+
+[ext_resource type="Theme" uid="uid://j2g6w85gill4" path="res://assets/ui/critter_theme.tres" id="1_eq7dk"]
+[ext_resource type="Script" uid="uid://divyuqnujc3si" path="res://scripts/ui/pause_menu.gd" id="2_arkwq"]
+[ext_resource type="StyleBox" uid="uid://bwplryd077lu0" path="res://assets/ui/sb_cream_card.tres" id="3_jq7is"]
+[ext_resource type="StyleBox" uid="uid://2d4d2sohql3a" path="res://assets/ui/sb_btn_green_n.tres" id="4_hi21p"]
+[ext_resource type="StyleBox" uid="uid://10j77d7fx07v" path="res://assets/ui/sb_btn_green_p.tres" id="5_caprb"]
+[ext_resource type="StyleBox" uid="uid://de6ax3xmfxstb" path="res://assets/ui/sb_btn_green_h.tres" id="6_fosa6"]
+
+[node name="PauseMenu" type="Control" unique_id=855052227]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_eq7dk")
+script = ExtResource("2_arkwq")
+
+[node name="Dimmer" type="ColorRect" parent="." unique_id=1820232806]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.14, 0.2, 0.45)
+
+[node name="Card" type="PanelContainer" parent="." unique_id=1207583744]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -290.0
+offset_right = 270.0
+offset_bottom = 290.0
+theme_override_styles/panel = ExtResource("3_jq7is")
+
+[node name="VBox" type="VBoxContainer" parent="Card" unique_id=2123472850]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Heading" type="Label" parent="Card/VBox" unique_id=214037070]
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeBtn" type="Button" parent="Card/VBox" unique_id=1396003953]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = ExtResource("4_hi21p")
+theme_override_styles/pressed = ExtResource("5_caprb")
+theme_override_styles/hover = ExtResource("6_fosa6")
+text = "Resume"
+
+[node name="RestartBtn" type="Button" parent="Card/VBox" unique_id=503971515]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Restart River"
+
+[node name="MusicRow" type="HBoxContainer" parent="Card/VBox" unique_id=1873443972]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Lbl" type="Label" parent="Card/VBox/MusicRow" unique_id=1395307214]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="Card/VBox/MusicRow" unique_id=2052822917]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="SfxRow" type="HBoxContainer" parent="Card/VBox" unique_id=690587852]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Lbl" type="Label" parent="Card/VBox/SfxRow" unique_id=1999803642]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "Effects"
+
+[node name="SfxSlider" type="HSlider" parent="Card/VBox/SfxRow" unique_id=798671391]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="MuteToggle" type="CheckButton" parent="Card/VBox" unique_id=2055082429]
+layout_mode = 2
+text = "Mute All Audio (M)"
+
+[node name="TitleBtn" type="Button" parent="Card/VBox" unique_id=494102435]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Back to Title"

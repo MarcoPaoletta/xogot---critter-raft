@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://dbb6inahrepe2"]
+
+[ext_resource type="Theme" uid="uid://j2g6w85gill4" path="res://assets/ui/critter_theme.tres" id="1_ckdpy"]
+[ext_resource type="Script" uid="uid://xpq8c0c753ke" path="res://scripts/ui/title_screen.gd" id="2_7m88i"]
+[ext_resource type="StyleBox" uid="uid://d1cqsd0egbfis" path="res://assets/ui/sb_hint_pill.tres" id="3_1almk"]
+[ext_resource type="StyleBox" uid="uid://2d4d2sohql3a" path="res://assets/ui/sb_btn_green_n.tres" id="4_xq7oa"]
+[ext_resource type="StyleBox" uid="uid://10j77d7fx07v" path="res://assets/ui/sb_btn_green_p.tres" id="5_u6xm4"]
+[ext_resource type="StyleBox" uid="uid://de6ax3xmfxstb" path="res://assets/ui/sb_btn_green_h.tres" id="6_qtduq"]
+[ext_resource type="StyleBox" uid="uid://dj3t51sfqv7u6" path="res://assets/ui/sb_btn_circle_n.tres" id="7_aogo0"]
+[ext_resource type="StyleBox" uid="uid://cxkktacnmaygg" path="res://assets/ui/sb_btn_circle_p.tres" id="8_857rl"]
+[ext_resource type="StyleBox" uid="uid://smwo38c8cxhp" path="res://assets/ui/sb_btn_circle_h.tres" id="9_vp3px"]
+[ext_resource type="Texture2D" uid="uid://ekhlc6lg7ba3" path="res://assets/ui/icons/gear.png" id="10_33tnq"]
+
+[node name="TitleScreen" type="Control" unique_id=57648346]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_ckdpy")
+script = ExtResource("2_7m88i")
+
+[node name="CenterVBox" type="VBoxContainer" parent="." unique_id=930384748]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.14
+anchor_right = 0.5
+anchor_bottom = 0.86
+offset_left = -480.0
+offset_right = 480.0
+offset_bottom = 40.0
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="LogoRow" type="HBoxContainer" parent="CenterVBox" unique_id=438640193]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="L0" type="Label" parent="CenterVBox/LogoRow" unique_id=113509355]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96862745, 0.8784314, 1)
+theme_override_colors/font_outline_color = Color(0.3529412, 0.21176471, 0.10980392, 1)
+theme_override_constants/outline_size = 18
+theme_override_font_sizes/font_size = 118
+text = "C"
+
+[node name="L1" type="Label" parent="CenterVBox/LogoRow" unique_id=1994688887]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8980392, 0.49803922, 1)
+theme_override_colors/font_outline_color = Color(0.3529412, 0.21176471, 0.10980392, 1)
+theme_override_constants/outline_size = 18
+theme_override_font_sizes/font_size = 118
+text = "r"
+
+[node name="L2" type="Label" parent="CenterVBox/LogoRow" unique_id=609165496]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7176471, 0.3019608, 1)
+theme_override_colors/font_outline_color = Color(0.3529412, 0.21176471, 0.10980392, 1)
+theme_override_constants/outline_size = 18
+theme_override_font_sizes/font_size = 118
+text = "i"
+
+[node name="L3" type="Label" parent="CenterVBox/LogoRow" unique_id=1231344783]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.5411765, 0.39607844, 1)
+theme_override_colors/font_outline_color = Color(0.3529412, 0.21176471, 0.10980392, 1)
+theme_override_constants/outline_size = 18
+theme_override_font_sizes/font_size = 118
+text = "t"
+
+[node name="L4" type="Label" parent="CenterVBox/LogoRow" unique_id=191294244]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.64705884, 0.9098039, 0.5294118, 1)
+theme_override_colors/font_outline_color = Color(0.3529412, 0.21176471, 0.10980392, 1)
+theme_override_constants/outline_size = 18
+theme_override_font_sizes/font_size = 118
+text = "t"
+
+[node name="L5" type="Label" parent="CenterVBox/LogoRow" unique_id=883988811]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5019608, 0.87058824, 0.91764706, 1)
+theme_override_colors/font_outline_color = Color(0.3529412, 0.21176471, 0.10980392, 1)
+theme_override_constants/outline_size = 18
+theme_override_font_sizes/font_size = 118
+text = "e"
+
+[node name="L6" type="Label" parent="CenterVBox/LogoRow" unique_id=1485809514]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96862745, 0.8784314, 1)
+theme_override_colors/font_outline_color = Color(0.3529412, 0.21176471, 0.10980392, 1)
+theme_override_constants/outline_size = 18
+theme_override_font_sizes/font_size = 118
+text = "r"
+
+[node name="L7" type="Label" parent="CenterVBox/LogoRow" unique_id=600883480]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96862745, 0.8784314, 1)
+theme_override_colors/font_outline_color = Color(0.3529412, 0.21176471, 0.10980392, 1)
+theme_override_constants/outline_size = 18
+theme_override_font_sizes/font_size = 118
+text = "   "
+
+[node name="L8" type="Label" parent="CenterVBox/LogoRow" unique_id=1137349577]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8980392, 0.49803922, 1)
+theme_override_colors/font_outline_color = Color(0.3529412, 0.21176471, 0.10980392, 1)
+theme_override_constants/outline_size = 18
+theme_override_font_sizes/font_size = 118
+text = "R"
+
+[node name="L9" type="Label" parent="CenterVBox/LogoRow" unique_id=699530667]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.61960787, 0.5019608, 1)
+theme_override_colors/font_outline_color = Color(0.3529412, 0.21176471, 0.10980392, 1)
+theme_override_constants/outline_size = 18
+theme_override_font_sizes/font_size = 118
+text = "a"
+
+[node name="L10" type="Label" parent="CenterVBox/LogoRow" unique_id=748547727]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5019608, 0.87058824, 0.91764706, 1)
+theme_override_colors/font_outline_color = Color(0.3529412, 0.21176471, 0.10980392, 1)
+theme_override_constants/outline_size = 18
+theme_override_font_sizes/font_size = 118
+text = "f"
+
+[node name="L11" type="Label" parent="CenterVBox/LogoRow" unique_id=184390087]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.64705884, 0.9098039, 0.5294118, 1)
+theme_override_colors/font_outline_color = Color(0.3529412, 0.21176471, 0.10980392, 1)
+theme_override_constants/outline_size = 18
+theme_override_font_sizes/font_size = 118
+text = "t"
+
+[node name="CreditWrap" type="CenterContainer" parent="CenterVBox" unique_id=301696705]
+layout_mode = 2
+
+[node name="CreditPill" type="PanelContainer" parent="CenterVBox/CreditWrap" unique_id=1736442197]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_1almk")
+
+[node name="CreditLabel" type="Label" parent="CenterVBox/CreditWrap/CreditPill" unique_id=1058973382]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Built by Gemini 4 Neon"
+
+[node name="Spacer" type="Control" parent="CenterVBox" unique_id=1262942769]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+
+[node name="BtnRow" type="HBoxContainer" parent="CenterVBox" unique_id=1238207884]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="PlayBtn" type="Button" parent="CenterVBox/BtnRow" unique_id=1364337733]
+custom_minimum_size = Vector2(380, 120)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9764706, 0.8784314, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = ExtResource("4_xq7oa")
+theme_override_styles/pressed = ExtResource("5_u6xm4")
+theme_override_styles/hover = ExtResource("6_qtduq")
+text = "PLAY"
+
+[node name="SettingsBtn" type="Button" parent="CenterVBox/BtnRow" unique_id=1894134656]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+theme_override_styles/normal = ExtResource("7_aogo0")
+theme_override_styles/pressed = ExtResource("8_857rl")
+theme_override_styles/hover = ExtResource("9_vp3px")
+icon = ExtResource("10_33tnq")
+icon_alignment = 1
+expand_icon = true
