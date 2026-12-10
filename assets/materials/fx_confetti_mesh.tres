@@ -1,0 +1,10 @@
+[gd_resource type="QuadMesh" format=3 uid="uid://0e1n3onv633m"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r6r38"]
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[resource]
+material = SubResource("StandardMaterial3D_r6r38")
+size = Vector2(0.16, 0.1)

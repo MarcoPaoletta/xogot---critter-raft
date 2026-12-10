@@ -1,0 +1,962 @@
+class_name GameController
+extends Node
+## Main coordinator for Critter Raft.
+## Wires RiverWorld, Raft/RaftFloater, DropController, CameraRig, FxPool, Picnic, Audio, and UI
+## without constructing world geometry in code.
+
+signal state_changed(new_state: int)
+signal score_updated(score: int, on_raft: int, height_m: float)
+signal score_pop_requested(text: String, world_pos: Vector3, is_splash: bool)
+signal benchmark_finished(summary: Dictionary)
+
+enum GameState {
+	TITLE,
+	DOCKING,
+	DROPPING,
+	SAILING,
+	PICNIC,
+}
+
+const DOCK_DISTANCES := [0.0, 115.0, 240.0, 355.0]
+const PICNIC_DISTANCE := 475.0
+const DOCK_QUEUES := [
+	["hippo", "corgi", "goat", "duck"],
+	["rhino", "red_panda", "owl"],
+	["boar", "seal", "rat"],
+	["whale", "bee"],
+]
+
+@export var auto_start_gameplay: bool = false
+
+var state: GameState = GameState.TITLE
+var river_distance: float = 0.0
+var current_dock_idx: int = 0
+var current_speed: float = 0.0
+var score: int = 0
+var tower_height: float = 0.0
+var god_mode: bool = false
+var show_com_dot_override: bool = false
+var touch_mode_detected: bool = false
+
+var active_critters: Array[Critter] = []
+var swimmers: Array[Critter] = []
+
+var river_world: RiverWorld = null
+var raft: AnimatableBody3D = null
+var floater: RaftFloater = null
+var drop_controller: DropController = null
+var camera_rig: CameraRig = null
+var fx_pool: FxPool = null
+var critters_container: Node3D = null
+var picnic_area: Node = null
+var audio_ctrl: Node = null
+var hud_ui: Node = null
+var title_ui: Node = null
+var pause_ui: Node = null
+var end_panel: Node = null
+var presenter_panel: Node = null
+var fade_rect: ColorRect = null
+var raft_spray_left: GPUParticles3D = null
+var raft_spray_right: GPUParticles3D = null
+
+var _prev_yaw: float = 0.0
+var _sail_accel_t: float = 0.0
+var _dock_decel_t: float = 0.0
+var _dock_start_dist: float = 0.0
+var _dock_target_dist: float = 0.0
+var _dock_start_speed: float = 0.0
+var _worried_red_timer: float = 0.0
+var _creak_cooldown: float = 0.0
+var _mouse_lean: float = 0.0
+var _touch_lean: float = 0.0
+var _touch_lean_active: bool = false
+var _touch_lean_start_x: float = 0.0
+var _touch_count: int = 0
+var _three_finger_cooldown: float = 0.0
+var _paused: bool = false
+
+# Section events
+var _event_timer: float = 0.0
+var _events_fired: int = 0
+var _rapid_sign: float = 1.0
+var _telegraph_pending: bool = false
+var _telegraph_countdown: float = 0.0
+var _telegraph_is_swell: bool = false
+
+# Benchmark state
+var _bench_active: bool = false
+var _bench_pass: int = 0
+var _bench_samples_ms: Array[float] = []
+var _bench_draw_calls: Array[int] = []
+var _bench_triangles: Array[int] = []
+var _bench_stage: String = ""
+
+
+func _ready() -> void:
+	var root: Node = get_parent()
+	river_world = root.get_node_or_null("RiverWorld") as RiverWorld
+	raft = root.get_node_or_null("Raft") as AnimatableBody3D
+	if raft != null:
+		floater = raft.get_node_or_null("RaftFloater") as RaftFloater
+		var sp_l: Node = raft.get_node_or_null("SprayLeft/Particles")
+		if sp_l is GPUParticles3D: raft_spray_left = sp_l as GPUParticles3D
+		var sp_r: Node = raft.get_node_or_null("SprayRight/Particles")
+		if sp_r is GPUParticles3D: raft_spray_right = sp_r as GPUParticles3D
+	drop_controller = root.get_node_or_null("DropController") as DropController
+	camera_rig = root.get_node_or_null("CameraRig") as CameraRig
+	fx_pool = root.get_node_or_null("FxPool") as FxPool
+	critters_container = root.get_node_or_null("Critters") as Node3D
+	picnic_area = root.get_node_or_null("RiverWorld/PicnicArea")
+	audio_ctrl = root.get_node_or_null("AudioController")
+	hud_ui = root.get_node_or_null("UILayer/HUD")
+	title_ui = root.get_node_or_null("UILayer/TitleScreen")
+	pause_ui = root.get_node_or_null("UILayer/PauseMenu")
+	end_panel = root.get_node_or_null("UILayer/EndPanel")
+	presenter_panel = root.get_node_or_null("UILayer/PresenterPanel")
+	fade_rect = root.get_node_or_null("UILayer/ScreenFade") as ColorRect
+
+	if drop_controller != null:
+		drop_controller.raft = raft
+		drop_controller.camera = camera_rig.get_camera() if camera_rig != null else null
+		drop_controller.critters_container = critters_container
+		drop_controller.fx_pool = fx_pool
+		if not drop_controller.critter_dropped.is_connected(_on_critter_dropped):
+			drop_controller.critter_dropped.connect(_on_critter_dropped)
+		if not drop_controller.critter_landed.is_connected(_on_critter_landed):
+			drop_controller.critter_landed.connect(_on_critter_landed)
+		if not drop_controller.queue_changed.is_connected(_on_queue_changed):
+			drop_controller.queue_changed.connect(_on_queue_changed)
+		if not drop_controller.dock_completed.is_connected(_on_dock_completed):
+			drop_controller.dock_completed.connect(_on_dock_completed)
+
+	_wire_ui_signals()
+	_warm_up_and_boot()
+
+
+func _wire_ui_signals() -> void:
+	if title_ui != null:
+		if title_ui.has_signal("play_pressed") and not title_ui.is_connected("play_pressed", start_new_run):
+			title_ui.connect("play_pressed", start_new_run)
+		if title_ui.has_signal("settings_pressed") and not title_ui.is_connected("settings_pressed", toggle_pause_menu):
+			title_ui.connect("settings_pressed", toggle_pause_menu)
+	if pause_ui != null:
+		if pause_ui.has_signal("resume_pressed"):
+			pause_ui.connect("resume_pressed", func() -> void: set_paused(false))
+		if pause_ui.has_signal("restart_pressed"):
+			pause_ui.connect("restart_pressed", func() -> void: set_paused(false); start_new_run())
+		if pause_ui.has_signal("title_pressed"):
+			pause_ui.connect("title_pressed", func() -> void: set_paused(false); return_to_title())
+	if end_panel != null:
+		if end_panel.has_signal("play_again_pressed"):
+			end_panel.connect("play_again_pressed", start_new_run)
+		if end_panel.has_signal("title_pressed"):
+			end_panel.connect("title_pressed", return_to_title)
+	if hud_ui != null:
+		if hud_ui.has_signal("rotate_pressed"):
+			hud_ui.connect("rotate_pressed", func(dir: int) -> void:
+				if drop_controller != null:
+					drop_controller.rotate_held(dir)
+					_play_sfx("ui_click")
+			)
+		if hud_ui.has_signal("pause_pressed"):
+			hud_ui.connect("pause_pressed", toggle_pause_menu)
+	if presenter_panel != null and presenter_panel.has_method("bind_controller"):
+		presenter_panel.call("bind_controller", self)
+
+
+func _warm_up_and_boot() -> void:
+	if fade_rect != null:
+		fade_rect.visible = true
+		fade_rect.modulate.a = 1.0
+	if fx_pool != null:
+		fx_pool.warm_up()
+	_position_raft_at(0.0, true)
+	if title_ui == null or auto_start_gameplay:
+		_enter_gameplay_direct()
+	else:
+		_enter_title_state()
+	if fade_rect != null:
+		var tw: Tween = create_tween()
+		tw.tween_property(fade_rect, "modulate:a", 0.0, 0.35).set_trans(Tween.TRANS_SINE)
+		tw.tween_callback(func() -> void: fade_rect.visible = false)
+
+
+func _enter_title_state() -> void:
+	_clear_all_critters()
+	state = GameState.TITLE
+	_bench_active = false
+	river_distance = 0.0
+	current_dock_idx = 0
+	score = 0
+	tower_height = 0.0
+	_position_raft_at(0.0, true)
+	if river_world != null and not river_world.sections.is_empty():
+		river_world.apply_section_immediate(river_world.sections[0])
+	if camera_rig != null:
+		camera_rig.set_mode(CameraRig.Mode.TITLE)
+		var pose: Dictionary = river_world.sample_path(0.0) if river_world != null else {"position": Vector3.ZERO, "yaw": 0.0}
+		camera_rig.snap_to(pose["position"], float(pose["yaw"]), 0.0)
+	if hud_ui != null: hud_ui.visible = false
+	if pause_ui != null: pause_ui.visible = false
+	if end_panel != null: end_panel.visible = false
+	if title_ui != null:
+		title_ui.visible = true
+		if title_ui.has_method("show_animated"):
+			title_ui.call("show_animated")
+	if picnic_area != null and picnic_area.has_method("reset_picnic"):
+		picnic_area.call("reset_picnic")
+	if audio_ctrl != null and audio_ctrl.has_method("play_river_music"):
+		audio_ctrl.call("play_river_music")
+	state_changed.emit(state)
+
+
+func return_to_title() -> void:
+	_fade_transition(func() -> void: _enter_title_state())
+
+
+func start_new_run() -> void:
+	_fade_transition(func() -> void: _enter_gameplay_direct())
+
+
+func _enter_gameplay_direct() -> void:
+	_clear_all_critters()
+	score = 0
+	tower_height = 0.0
+	river_distance = 0.0
+	current_dock_idx = 0
+	current_speed = 0.0
+	_worried_red_timer = 0.0
+	_mouse_lean = 0.0
+	_touch_lean = 0.0
+	_position_raft_at(0.0, true)
+	if river_world != null and not river_world.sections.is_empty():
+		river_world.apply_section_immediate(river_world.sections[0])
+	if picnic_area != null and picnic_area.has_method("reset_picnic"):
+		picnic_area.call("reset_picnic")
+	if title_ui != null: title_ui.visible = false
+	if pause_ui != null: pause_ui.visible = false
+	if end_panel != null: end_panel.visible = false
+	if hud_ui != null:
+		hud_ui.visible = true
+		if hud_ui.has_method("reset_hud"):
+			hud_ui.call("reset_hud", touch_mode_detected)
+	if drop_controller != null:
+		drop_controller.drop_count_total = 0
+	if audio_ctrl != null and audio_ctrl.has_method("play_river_music"):
+		audio_ctrl.call("play_river_music")
+	_begin_dock(0)
+
+
+func _fade_transition(mid_callback: Callable) -> void:
+	if fade_rect == null:
+		mid_callback.call()
+		return
+	fade_rect.visible = true
+	var tw: Tween = create_tween()
+	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	tw.tween_property(fade_rect, "modulate:a", 1.0, 0.22).set_trans(Tween.TRANS_SINE)
+	tw.tween_callback(mid_callback)
+	tw.tween_property(fade_rect, "modulate:a", 0.0, 0.35).set_trans(Tween.TRANS_SINE)
+	tw.tween_callback(func() -> void: fade_rect.visible = false)
+
+
+func _clear_all_critters() -> void:
+	if drop_controller != null:
+		drop_controller.stop_dock()
+		drop_controller.clear_queue()
+		drop_controller.stacked_critters.clear()
+	for c in active_critters:
+		if is_instance_valid(c):
+			c.queue_free()
+	active_critters.clear()
+	for s in swimmers:
+		if is_instance_valid(s):
+			s.queue_free()
+	swimmers.clear()
+	if critters_container != null:
+		for ch in critters_container.get_children():
+			ch.queue_free()
+
+
+func _position_raft_at(dist: float, reset_floater: bool = false) -> void:
+	river_distance = dist
+	var pose: Dictionary = river_world.sample_path(dist) if river_world != null else {"position": Vector3.ZERO, "yaw": 0.0}
+	var pos: Vector3 = pose["position"]
+	var yaw: float = float(pose["yaw"])
+	_prev_yaw = yaw
+	if floater != null:
+		if reset_floater:
+			floater.reset_state(pos, yaw)
+			floater.moored = true
+		else:
+			floater.set_pose_from_path(pos, yaw, current_speed, 0.0)
+
+
+func _begin_dock(dock_idx: int) -> void:
+	current_dock_idx = dock_idx
+	state = GameState.DROPPING
+	if floater != null:
+		floater.moored = true
+		floater.lean_input = 0.0
+	current_speed = 0.0
+	_set_rapids_spray(false)
+
+	var dock: RiverDock = river_world.get_dock(dock_idx) if river_world != null else null
+	if dock != null:
+		dock.set_moored_rope(true)
+		river_distance = dock.river_distance
+		_position_raft_at(river_distance, false)
+
+	# Award dock arrival score on Docks 2, 3, 4 (GDD Section 10)
+	if dock_idx > 0:
+		_award_arrival_score()
+		_play_sfx("dock_bell")
+
+	if camera_rig != null:
+		camera_rig.set_mode(CameraRig.Mode.DOCKED)
+		var pose: Dictionary = river_world.sample_path(river_distance) if river_world != null else {"position": Vector3.ZERO, "yaw": 0.0}
+		if dock_idx == 0:
+			camera_rig.snap_to(pose["position"], float(pose["yaw"]), tower_height)
+		else:
+			camera_rig.target_pos = pose["position"]
+			camera_rig.target_yaw = float(pose["yaw"])
+
+	var ids: Array[String] = []
+	if dock != null and not dock.queue_critter_ids.is_empty():
+		ids = dock.queue_critter_ids.duplicate()
+	elif dock_idx < DOCK_QUEUES.size():
+		for s in DOCK_QUEUES[dock_idx]:
+			ids.append(String(s))
+
+	var rejoining: Array[Critter] = swimmers.duplicate()
+	swimmers.clear()
+
+	if drop_controller != null and dock != null:
+		drop_controller.stacked_critters = active_critters.duplicate()
+		drop_controller.start_dock(dock, ids, rejoining)
+	state_changed.emit(state)
+
+
+func _on_dock_completed() -> void:
+	if state != GameState.DROPPING:
+		return
+	_play_sfx("dock_bell")
+	_play_sfx("rope_untie")
+	_begin_sailing()
+
+
+func _begin_sailing() -> void:
+	state = GameState.SAILING
+	_sail_accel_t = 0.0
+	_event_timer = 2.8
+	_events_fired = 0
+	_telegraph_pending = false
+	_mouse_lean = 0.0
+	_touch_lean = 0.0
+	if floater != null:
+		floater.moored = false
+	if camera_rig != null:
+		camera_rig.set_mode(CameraRig.Mode.SAILING)
+	_apply_current_section_waves()
+	state_changed.emit(state)
+
+
+func _begin_docking_approach(next_dist: float) -> void:
+	state = GameState.DOCKING
+	_dock_decel_t = 0.0
+	_dock_start_dist = river_distance
+	_dock_target_dist = next_dist
+	_dock_start_speed = maxf(current_speed, 1.5)
+	_telegraph_pending = false
+	_set_rapids_spray(false)
+	state_changed.emit(state)
+
+
+func _begin_picnic() -> void:
+	state = GameState.PICNIC
+	if floater != null:
+		floater.moored = true
+		floater.lean_input = 0.0
+	current_speed = 0.0
+	_set_rapids_spray(false)
+	_award_arrival_score()
+	var arriving_count: int = _count_on_raft()
+	var stars: int = 0
+	if arriving_count >= 10:
+		stars = 3
+	elif arriving_count >= 7:
+		stars = 2
+	elif arriving_count >= 1:
+		stars = 1
+	if audio_ctrl != null and audio_ctrl.has_method("play_picnic_fanfare"):
+		audio_ctrl.call("play_picnic_fanfare")
+	if hud_ui != null:
+		hud_ui.visible = false
+	if picnic_area != null and picnic_area.has_method("start_picnic_sequence"):
+		picnic_area.call("start_picnic_sequence", active_critters, swimmers, arriving_count, tower_height, score, stars, camera_rig, end_panel, audio_ctrl)
+	elif end_panel != null and end_panel.has_method("show_results"):
+		end_panel.call("show_results", stars, arriving_count, tower_height, score)
+	state_changed.emit(state)
+
+
+func _award_arrival_score() -> void:
+	var n: int = _count_on_raft()
+	var h_pts: int = int(floor(tower_height)) * 5
+	var c_pts: int = n * 10
+	score += c_pts + h_pts
+	score_updated.emit(score, n, tower_height)
+	if raft != null and (c_pts > 0 or h_pts > 0):
+		var pop_pos: Vector3 = raft.global_position + Vector3(0.0, tower_height + 1.4, 0.0)
+		var txt: String = "+10 x %d" % n
+		if h_pts > 0:
+			txt += "  +%d height" % h_pts
+		score_pop_requested.emit(txt, pop_pos, false)
+
+
+func _count_on_raft() -> int:
+	var n: int = 0
+	for c in active_critters:
+		if is_instance_valid(c) and c.state == Critter.State.STACKED:
+			n += 1
+	return n
+
+
+func _apply_current_section_waves() -> void:
+	if river_world == null or floater == null:
+		return
+	var sec: RiverSection = river_world.get_section_at_distance(river_distance)
+	if sec == null:
+		return
+	river_world.transition_to_section(sec)
+	floater.set_section_waves(
+		sec.roll_wave_amp_deg * sec.wave_scale,
+		sec.roll_wave_freq_hz,
+		sec.pitch_wave_amp_deg * sec.wave_scale,
+		sec.pitch_wave_freq_hz,
+		sec.heave_wave_amp_m * sec.wave_scale
+	)
+	_set_rapids_spray(sec.section_index == 3 and state == GameState.SAILING)
+	if audio_ctrl != null and audio_ctrl.has_method("set_section_ambience"):
+		audio_ctrl.call("set_section_ambience", sec.section_index)
+
+
+func _set_rapids_spray(enabled: bool) -> void:
+	if raft_spray_left != null:
+		raft_spray_left.emitting = enabled
+	if raft_spray_right != null:
+		raft_spray_right.emitting = enabled
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch or event is InputEventScreenDrag:
+		if not touch_mode_detected:
+			touch_mode_detected = true
+			if hud_ui != null and hud_ui.has_method("set_touch_controls_visible"):
+				hud_ui.call("set_touch_controls_visible", true)
+
+	if event is InputEventScreenTouch:
+		var st: InputEventScreenTouch = event as InputEventScreenTouch
+		if st.pressed:
+			_touch_count += 1
+			if _touch_count >= 3 and _three_finger_cooldown <= 0.0:
+				_three_finger_cooldown = 0.6
+				toggle_presenter_panel()
+				return
+		else:
+			_touch_count = maxi(0, _touch_count - 1)
+
+	if event.is_action_pressed("presenter"):
+		toggle_presenter_panel()
+		return
+	if event.is_action_pressed("mute"):
+		if audio_ctrl != null and audio_ctrl.has_method("toggle_mute"):
+			audio_ctrl.call("toggle_mute")
+		return
+	if event.is_action_pressed("pause"):
+		if state != GameState.TITLE and state != GameState.PICNIC:
+			toggle_pause_menu()
+		return
+
+	if _paused:
+		return
+
+	if state == GameState.DROPPING and drop_controller != null:
+		drop_controller.handle_unhandled_input(event)
+	elif state == GameState.SAILING:
+		_handle_sailing_input(event)
+
+
+func _handle_sailing_input(event: InputEvent) -> void:
+	var vp_w: float = maxf(1.0, get_viewport().get_visible_rect().size.x)
+	if event is InputEventMouseMotion:
+		var mx: float = (event as InputEventMouseMotion).position.x
+		var norm: float = clampf((mx / vp_w - 0.5) * 2.2, -1.0, 1.0)
+		_mouse_lean = 0.0 if absf(norm) < 0.12 else norm
+	elif event is InputEventScreenTouch:
+		var st: InputEventScreenTouch = event as InputEventScreenTouch
+		if st.pressed:
+			_touch_lean_active = true
+			_touch_lean_start_x = st.position.x
+			# Pressing left or right edge directly leans that direction
+			if st.position.x < vp_w * 0.35:
+				_touch_lean = -1.0
+			elif st.position.x > vp_w * 0.65:
+				_touch_lean = 1.0
+		else:
+			_touch_lean_active = false
+			_touch_lean = 0.0
+	elif event is InputEventScreenDrag:
+		var sd: InputEventScreenDrag = event as InputEventScreenDrag
+		if _touch_lean_active:
+			var dx: float = (sd.position.x - _touch_lean_start_x) / (vp_w * 0.22)
+			_touch_lean = clampf(dx, -1.0, 1.0)
+
+
+func _physics_process(delta: float) -> void:
+	if _paused or raft == null or floater == null:
+		return
+	if _three_finger_cooldown > 0.0:
+		_three_finger_cooldown -= delta
+
+	# Update raft forward movement along RiverPath
+	if state == GameState.SAILING:
+		var sec: RiverSection = river_world.get_section_at_distance(river_distance) if river_world != null else null
+		var target_speed: float = sec.sail_speed_mps if sec != null else 3.0
+		_sail_accel_t = minf(1.0, _sail_accel_t + delta / 1.5)
+		current_speed = target_speed * (_sail_accel_t * _sail_accel_t * (3.0 - 2.0 * _sail_accel_t))
+		river_distance += current_speed * delta
+
+		# Apply lean input (keyboard overrides mouse/touch when pressed)
+		var kb_lean: float = Input.get_axis("lean_left", "lean_right")
+		if absf(kb_lean) > 0.05:
+			floater.lean_input = kb_lean
+		elif _touch_lean_active:
+			floater.lean_input = _touch_lean
+		else:
+			floater.lean_input = _mouse_lean
+
+		# Section transitions & events
+		if sec != null and river_world != null and sec.section_index != river_world.active_section_idx:
+			_apply_current_section_waves()
+		_update_section_events(delta, sec)
+
+		# Check next dock or picnic approach (start 2 s ease-out ~4 m ahead)
+		var next_dock_idx: int = current_dock_idx + 1
+		var target_stop: float = DOCK_DISTANCES[next_dock_idx] if next_dock_idx < DOCK_DISTANCES.size() else PICNIC_DISTANCE
+		if river_distance >= target_stop - 4.0:
+			if _bench_active and _bench_stage == "rapids":
+				_advance_benchmark()
+			else:
+				_begin_docking_approach(target_stop)
+
+	elif state == GameState.DOCKING:
+		_dock_decel_t = minf(1.0, _dock_decel_t + delta / 2.0)
+		var ease_out: float = 1.0 - pow(1.0 - _dock_decel_t, 3.0)
+		river_distance = lerpf(_dock_start_dist, _dock_target_dist, ease_out)
+		current_speed = _dock_start_speed * (1.0 - _dock_decel_t)
+		floater.lean_input = 0.0
+		if _dock_decel_t >= 1.0:
+			river_distance = _dock_target_dist
+			var next_idx: int = current_dock_idx + 1
+			if next_idx < DOCK_DISTANCES.size():
+				_begin_dock(next_idx)
+			else:
+				_begin_picnic()
+
+	# Update raft path pose & yaw rate
+	if river_world != null and (state == GameState.SAILING or state == GameState.DOCKING):
+		var pose: Dictionary = river_world.sample_path(river_distance)
+		var yaw: float = float(pose["yaw"])
+		var yaw_rate: float = wrapf(yaw - _prev_yaw, -PI, PI) / maxf(delta, 0.0001)
+		_prev_yaw = yaw
+		floater.set_pose_from_path(pose["position"], yaw, current_speed, yaw_rate)
+
+	# Compute tower mass, CoM, height, and detect overboard critters
+	_update_tower_and_overboard(delta)
+	_update_swimmers(delta)
+
+
+func _process(delta: float) -> void:
+	if _bench_active:
+		_record_benchmark_frame(delta)
+	if raft == null or floater == null:
+		return
+
+	# Camera rig update
+	if camera_rig != null and state != GameState.PICNIC:
+		camera_rig.target_pos = floater.base_position
+		camera_rig.target_yaw = floater.base_yaw_rad
+		camera_rig.tower_height = tower_height
+
+	# Balance meter, worried state, wiggle marks, and HUD updates
+	var abs_roll: float = absf(floater.roll_deg)
+	var show_wiggle: bool = (abs_roll >= 4.0) and (state == GameState.SAILING or state == GameState.DROPPING)
+	if abs_roll >= 8.0 and state == GameState.SAILING:
+		_worried_red_timer += delta
+		if _worried_red_timer >= 0.6:
+			for c in active_critters:
+				if is_instance_valid(c):
+					c.set_worried(true)
+			_creak_cooldown -= delta
+			if _creak_cooldown <= 0.0:
+				_creak_cooldown = 1.6
+				_play_sfx("raft_creak")
+	else:
+		_worried_red_timer = 0.0
+		for c in active_critters:
+			if is_instance_valid(c):
+				c.set_worried(false)
+
+	if fx_pool != null:
+		fx_pool.update_wiggle_marks(active_critters, show_wiggle)
+
+	# CoM glowing dot on deck (on by default at Dock 1 & 2, or via presenter toggle)
+	var com_dot: Node3D = raft.get_node_or_null("CoMDot") as Node3D
+	if com_dot != null:
+		var show_dot: bool = (state == GameState.DROPPING and current_dock_idx <= 1) or show_com_dot_override
+		com_dot.visible = show_dot and _count_on_raft() > 0
+		if com_dot.visible:
+			com_dot.position = Vector3(clampf(floater.tower_com_local.x, -1.4, 1.4), 0.265, clampf(floater.tower_com_local.z, -1.0, 1.0))
+
+	if hud_ui != null and hud_ui.visible:
+		var prog: float = clampf(river_distance / PICNIC_DISTANCE, 0.0, 1.0)
+		if hud_ui.has_method("update_hud"):
+			hud_ui.call("update_hud", _count_on_raft(), prog, floater.roll_deg, tower_height, drop_controller.drop_count_total if drop_controller != null else 0, current_dock_idx, state == GameState.DROPPING)
+
+
+func _update_section_events(delta: float, sec: RiverSection) -> void:
+	if sec == null or god_mode:
+		return
+	if _telegraph_pending:
+		_telegraph_countdown -= delta
+		if _telegraph_countdown <= 0.0:
+			_telegraph_pending = false
+			if _telegraph_is_swell:
+				floater.trigger_swell(_rapid_sign, 5.0, 2.5)
+				_rapid_sign = -_rapid_sign
+			else:
+				var kick_r: float = _rapid_sign * randf_range(28.0, 38.0)
+				var kick_p: float = randf_range(-10.0, 10.0)
+				floater.apply_rapid_hit(kick_r, kick_p)
+				_rapid_sign = -_rapid_sign
+				if camera_rig != null:
+					camera_rig.add_shake(0.85)
+				if fx_pool != null and raft != null:
+					fx_pool.spawn_splash(raft.global_position + Vector3(0.0, 0.0, 0.0))
+				_play_sfx("splash")
+		return
+
+	if sec.rapid_hit_count > 0 and _events_fired < sec.rapid_hit_count:
+		_event_timer -= delta
+		if _event_timer <= 0.0:
+			_events_fired += 1
+			_event_timer = sec.rapid_hit_interval_s
+			_telegraph_pending = true
+			_telegraph_is_swell = false
+			_telegraph_countdown = 1.2
+			if river_world != null:
+				river_world.show_rapid_telegraph(river_distance + current_speed * 1.2 + 2.0, 1.2)
+	elif sec.swell_count > 0 and _events_fired < sec.swell_count:
+		_event_timer -= delta
+		if _event_timer <= 0.0:
+			_events_fired += 1
+			_event_timer = 14.0
+			_telegraph_pending = true
+			_telegraph_is_swell = true
+			_telegraph_countdown = 2.0
+			if river_world != null:
+				river_world.show_swell_telegraph(river_distance + current_speed * 2.0 + 3.0, 2.0)
+
+
+func _update_tower_and_overboard(_delta: float) -> void:
+	var total_mass: float = 0.0
+	var weighted_local := Vector3.ZERO
+	var max_h: float = 0.0
+	var deck_y: float = floater.get_deck_top_world_pos().y
+	var fell_now: Array[Critter] = []
+
+	for c in active_critters:
+		if not is_instance_valid(c):
+			continue
+		if c.state != Critter.State.STACKED and c.state != Critter.State.FALLING:
+			continue
+		var local_p: Vector3 = raft.to_local(c.global_position)
+		var outside_deck: bool = absf(local_p.x) > 1.80 or absf(local_p.z) > 1.40
+		var below_deck: bool = local_p.y < -0.05 # more than 0.3 m below deck top 0.25
+		var hit_water: bool = c.global_position.y < 0.10
+		if not god_mode and ((below_deck and outside_deck) or hit_water):
+			fell_now.append(c)
+			continue
+		if c.state == Critter.State.STACKED:
+			total_mass += c.mass
+			weighted_local += local_p * c.mass
+			var top_h: float = c.get_top_world_y() - deck_y
+			if top_h > max_h:
+				max_h = top_h
+
+	for f in fell_now:
+		_handle_critter_overboard(f)
+
+	var com_local: Vector3 = weighted_local / maxf(total_mass, 0.001)
+	floater.update_tower_load(total_mass, com_local)
+	tower_height = maxf(0.0, max_h)
+
+
+func _handle_critter_overboard(c: Critter) -> void:
+	active_critters.erase(c)
+	if drop_controller != null:
+		drop_controller.stacked_critters.erase(c)
+	var splash_pos := Vector3(c.global_position.x, 0.05, c.global_position.z)
+	if fx_pool != null:
+		fx_pool.spawn_splash(splash_pos)
+	_play_sfx("splash")
+	swimmers.append(c)
+	c.enter_swimming_state(swimmers.size() - 1)
+	score_pop_requested.emit("Splash!", splash_pos + Vector3(0.0, 0.9, 0.0), true)
+
+
+func _update_swimmers(delta: float) -> void:
+	if swimmers.is_empty() or floater == null:
+		return
+	var yaw_basis := Basis(Vector3.UP, floater.base_yaw_rad)
+	for i in range(swimmers.size()):
+		var sw: Critter = swimmers[i]
+		if not is_instance_valid(sw) or sw.state != Critter.State.SWIMMING:
+			continue
+		var side: float = -1.0 if (i % 2 == 0) else 1.0
+		var row: int = i >> 1
+		var offset := Vector3(side * (2.5 + row * 0.75), 0.02, 1.5 + row * 1.0)
+		var target_pos: Vector3 = floater.base_position + yaw_basis * offset
+		sw.global_position = sw.global_position.lerp(target_pos, 1.0 - exp(-3.5 * delta))
+		sw.global_rotation = Vector3(0.0, floater.base_yaw_rad + PI, 0.0) # gobkit models face +Z; raft forward is -Z
+
+
+func _on_critter_dropped(c: Critter) -> void:
+	if not active_critters.has(c):
+		active_critters.append(c)
+	_play_sfx("drop_whoosh")
+
+
+func _on_critter_landed(c: Critter, _contact_pos: Vector3, _other: Node) -> void:
+	_play_sfx("thump_" + c.weight_class)
+	if audio_ctrl != null and audio_ctrl.has_method("play_squeak"):
+		audio_ctrl.call("play_squeak", c.squeak_pitch_base)
+
+
+func _on_queue_changed(upcoming_ids: Array[String], _rem: int) -> void:
+	if hud_ui != null and hud_ui.has_method("update_queue_bubbles"):
+		hud_ui.call("update_queue_bubbles", upcoming_ids)
+
+
+func _play_sfx(sfx_name: String) -> void:
+	if audio_ctrl != null and audio_ctrl.has_method("play_sfx"):
+		audio_ctrl.call("play_sfx", sfx_name)
+
+
+func toggle_pause_menu() -> void:
+	set_paused(not _paused)
+
+
+func set_paused(p: bool) -> void:
+	_paused = p
+	get_tree().paused = p
+	if pause_ui != null:
+		pause_ui.visible = p
+		if p and pause_ui.has_method("refresh_sliders"):
+			pause_ui.call("refresh_sliders")
+
+
+func toggle_presenter_panel() -> void:
+	if presenter_panel != null:
+		presenter_panel.visible = not presenter_panel.visible
+
+
+func set_god_mode(enabled: bool) -> void:
+	god_mode = enabled
+	if floater != null:
+		floater.god_mode = enabled
+	for c in active_critters:
+		if is_instance_valid(c):
+			c.set_god_frozen(enabled)
+
+
+func set_hud_hidden(hidden: bool) -> void:
+	if hud_ui != null:
+		hud_ui.visible = (not hidden) and (state == GameState.DROPPING or state == GameState.SAILING or state == GameState.DOCKING)
+
+
+func jump_to_dock(dock_num: int) -> void:
+	# dock_num: 1..4 = docks, 5 = picnic
+	_clear_all_critters()
+	if title_ui != null: title_ui.visible = false
+	if end_panel != null: end_panel.visible = false
+	if pause_ui != null: pause_ui.visible = false
+	if hud_ui != null: hud_ui.visible = dock_num <= 4
+	if picnic_area != null and picnic_area.has_method("reset_picnic"):
+		picnic_area.call("reset_picnic")
+
+	var target_dist: float = PICNIC_DISTANCE if dock_num >= 5 else DOCK_DISTANCES[clampi(dock_num - 1, 0, 3)]
+	_position_raft_at(target_dist, true)
+	if river_world != null:
+		var sec: RiverSection = river_world.get_section_at_distance(minf(target_dist, PICNIC_DISTANCE - 1.0))
+		river_world.apply_section_immediate(sec)
+
+	# Pre-build appropriate tower of all prior docks' critters
+	var pre_ids: Array[String] = []
+	var docks_prior: int = mini(dock_num - 1, DOCK_QUEUES.size())
+	for d in range(docks_prior):
+		for id in DOCK_QUEUES[d]:
+			pre_ids.append(String(id))
+	_spawn_prebuilt_tower(pre_ids)
+	if god_mode:
+		set_god_mode(true)
+
+	if dock_num >= 5:
+		current_dock_idx = 3
+		_begin_picnic()
+	else:
+		_begin_dock(dock_num - 1)
+
+
+func _spawn_prebuilt_tower(ids: Array[String]) -> void:
+	if raft == null or drop_controller == null:
+		return
+	# Place critters cleanly in balanced centered slots matching T1 stability geometry
+	var slots := [
+		[Vector3( 0.00, 0.254,  0.00), 0.0],
+		[Vector3( 0.00, 1.016,  0.00), 0.0],
+		[Vector3( 0.78, 0.254,  0.00), 0.0],
+		[Vector3( 0.00, 1.658,  0.00), 0.0],
+		[Vector3( 0.00, 0.254, -0.88), 0.0],
+		[Vector3( 0.00, 2.280,  0.00), 0.0],
+		[Vector3( 0.00, 2.792,  0.00), 0.0],
+		[Vector3(-0.92, 0.254,  0.00), 0.0],
+		[Vector3( 0.78, 0.936,  0.00), 0.0],
+		[Vector3(-0.92, 0.936,  0.00), 0.0],
+		[Vector3( 0.00, 0.254,  0.81), 90.0],
+		[Vector3( 0.00, 1.016, -0.88), 0.0],
+	]
+	var yaw_b := Basis(Vector3.UP, floater.base_yaw_rad)
+	for i in range(ids.size()):
+		var packed: PackedScene = drop_controller.get_critter_scene(ids[i])
+		if packed == null:
+			continue
+		var c: Critter = packed.instantiate() as Critter
+		if critters_container != null:
+			critters_container.add_child(c)
+		else:
+			add_child(c)
+		var slot: Array = slots[i % slots.size()]
+		var lp: Vector3 = slot[0]
+		var lyaw: float = deg_to_rad(float(slot[1]))
+		c.global_position = floater.base_position + yaw_b * lp
+		c.global_rotation = Vector3(0.0, floater.base_yaw_rad + lyaw, 0.0)
+		c.enter_stacked_direct()
+		active_critters.append(c)
+
+
+func start_benchmark_run() -> void:
+	_bench_active = true
+	_bench_pass = 0
+	_bench_stage = "rapids"
+	_bench_samples_ms.clear()
+	_bench_draw_calls.clear()
+	_bench_triangles.clear()
+	set_god_mode(true)
+	_clear_all_critters()
+	if title_ui != null: title_ui.visible = false
+	if end_panel != null: end_panel.visible = false
+	if hud_ui != null: hud_ui.visible = true
+	_position_raft_at(DOCK_DISTANCES[2], true) # Dock 3 (240 m)
+	if river_world != null:
+		river_world.apply_section_immediate(river_world.get_section_at_distance(DOCK_DISTANCES[2]))
+	var all12: Array[String] = ["hippo", "corgi", "goat", "duck", "rhino", "red_panda", "owl", "boar", "seal", "rat", "whale", "bee"]
+	_spawn_prebuilt_tower(all12)
+	set_god_mode(true)
+	current_dock_idx = 2
+	_begin_sailing()
+
+
+func _advance_benchmark() -> void:
+	_bench_pass += 1
+	if _bench_pass < 2:
+		# Second rapids pass from Dock 3 (240 m) to Dock 4 (355 m)
+		_position_raft_at(DOCK_DISTANCES[2], false)
+		var yaw_b := Basis(Vector3.UP, floater.base_yaw_rad)
+		var slots := [
+			Vector3( 0.00, 0.254,  0.00), Vector3( 0.00, 1.016,  0.00), Vector3( 0.78, 0.254,  0.00),
+			Vector3( 0.00, 1.658,  0.00), Vector3( 0.00, 0.254, -0.88), Vector3( 0.00, 2.280,  0.00),
+			Vector3( 0.00, 2.792,  0.00), Vector3(-0.92, 0.254,  0.00), Vector3( 0.78, 0.936,  0.00),
+			Vector3(-0.92, 0.936,  0.00), Vector3( 0.00, 0.254,  0.81), Vector3( 0.00, 1.016, -0.88),
+		]
+		for i in range(active_critters.size()):
+			if is_instance_valid(active_critters[i]):
+				active_critters[i].global_position = floater.base_position + yaw_b * slots[i % slots.size()]
+	elif _bench_stage == "rapids":
+		_bench_stage = "picnic"
+		_position_raft_at(PICNIC_DISTANCE, false)
+		if river_world != null:
+			river_world.apply_section_immediate(river_world.sections[-1])
+		_begin_picnic()
+		get_tree().create_timer(6.0).timeout.connect(_finish_benchmark)
+
+
+func _record_benchmark_frame(delta: float) -> void:
+	var ms: float = delta * 1000.0
+	_bench_samples_ms.append(ms)
+	_bench_draw_calls.append(int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
+	_bench_triangles.append(int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)))
+
+
+func _finish_benchmark() -> void:
+	if not _bench_active:
+		return
+	_bench_active = false
+	var n: int = _bench_samples_ms.size()
+	if n == 0:
+		return
+	var sorted: Array[float] = _bench_samples_ms.duplicate()
+	sorted.sort()
+	var sum_ms: float = 0.0
+	var over_16_7: int = 0
+	for v in _bench_samples_ms:
+		sum_ms += v
+		if v > 16.7:
+			over_16_7 += 1
+	var avg_ms: float = sum_ms / float(n)
+	var p95_ms: float = sorted[mini(n - 1, int(float(n) * 0.95))]
+	var p99_ms: float = sorted[mini(n - 1, int(float(n) * 0.99))]
+	var max_ms: float = sorted[n - 1]
+	var max_dc: int = 0
+	var avg_dc: float = 0.0
+	for d in _bench_draw_calls:
+		max_dc = maxi(max_dc, d)
+		avg_dc += float(d)
+	avg_dc /= float(max(1, _bench_draw_calls.size()))
+	var max_tri: int = 0
+	var avg_tri: float = 0.0
+	for t in _bench_triangles:
+		max_tri = maxi(max_tri, t)
+		avg_tri += float(t)
+	avg_tri /= float(max(1, _bench_triangles.size()))
+
+	var f: FileAccess = FileAccess.open("user://benchmark.csv", FileAccess.WRITE)
+	if f != null:
+		f.store_line("frames,avg_ms,p95_ms,p99_ms,max_ms,frames_over_16_7ms,avg_draw_calls,max_draw_calls,avg_triangles,max_triangles")
+		f.store_line("%d,%.3f,%.3f,%.3f,%.3f,%d,%.1f,%d,%.0f,%d" % [n, avg_ms, p95_ms, p99_ms, max_ms, over_16_7, avg_dc, max_dc, avg_tri, max_tri])
+		f.close()
+
+	var summary := {
+		"frames": n,
+		"avg_ms": avg_ms,
+		"p95_ms": p95_ms,
+		"p99_ms": p99_ms,
+		"max_ms": max_ms,
+		"frames_over_16_7ms": over_16_7,
+		"avg_draw_calls": avg_dc,
+		"max_draw_calls": max_dc,
+		"avg_triangles": avg_tri,
+		"max_triangles": max_tri,
+	}
+	print("BENCHMARK_DONE ", JSON.stringify(summary))
+	benchmark_finished.emit(summary)

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dmpfo0wphecp4"]
+
+[ext_resource type="Material" uid="uid://disi0rmoguw7m" path="res://assets/materials/fx_confetti_proc.tres" id="1_lhjeu"]
+[ext_resource type="QuadMesh" uid="uid://0e1n3onv633m" path="res://assets/materials/fx_confetti_mesh.tres" id="2_ox250"]
+
+[node name="ConfettiFx" type="Node3D" unique_id=1651362836]
+
+[node name="Particles" type="GPUParticles3D" parent="." unique_id=1372914153]
+cast_shadow = 0
+emitting = false
+amount = 48
+lifetime = 3.5
+process_material = ExtResource("1_lhjeu")
+draw_pass_1 = ExtResource("2_ox250")

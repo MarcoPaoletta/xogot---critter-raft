@@ -1,0 +1,206 @@
+[gd_scene format=3 uid="uid://cek1th2ttgbfc"]
+
+[ext_resource type="Script" uid="uid://dbs1t1takasvy" path="res://scripts/world/river_world.gd" id="1_ykotk"]
+[ext_resource type="Curve3D" uid="uid://bl54xoeojxxkc" path="res://assets/materials/river_curve.tres" id="2_b4rin"]
+[ext_resource type="Material" uid="uid://dyjsfdypnc6h2" path="res://assets/materials/river_water.tres" id="3_53ll1"]
+[ext_resource type="ArrayMesh" uid="uid://cdnl7jthi57os" path="res://assets/materials/river_water_mesh.res" id="4_qaf1e"]
+[ext_resource type="Material" uid="uid://dveafswrhitqi" path="res://assets/materials/river_banks_mat.tres" id="5_80skx"]
+[ext_resource type="ArrayMesh" uid="uid://bvalnsrol6026" path="res://assets/materials/river_banks_mesh.res" id="6_45yjx"]
+[ext_resource type="Material" uid="uid://bcdih736a7iv8" path="res://assets/materials/telegraph_rapid.tres" id="7_3blqc"]
+[ext_resource type="Material" uid="uid://54s516dkc8pj" path="res://assets/materials/telegraph_swell.tres" id="8_nm7t4"]
+[ext_resource type="Script" uid="uid://cdbjpoyy0ib7y" path="res://scripts/world/river_section.gd" id="9_gq5oa"]
+[ext_resource type="PackedScene" uid="uid://c7v2f363321vj" path="res://scenes/world/dock.tscn" id="10_74f0n"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ykotk"]
+sky_top_color = Color(0.18431373, 0.5411765, 0.9098039, 1)
+sky_horizon_color = Color(0.6117647, 0.8392157, 0.98039216, 1)
+ground_bottom_color = Color(0.3529412, 0.65882355, 0.30980393, 1)
+ground_horizon_color = Color(0.6117647, 0.8392157, 0.98039216, 1)
+sun_angle_max = 12.0
+
+[sub_resource type="Sky" id="Sky_b4rin"]
+sky_material = SubResource("ProceduralSkyMaterial_ykotk")
+
+[sub_resource type="Environment" id="Environment_53ll1"]
+background_mode = 2
+sky = SubResource("Sky_b4rin")
+ambient_light_source = 2
+ambient_light_color = Color(0.56078434, 0.83137256, 1, 1)
+ambient_light_energy = 0.72
+tonemap_mode = 2
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.6627451, 0.8627451, 0.98039216, 1)
+fog_density = 1.0
+fog_depth_begin = 75.0
+fog_depth_end = 195.0
+adjustment_enabled = true
+adjustment_contrast = 1.05
+adjustment_saturation = 1.12
+
+[sub_resource type="QuadMesh" id="QuadMesh_qaf1e"]
+size = Vector2(6.5, 4)
+orientation = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_80skx"]
+size = Vector3(11, 0.28, 1.4)
+
+[node name="RiverWorld" type="Node3D" unique_id=1501860656]
+script = ExtResource("1_ykotk")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=401403622]
+transform = Transform3D(0.8480481, -0.3938068, 0.35458517, 0, 0.66913056, 0.74314487, -0.52991927, -0.63022256, 0.5674549, 0, 0, 0)
+light_color = Color(1, 0.96862745, 0.89411765, 1)
+light_energy = 1.35
+shadow_enabled = true
+shadow_bias = 0.04
+directional_shadow_mode = 1
+directional_shadow_max_distance = 45.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1159549739]
+environment = SubResource("Environment_53ll1")
+
+[node name="RiverPath" type="Path3D" parent="." unique_id=1849386311]
+curve = ExtResource("2_b4rin")
+
+[node name="RaftPathFollow" type="PathFollow3D" parent="RiverPath" unique_id=120114322]
+
+[node name="WaterMesh" type="MeshInstance3D" parent="." unique_id=325694401]
+material_override = ExtResource("3_53ll1")
+cast_shadow = 0
+mesh = ExtResource("4_qaf1e")
+
+[node name="BanksMesh" type="MeshInstance3D" parent="." unique_id=132575767]
+material_override = ExtResource("5_80skx")
+cast_shadow = 0
+mesh = ExtResource("6_45yjx")
+
+[node name="RapidTelegraph" type="MeshInstance3D" parent="." unique_id=1409758460]
+visible = false
+material_override = ExtResource("7_3blqc")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_qaf1e")
+
+[node name="SwellTelegraph" type="MeshInstance3D" parent="." unique_id=663523422]
+visible = false
+material_override = ExtResource("8_nm7t4")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_80skx")
+
+[node name="Sections" type="Node3D" parent="." unique_id=1096069327]
+
+[node name="Section1_SunnyMeadow" type="Node3D" parent="Sections" unique_id=763767422]
+script = ExtResource("9_gq5oa")
+sun_energy = 1.25
+sky_top_color = Color(0.18431373, 0.5411765, 0.9098039, 1)
+sky_horizon_color = Color(0.6117647, 0.8392157, 0.98039216, 1)
+ambient_energy = 0.72
+fog_color = Color(0.6627451, 0.8627451, 0.98039216, 1)
+fog_begin = 75
+fog_end = 195
+
+[node name="Section2_PineBend" type="Node3D" parent="Sections" unique_id=2108979871]
+script = ExtResource("9_gq5oa")
+section_index = 2
+section_name = "Pine Bend"
+start_distance = 115
+end_distance = 240
+sail_speed_mps = 3.2
+roll_wave_amp_deg = 2.5
+roll_wave_freq_hz = 0.4
+pitch_wave_amp_deg = 1.5
+pitch_wave_freq_hz = 0.32
+heave_wave_amp_m = 0.06
+sun_rotation_deg = Vector3(-36, -24, 0)
+sun_color = Color(0.8901961, 0.9490196, 1, 1)
+sun_energy = 1.18
+sky_top_color = Color(0.23137255, 0.54509807, 0.8392157, 1)
+sky_horizon_color = Color(0.6509804, 0.83137256, 0.91764706, 1)
+ambient_color = Color(0.47058824, 0.72156864, 0.8627451, 1)
+ambient_energy = 0.85
+fog_color = Color(0.627451, 0.79607844, 0.8784314, 1)
+fog_begin = 58
+fog_end = 165
+water_shallow_color = Color(0.29803923, 0.78431374, 0.7882353, 1)
+water_deep_color = Color(0.13333334, 0.56078434, 0.6509804, 1)
+water_flow_speed = 0.72
+water_foam_amount = 0.42
+
+[node name="Section3_WhitewaterRapids" type="Node3D" parent="Sections" unique_id=815106927]
+script = ExtResource("9_gq5oa")
+section_index = 3
+section_name = "Whitewater Rapids"
+start_distance = 240
+end_distance = 355
+sail_speed_mps = 4
+roll_wave_amp_deg = 3.5
+roll_wave_freq_hz = 0.55
+pitch_wave_amp_deg = 2.5
+pitch_wave_freq_hz = 0.45
+heave_wave_amp_m = 0.12
+rapid_hit_count = 5
+sun_rotation_deg = Vector3(-42, 18, 0)
+sun_color = Color(0.91764706, 0.96862745, 1, 1)
+sun_energy = 1.25
+sky_top_color = Color(0.22745098, 0.49803922, 0.76862746, 1)
+sky_horizon_color = Color(0.7137255, 0.8627451, 0.9098039, 1)
+ambient_color = Color(0.49411765, 0.7254902, 0.8, 1)
+ambient_energy = 0.9
+fog_color = Color(0.76862746, 0.8862745, 0.92156863, 1)
+fog_begin = 50
+fog_end = 145
+water_shallow_color = Color(0.27450982, 0.7372549, 0.76862746, 1)
+water_deep_color = Color(0.105882354, 0.47843137, 0.5803922, 1)
+water_flow_speed = 1.45
+water_foam_amount = 1.1
+
+[node name="Section4_GoldenHour" type="Node3D" parent="Sections" unique_id=5724524]
+script = ExtResource("9_gq5oa")
+section_index = 4
+section_name = "Golden Hour"
+start_distance = 355
+end_distance = 520
+roll_wave_amp_deg = 2
+pitch_wave_amp_deg = 1.5
+heave_wave_amp_m = 0.06
+swell_count = 2
+sun_rotation_deg = Vector3(-18, -42, 0)
+sun_color = Color(1, 0.74509805, 0.47058824, 1)
+sun_energy = 1.45
+sky_top_color = Color(0.43529412, 0.39215687, 0.72156864, 1)
+sky_horizon_color = Color(1, 0.6745098, 0.49019608, 1)
+ambient_color = Color(1, 0.7411765, 0.5803922, 1)
+ambient_energy = 0.98
+fog_color = Color(0.9607843, 0.72156864, 0.58431375, 1)
+fog_begin = 62
+fog_end = 185
+water_shallow_color = Color(0.4, 0.80784315, 0.7764706, 1)
+water_deep_color = Color(0.17254902, 0.5882353, 0.68235296, 1)
+water_flow_speed = 0.5
+water_foam_amount = 0.26
+
+[node name="Docks" type="Node3D" parent="." unique_id=421023560]
+
+[node name="Dock1" parent="Docks" unique_id=843985419 instance=ExtResource("10_74f0n")]
+transform = Transform3D(0.9999787, 0, 0.006519395, 0, 1, 0, -0.006519395, 0, 0.9999787, 4.3999066, 0, -0.028685339)
+
+[node name="Dock2" parent="Docks" unique_id=710087419 instance=ExtResource("10_74f0n")]
+transform = Transform3D(0.96320575, 0, -0.26876497, 0, 1, 0, 0.26876497, 0, 0.96320575, 6.0647793, 0, -113.11733)
+dock_index = 2
+dock_name = "Pine Bend Dock"
+river_distance = 115
+queue_critter_ids = Array[String](["rhino", "red_panda", "owl"])
+
+[node name="Dock3" parent="Docks" unique_id=68827181 instance=ExtResource("10_74f0n")]
+transform = Transform3D(0.7699025, 0, -0.6381615, 0, 1, 0, 0.6381615, 0, 0.7699025, 16.164408, 0, -209.7434)
+dock_index = 3
+dock_name = "Rapids Dock"
+river_distance = 240
+queue_critter_ids = Array[String](["boar", "seal", "rat"])
+
+[node name="Dock4" parent="Docks" unique_id=1565523536 instance=ExtResource("10_74f0n")]
+transform = Transform3D(0.94964844, 0, -0.31331748, 0, 1, 0, 0.31331748, 0, 0.94964844, 11.859157, 0, -315.59366)
+dock_index = 4
+dock_name = "Golden Hour Dock"
+river_distance = 355
+queue_critter_ids = Array[String](["whale", "bee"])

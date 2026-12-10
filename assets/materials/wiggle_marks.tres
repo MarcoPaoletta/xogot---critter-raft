@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cwwmgtlb04muo"]
+
+[ext_resource type="Shader" uid="uid://cqnc6d0ou6pi4" path="res://assets/shaders/wiggle_marks.gdshader" id="1_ata4b"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ata4b")
+shader_parameter/mark_color = Color(1, 1, 1, 0.92)
+shader_parameter/intensity = 1.0

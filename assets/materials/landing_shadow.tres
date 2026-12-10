@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cm1ykxpmxl67s"]
+
+[ext_resource type="Shader" uid="uid://i8dphffhsy2v" path="res://assets/shaders/landing_shadow.gdshader" id="1_2ct63"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_2ct63")
+shader_parameter/tint_color = Color(0.3, 0.9, 0.48, 0.78)
+shader_parameter/pulse_amount = 0.06

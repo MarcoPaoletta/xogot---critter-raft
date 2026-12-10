@@ -1,0 +1,11 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://btutx8vei7mm1"]
+
+[resource]
+direction = Vector3(0, 1, 0)
+spread = 52.0
+initial_velocity_min = 2.8
+initial_velocity_max = 5.2
+gravity = Vector3(0, -11, 0)
+scale_min = 0.6
+scale_max = 1.4
+color = Color(0.88, 0.98, 1, 0.92)

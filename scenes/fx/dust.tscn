@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bo70ej54o2io8"]
+
+[ext_resource type="Material" uid="uid://d3btgpbjlviqm" path="res://assets/materials/fx_dust_proc.tres" id="1_j0i1r"]
+[ext_resource type="SphereMesh" uid="uid://c6wqxs4ltxgyd" path="res://assets/materials/fx_dust_mesh.tres" id="2_ayrjp"]
+
+[node name="DustFx" type="Node3D" unique_id=1084272263]
+
+[node name="Particles" type="GPUParticles3D" parent="." unique_id=581496743]
+cast_shadow = 0
+emitting = false
+amount = 18
+lifetime = 0.45
+one_shot = true
+explosiveness = 0.92
+process_material = ExtResource("1_j0i1r")
+draw_pass_1 = ExtResource("2_ayrjp")

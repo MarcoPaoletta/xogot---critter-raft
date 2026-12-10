@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ciips13aq0ute"]
+
+[ext_resource type="Shader" uid="uid://b178ut3627sy4" path="res://assets/shaders/held_ring.gdshader" id="1_hlsbo"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_hlsbo")
+shader_parameter/ring_color = Color(0.68, 0.94, 1, 0.92)

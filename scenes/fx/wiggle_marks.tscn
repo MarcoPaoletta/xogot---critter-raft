@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://byfc2a17dyper"]
+
+[ext_resource type="Material" uid="uid://cwwmgtlb04muo" path="res://assets/materials/wiggle_marks.tres" id="1_sf8k0"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_i3ni6"]
+size = Vector2(1.4, 0.9)
+
+[node name="WiggleMarks" type="Node3D" unique_id=50374954]
+
+[node name="Quad" type="MeshInstance3D" parent="." unique_id=2034357445]
+material_override = ExtResource("1_sf8k0")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_i3ni6")

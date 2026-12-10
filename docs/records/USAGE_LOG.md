@@ -21,3 +21,15 @@ Google AI plan in Antigravity, shared with every other session of the account: f
 | **All conversations** | 33 | 164,214 | 0 | 1,306,195 | 12,670 | 5,382 | | |
 
 Start reading from Marco's kickoff screenshot (Google AI Ultra): Gemini 5h 88% left (12% used, resets in 1h 4m), Weekly 47% left (53% used, resets in 2d 21h).
+
+## step3_physics_t1
+Snapshot at 2026-12-10 02:50 UTC (23:50 -0300 local). Conversations counted from 2026-12-09T23:20:00-03:00.
+
+PLAN LIMITS NOT READABLE by this tool and no reading given: stop before building and ask Marco for a screenshot of the Antigravity model selector, Five Hour and Weekly Limit Remaining, then run again with --five-hour and --weekly.
+
+| Conversation | Generations | Input | Cache write | Cache read | Output (thinking incl.) | Thinking | Created | Last change |
+| :-- | --: | --: | --: | --: | --: | --: | :-- | :-- |
+| antigravity-cli cbee3dc9 | 89 | 436,596 | 0 | 10,974,227 | 108,095 | 33,842 | 2026-12-09 23:50 | 2026-12-09 23:50 |
+| **All conversations** | 89 | 436,596 | 0 | 10,974,227 | 108,095 | 33,842 | | |
+
+After Step 3: T1, T4, T5 all PASS

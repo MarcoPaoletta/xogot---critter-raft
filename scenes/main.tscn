@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dsa6ywnlb1llj"]
+
+[ext_resource type="PackedScene" uid="uid://cek1th2ttgbfc" path="res://scenes/world/river_world.tscn" id="1_85g3d"]
+[ext_resource type="PackedScene" uid="uid://ccnvdt137281b" path="res://scenes/raft/raft.tscn" id="2_choun"]
+[ext_resource type="PackedScene" uid="uid://m6g4egdi805f" path="res://scenes/fx/spray.tscn" id="3_ya4ey"]
+[ext_resource type="Script" uid="uid://cwbeha0q6xocq" path="res://scripts/core/drop_controller.gd" id="4_eb6dy"]
+[ext_resource type="Material" uid="uid://cm1ykxpmxl67s" path="res://assets/materials/landing_shadow.tres" id="5_trceg"]
+[ext_resource type="Material" uid="uid://ciips13aq0ute" path="res://assets/materials/held_ring.tres" id="6_a8y0u"]
+[ext_resource type="Script" uid="uid://dn2d2oy2ev0h1" path="res://scripts/fx/fx_pool.gd" id="7_jkv2x"]
+[ext_resource type="PackedScene" uid="uid://ckhi4kmom4ho2" path="res://scenes/camera/camera_rig.tscn" id="8_jbj1t"]
+[ext_resource type="Script" uid="uid://d03e4t1kb84yo" path="res://scripts/core/game_controller.gd" id="9_muem4"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_85g3d"]
+orientation = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_choun"]
+orientation = 1
+
+[node name="Main" type="Node3D" unique_id=1721543240]
+
+[node name="RiverWorld" parent="." unique_id=1501860656 instance=ExtResource("1_85g3d")]
+
+[node name="Raft" parent="." unique_id=1713528777 instance=ExtResource("2_choun")]
+
+[node name="SprayLeft" parent="Raft" unique_id=365555695 instance=ExtResource("3_ya4ey")]
+transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, -1.45, 0.12, -1.1)
+
+[node name="SprayRight" parent="Raft" unique_id=1827795419 instance=ExtResource("3_ya4ey")]
+transform = Transform3D(0.90630776, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, 0.90630776, 1.45, 0.12, -1.1)
+
+[node name="Critters" type="Node3D" parent="." unique_id=986493188]
+
+[node name="DropController" type="Node3D" parent="." unique_id=1715547000]
+script = ExtResource("4_eb6dy")
+
+[node name="LandingShadow" type="MeshInstance3D" parent="DropController" unique_id=289974377]
+visible = false
+material_override = ExtResource("5_trceg")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_85g3d")
+
+[node name="HeldRing" type="MeshInstance3D" parent="DropController" unique_id=741139751]
+visible = false
+material_override = ExtResource("6_a8y0u")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_choun")
+
+[node name="FxPool" type="Node3D" parent="." unique_id=807121318]
+script = ExtResource("7_jkv2x")
+
+[node name="CameraRig" parent="." unique_id=1702432452 instance=ExtResource("8_jbj1t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 6.5, 9)
+
+[node name="GameController" type="Node" parent="." unique_id=2007117642]
+script = ExtResource("9_muem4")
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=251081952]
+
+[node name="ScreenFade" type="ColorRect" parent="UILayer" unique_id=1502899447]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.15, 0.22, 1)
