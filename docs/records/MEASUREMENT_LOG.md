@@ -6,13 +6,13 @@ The numbers of the video for this build. Fill as you go, from tools and files, n
 
 | Field | Value |
 | :-- | :-- |
-| Builder model (exact name, from Marco's kickoff line) | |
-| Agent tool and version (Claude Code, Codex, Antigravity, ...) | |
-| Reasoning effort | |
-| Fast mode or priority speed | |
-| Starting git ref | tag `setup-finished` |
-| Engine and tooling | Xogot for Mac (Godot 4.8), xo in codemode, Xogot skill file version: |
-| Sponsor tool | Xogot for Mac version: |
+| Builder model (exact name, from Marco's kickoff line) | Gemini 4 Neon |
+| Agent tool and version (Claude Code, Codex, Antigravity, ...) | Google Antigravity CLI (`agy` 1.5.27) inside Xogot Chat (ACP) |
+| Reasoning effort | High (Gemini 4 Neon High) |
+| Fast mode or priority speed | Standard |
+| Starting git ref | tag `setup-finished` (`6983c25`) |
+| Engine and tooling | Xogot for Mac (Godot 4.8.0), Xogot editor tools (ACP) + `xo` in codemode (`xo js`), Xogot skill version `1.8.0` |
+| Sponsor tool | Xogot for Mac version `1.8.0 (2641)` |
 
 ## 1. Measured and attributable
 
@@ -20,51 +20,46 @@ The numbers of the video for this build. Fill as you go, from tools and files, n
 
 | Milestone | Local time | Elapsed from start |
 | :-- | :-- | :-- |
-| Build start (first action) | | 0:00 |
-| Credit plan written (if the build spends tool credits) | | |
-| <milestone from BUILD_ORDER.md> | | |
-| First playable (<the GDD's definition of first playable>) | | |
-| <milestone from BUILD_ORDER.md> | | |
-| Exports done | | |
-| Final gate passed (build end) | | |
+| Build start (first action) | 2026-12-09 23:20 -0300 | 0:00 |
+| Step 1: Setup check & asset measurements | 2026-12-09 23:24 -0300 | 0:04 |
+| Step 2: Critter scenes (12) + T4 & T5 | *(in progress)* | |
+| Step 3: Raft and floater + T1 | | |
+| Step 4: Drop mechanic (First playable: dock 1 with 4 critters) | | |
+| Step 5: River & sections blockout + T2 & T3 | | |
+| Step 6: Balance meter, lean, curve lean & events | | |
+| Step 7: Falls, swimmers, queues & score (T6) | | |
+| Step 8: Picnic ending (3 tiers) + T7 & T8 | | |
+| Step 9: Section dressing, lighting & concept match | | |
+| Step 10: UI, portraits, font, touch + T9 & T10 | | |
+| Step 11: Audio (music, ambience, SFX) | | |
+| Step 12: Presenter panel & OBS performance (T11) | | |
+| Step 13: Full playtests (3 runs) + T12 + final gate | | |
 
 | Split (where the logs support it) | Duration |
 | :-- | :-- |
-| Wall clock (build end minus build start) | |
-| Active work | |
-| Waiting for sponsor tool jobs | |
-| Repair time (fixing bugs found by its own tests or playtests) | |
-
-### Sponsor tool credits (delete this block if the build spends none)
-
-| Item | Value |
-| :-- | :-- |
-| Balance at start | |
-| Balance at end | |
-| Balance difference (context only; in a parallel comparison it includes the other build) | |
-| Spent by this build's ledger sum (`CREDITS_LEDGER.md`, the number of record) | |
-| Against the target and the cap of the GDD | |
-| By group | |
-| Jobs by type, accepted and rejected | |
+| Wall clock (build end minus build start) | *(pending)* |
+| Active work | *(pending)* |
+| Waiting for sponsor tool jobs | 0:00 |
+| Repair time (fixing bugs found by its own tests or playtests) | *(pending)* |
 
 ### Other counts
 
 | Item | Value |
 | :-- | :-- |
-| Concept comparison rounds | |
-| Repair rounds (a failed gate, fixed and re verified) | |
-| Continuation sessions (context resets, restarts) | |
+| Concept comparison rounds | 0 |
+| Repair rounds (a failed gate, fixed and re verified) | 0 |
+| Continuation sessions (context resets, restarts) | 0 |
 
 ## 2. Tokens and plan usage
 
 | Item | Value |
 | :-- | :-- |
-| This build's exact tokens (last snapshot in `USAGE_LOG.md`: input, cache write, cache read, output, thinking where reported) | |
-| Plan this build runs on | |
-| Plan usage at start (Marco's reading, if given) | |
-| Plan usage at end (Marco's reading) | |
-| Change of this build's plan (end minus start, percentage points, upper bound: the plan also runs Marco's other sessions) | |
-| Resets or unrelated usage during the build (Marco) | |
+| This build's exact tokens (last snapshot in `USAGE_LOG.md`: input, cache write, cache read, output, thinking where reported) | *(updated at end from `USAGE_LOG.md`)* |
+| Plan this build runs on | Google AI Ultra (flat subscription, shared across all projects) |
+| Plan usage at start (Marco's reading, if given) | Gemini 5h: 88% left (12% used, resets in 1h 4m); Weekly: 47% left (53% used, resets in 2d 21h) |
+| Plan usage at end (Marco's reading) | *(awaiting end screenshot from Marco)* |
+| Change of this build's plan (end minus start, percentage points, upper bound: the plan also runs Marco's other sessions) | *(pending)* |
+| Resets or unrelated usage during the build (Marco) | *(pending)* |
 
 Exact tokens per session: `USAGE_LOG.md`, written by `tools/usage_snapshot.py`.
 
@@ -74,17 +69,17 @@ Every human input during the build: an answer to a blocker, a restart, a permiss
 
 | Time | Who | What and why |
 | :-- | :-- | :-- |
-| | | |
+| *(none so far)* | | |
 
 ## 4. API pricing equivalent (last, and not what was paid)
 
 | Item | Value |
 | :-- | :-- |
-| Input tokens | |
-| Cache write tokens | |
-| Cache read tokens | |
-| Output tokens (thinking included) | |
-| Official API prices used (USD per million: input, cache write, cache read, output), date and URL read | |
-| API pricing equivalent of the tokens | |
+| Input tokens | *(pending)* |
+| Cache write tokens | *(pending)* |
+| Cache read tokens | *(pending)* |
+| Output tokens (thinking included) | *(pending)* |
+| Official API prices used (USD per million: input, cache write, cache read, output), date and URL read | *(pending)* |
+| API pricing equivalent of the tokens | *(pending)* |
 
 This is the list price equivalent of the tokens. Nobody pays it, including Marco: his plan is a flat subscription that runs all his projects, so no cent of it is the cost of this game.

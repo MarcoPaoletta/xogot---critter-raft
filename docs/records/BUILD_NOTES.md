@@ -1,6 +1,32 @@
-# Build notes
+# Critter Raft: Build Notes
 
-Decisions taken during the build where the GDD left a detail open, one line each, with the time and the GDD section.
+Decisions, measurements, tuning values, and video moments logged throughout the build.
 
-| Time | Section | Decision |
+## Step 1: Setup check & asset measurements (2026-12-09 23:20 -0300)
+
+- **Engine & tooling verified:** Xogot for Mac `1.8.0 (2641)` running Godot `4.8.0`, Mobile renderer, Jolt Physics at 120 Hz with physics interpolation enabled. `xo doctor` passed with zero communication errors (`xogot-2`, broker protocol v1); live ACP editor tools (`xogot_editor_state`, `xogot_call_tool`) and `xo js` Code-Mode both respond cleanly.
+- **Asset packs verified:** All four CC0 packs present (`assets/gobkit/animals-1/`, `assets/gobkit/animals-2/`, `assets/gobkit/nature/`, `assets/tinytreats/pleasant-picnic/`). Confirmed zero Kenney files anywhere in `assets/`.
+- **Jolt Physics & Shadow settings configured (Xogot 4.8 exact keys):**
+  - `physics/jolt_physics_3d/simulation/velocity_steps = 12` (was `10`)
+  - `physics/jolt_physics_3d/simulation/position_steps = 4` (was `2`)
+  - `physics/common/max_physics_steps_per_frame = 8` (already `8`)
+  - `rendering/lights_and_shadows/directional_shadow/size = 2048` (was `4096`; `.mobile` already `2048`)
+  - 3D Physics layer names: `1 = World`, `2 = Raft`, `3 = Critters`.
+  - InputMap actions created and bound: `drop`, `rotate_left`, `rotate_right`, `lean_left`, `lean_right`, `pause`, `presenter`, `mute`.
+- **Asset measurements vs `docs/ASSETS.md`:**
+  - All 12 passenger critters + Fugu + nature models + picnic props measured in Xogot via `xo eval`.
+  - Every `animals-1` model (`Hippo`, `Rhino`, `Corgi`, `Red`, `Duck`) has animation track `clip` (4.958 s, 120 frames at 24 fps) and `Root(-90° X)/Root2(+90° X)` rig wrapper; raw mesh AABB axes Y/Z are swapped in bind mesh space and match `docs/ASSETS.md` to 0.001 units after rig orientation.
+  - Every `animals-2` model (`Boar`, `Whale`, `Goat`, `Seal`, `Owl`, `Rat`, `Bee`, `Fugu`) has animation track `Take 001` (4.958 s, 120 frames at 24 fps).
+  - **Important finding on `Boar.glb`:** The unskinned mesh AABB is `0.032 x 0.046 x 0.035` because its `Skeleton3D` root bone carries a `100.0` scale and `-90°` X rotation; once skinned, its rendered size is `3.155 x 3.526 x 4.574` matching `docs/ASSETS.md` (scale `0.24107`).
+  - Off-center offsets confirmed: `Whale` Z center `-0.652`, Y base `+0.419`; `Seal` Z center `-0.774`; `Bee` Z center `-0.710`; `Fugu` Y base `+0.508`.
+  - Nature kit confirmed in cm (`TreeHigh001` height 849.1 cm = 8.49 m at 0.01 scale; `TreeMed001` 5.96 m; `TreeLow001` 4.32 m; `Rock001` 2.13 m; `Cliff001` 6.95 m; `MountainFar001` 7.36 m; `Bush001` 1.40 m).
+  - Tiny Treats picnic blanket `picnic_blanket_red.gltf` is `5.0 x 0.1 x 4.0 m`, `picnic_basket_round.gltf` is `1.21 x 1.03 x 0.94 m`.
+- **Material & lighting decision for Gobkit models:** Gobkit models ship with unlit/flat vertex-atlas materials; we keep their crisp, bright stylized colors while letting the world directional light, warm ambient sky, and shadows give depth matching Concepts 1–3.
+
+## Video moments
+
+| Time (local) | Tool | What it did |
 | :-- | :-- | :-- |
+| 23:20 | `xogot_editor_state` / `xo doctor` | Verified live Xogot 4.8 editor connection, ACP tools, and `xo` Code-Mode |
+| 23:22 | `xo eval` | Measured all 12 Gobkit critters, Fugu, nature kit, and Tiny Treats picnic assets and inspected Jolt 4.8 solver settings |
+| 23:23 | `xo project setting set` / `xo inputmap` | Raised Jolt solver to 12 velocity / 4 position steps, set 2048 directional shadow atlas, named 3D physics layers, and configured all 8 InputMap actions |
