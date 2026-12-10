@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bx63ijvfd2tju"]
+
+[ext_resource type="Script" uid="uid://5oxled70ixlb" path="res://scripts/critters/critter.gd" id="1_xj0d6"]
+[ext_resource type="PackedScene" uid="uid://bbtp5tj0uv28a" path="res://assets/gobkit/animals-2/Boar.glb" id="2_sqe5v"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hfpia"]
+friction = 0.9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_374p7"]
+size = Vector3(0.64, 0.68, 0.86)
+
+[node name="CritterBoar" type="RigidBody3D" unique_id=532035227]
+collision_layer = 4
+collision_mask = 7
+mass = 6.0
+physics_material_override = SubResource("PhysicsMaterial_hfpia")
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0.272, 0)
+contact_monitor = true
+max_contacts_reported = 6
+linear_damp = 0.2
+angular_damp = 1.2
+script = ExtResource("1_xj0d6")
+critter_id = "boar"
+display_name = "Boar"
+collider_height = 0.68
+footprint_radius = 0.4
+anim_track_name = "Take 001"
+squeak_pitch_base = 0.88
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1027015388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+shape = SubResource("BoxShape3D_374p7")
+
+[node name="Visual" type="Node3D" parent="." unique_id=661191430]
+
+[node name="Model" parent="Visual" unique_id=1577737686 instance=ExtResource("2_sqe5v")]
+transform = Transform3D(0.24107, 0, 0, 0, 0.24107, 0, 0, 0, 0.24107, 0, 0, 0)

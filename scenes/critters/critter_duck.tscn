@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://c5ioucxj40uly"]
+
+[ext_resource type="Script" uid="uid://5oxled70ixlb" path="res://scripts/critters/critter.gd" id="1_6c1ll"]
+[ext_resource type="PackedScene" uid="uid://c30xihyojmu5o" path="res://assets/gobkit/animals-1/Duck.glb" id="2_h6fgg"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_iti3w"]
+friction = 0.9
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_itdej"]
+height = 0.51
+radius = 0.21
+
+[node name="CritterDuck" type="RigidBody3D" unique_id=1647529659]
+collision_layer = 4
+collision_mask = 7
+mass = 1.6
+physics_material_override = SubResource("PhysicsMaterial_iti3w")
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0.204, 0)
+contact_monitor = true
+max_contacts_reported = 6
+linear_damp = 0.2
+angular_damp = 1.2
+script = ExtResource("1_6c1ll")
+critter_id = "duck"
+display_name = "Duck"
+weight_class = "light"
+collider_height = 0.51
+footprint_radius = 0.25
+squeak_pitch_base = 1.32
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1944264741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.255, 0)
+shape = SubResource("CylinderShape3D_itdej")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1375716094]
+
+[node name="Model" parent="Visual" unique_id=934308254 instance=ExtResource("2_h6fgg")]
+transform = Transform3D(0.00142, 0, 0, 0, 0.00142, 0, 0, 0, 0.00142, 0, 0, 0)

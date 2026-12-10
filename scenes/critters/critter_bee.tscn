@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b7mattu7aogep"]
+
+[ext_resource type="Script" uid="uid://5oxled70ixlb" path="res://scripts/critters/critter.gd" id="1_t0x0w"]
+[ext_resource type="PackedScene" uid="uid://4v1iedpykhny" path="res://assets/gobkit/animals-2/Bee.glb" id="2_lc4vu"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ab77v"]
+friction = 0.9
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_c6v3h"]
+radius = 0.24
+
+[node name="CritterBee" type="RigidBody3D" unique_id=2127295187]
+collision_layer = 4
+collision_mask = 7
+mass = 1.2
+physics_material_override = SubResource("PhysicsMaterial_ab77v")
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0.192, 0)
+contact_monitor = true
+max_contacts_reported = 6
+linear_damp = 0.2
+angular_damp = 1.2
+script = ExtResource("1_t0x0w")
+critter_id = "bee"
+display_name = "Bee"
+weight_class = "light"
+collider_height = 0.48
+footprint_radius = 0.28
+is_flutterer = true
+anim_track_name = "Take 001"
+squeak_pitch_base = 1.55
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1631933756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+shape = SubResource("SphereShape3D_c6v3h")
+
+[node name="Visual" type="Node3D" parent="." unique_id=939673419]
+
+[node name="Model" parent="Visual" unique_id=1044391388 instance=ExtResource("2_lc4vu")]
+transform = Transform3D(0.14238, 0, 0, 0, 0.14238, 0, 0, 0, 0.14238, 0, 0, 0.101)

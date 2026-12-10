@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cnea8owmgku7h"]
+
+[ext_resource type="Script" uid="uid://5oxled70ixlb" path="res://scripts/critters/critter.gd" id="1_lvj4l"]
+[ext_resource type="PackedScene" uid="uid://cda7whx4walg8" path="res://assets/gobkit/animals-1/Red.glb" id="2_yt0cp"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_vkt2r"]
+friction = 0.9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_10wxh"]
+size = Vector3(0.71, 0.62, 0.76)
+
+[node name="CritterRedPanda" type="RigidBody3D" unique_id=962415860]
+collision_layer = 4
+collision_mask = 7
+mass = 3.5
+physics_material_override = SubResource("PhysicsMaterial_vkt2r")
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0.248, 0)
+contact_monitor = true
+max_contacts_reported = 6
+linear_damp = 0.2
+angular_damp = 1.2
+script = ExtResource("1_lvj4l")
+critter_id = "red_panda"
+display_name = "Red Panda"
+weight_class = "medium"
+collider_height = 0.62
+footprint_radius = 0.38
+squeak_pitch_base = 1.12
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1327467377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+shape = SubResource("BoxShape3D_10wxh")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1533961093]
+
+[node name="Model" parent="Visual" unique_id=896520342 instance=ExtResource("2_yt0cp")]
+transform = Transform3D(0.00208, 0, 0, 0, 0.00208, 0, 0, 0, 0.00208, 0, 0, 0)

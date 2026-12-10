@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://qdobnxffkj26"]
+
+[ext_resource type="PackedScene" uid="uid://bdeflc0wnnkxl" path="res://scenes/critters/critter_hippo.tscn" id="1_xe53l"]
+[ext_resource type="PackedScene" uid="uid://ccjtvxcusgyu8" path="res://scenes/critters/critter_rhino.tscn" id="2_d45v0"]
+[ext_resource type="PackedScene" uid="uid://bx63ijvfd2tju" path="res://scenes/critters/critter_boar.tscn" id="3_u632a"]
+[ext_resource type="PackedScene" uid="uid://bpkpqn2i1yhj1" path="res://scenes/critters/critter_whale.tscn" id="4_xtwu0"]
+[ext_resource type="PackedScene" uid="uid://cfoq0dgafe62v" path="res://scenes/critters/critter_corgi.tscn" id="5_5ctv4"]
+[ext_resource type="PackedScene" uid="uid://cnea8owmgku7h" path="res://scenes/critters/critter_red_panda.tscn" id="6_qvvc1"]
+[ext_resource type="PackedScene" uid="uid://bkewbob4vtksc" path="res://scenes/critters/critter_goat.tscn" id="7_mipdy"]
+[ext_resource type="PackedScene" uid="uid://bn3q5pxgo40uy" path="res://scenes/critters/critter_seal.tscn" id="8_qb6s6"]
+[ext_resource type="PackedScene" uid="uid://c84xw14dcbexw" path="res://scenes/critters/critter_owl.tscn" id="9_kc0mi"]
+[ext_resource type="PackedScene" uid="uid://c5ioucxj40uly" path="res://scenes/critters/critter_duck.tscn" id="10_06tx5"]
+[ext_resource type="PackedScene" uid="uid://bnl3uik06wmqq" path="res://scenes/critters/critter_rat.tscn" id="11_h0ogk"]
+[ext_resource type="PackedScene" uid="uid://b7mattu7aogep" path="res://scenes/critters/critter_bee.tscn" id="12_x40wt"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tcjeh"]
+sky_top_color = Color(0.38, 0.45, 0.55, 1)
+sky_horizon_color = Color(0.65, 0.65, 0.67, 1)
+ground_bottom_color = Color(0.2, 0.17, 0.13, 1)
+ground_horizon_color = Color(0.65, 0.65, 0.67, 1)
+
+[sub_resource type="Sky" id="Sky_dyjrr"]
+sky_material = SubResource("ProceduralSkyMaterial_tcjeh")
+
+[sub_resource type="Environment" id="Environment_ypc35"]
+background_mode = 2
+sky = SubResource("Sky_dyjrr")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1h1n8"]
+rough = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bhihr"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6x0lu"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_pmaqa"]
+friction = 0.9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8ds08"]
+size = Vector3(0.9, 0.76, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6ryha"]
+size = Vector3(0.9, 0.76, 1)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mm4gx"]
+friction = 0.9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6aj63"]
+size = Vector3(0.9, 0.76, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e3uds"]
+size = Vector3(0.9, 0.76, 1)
+
+[node name="CritterTestFloor" type="Node3D" unique_id=1894225673]
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1666068877]
+transform = Transform3D(0.8660254, -0.37157243, 0.33456528, 0, 0.66913056, 0.74314487, -0.5, -0.64358234, 0.57948405, 0, 0, 0)
+light_energy = 1.3
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1320550939]
+environment = SubResource("Environment_ypc35")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2140052880]
+transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, 0, 2.2, 6.2)
+fov = 50.0
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=557026597]
+physics_material_override = SubResource("PhysicsMaterial_1h1n8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=329122504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_bhihr")
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor" unique_id=114798470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_6x0lu")
+
+[node name="LevelBack" type="StaticBody3D" parent="." unique_id=313161669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.38, 1.5)
+physics_material_override = SubResource("PhysicsMaterial_pmaqa")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LevelBack" unique_id=58438785]
+shape = SubResource("BoxShape3D_8ds08")
+
+[node name="Mesh" type="MeshInstance3D" parent="LevelBack" unique_id=281181178]
+mesh = SubResource("BoxMesh_6ryha")
+
+[node name="TiltedBack" type="StaticBody3D" parent="." unique_id=561629976]
+transform = Transform3D(1, 0, 0, 0, 0.99026805, -0.1391731, 0, 0.1391731, 0.99026805, 3, 0.38, 1.5)
+physics_material_override = SubResource("PhysicsMaterial_mm4gx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TiltedBack" unique_id=1741972183]
+shape = SubResource("BoxShape3D_6aj63")
+
+[node name="Mesh" type="MeshInstance3D" parent="TiltedBack" unique_id=1028591200]
+mesh = SubResource("BoxMesh_e3uds")
+
+[node name="Lineup" type="Node3D" parent="." unique_id=1373118014]
+
+[node name="hippo" parent="Lineup" unique_id=332317089 instance=ExtResource("1_xe53l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -1.5)
+freeze = true
+
+[node name="rhino" parent="Lineup" unique_id=402389142 instance=ExtResource("2_d45v0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -1.5)
+freeze = true
+
+[node name="boar" parent="Lineup" unique_id=532035227 instance=ExtResource("3_u632a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -1.5)
+freeze = true
+
+[node name="whale" parent="Lineup" unique_id=139449564 instance=ExtResource("4_xtwu0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -1.5)
+freeze = true
+
+[node name="corgi" parent="Lineup" unique_id=1761924723 instance=ExtResource("5_5ctv4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -1.5)
+freeze = true
+
+[node name="red_panda" parent="Lineup" unique_id=962415860 instance=ExtResource("6_qvvc1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -1.5)
+freeze = true
+
+[node name="goat" parent="Lineup" unique_id=857295304 instance=ExtResource("7_mipdy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -1.5)
+freeze = true
+
+[node name="seal" parent="Lineup" unique_id=929203247 instance=ExtResource("8_qb6s6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -1.5)
+freeze = true
+
+[node name="owl" parent="Lineup" unique_id=120513631 instance=ExtResource("9_kc0mi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -1.5)
+freeze = true
+
+[node name="duck" parent="Lineup" unique_id=1647529659 instance=ExtResource("10_06tx5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -1.5)
+freeze = true
+
+[node name="rat" parent="Lineup" unique_id=2138813268 instance=ExtResource("11_h0ogk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -1.5)
+freeze = true
+
+[node name="bee" parent="Lineup" unique_id=2127295187 instance=ExtResource("12_x40wt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -1.5)
+freeze = true

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cfoq0dgafe62v"]
+
+[ext_resource type="Script" uid="uid://5oxled70ixlb" path="res://scripts/critters/critter.gd" id="1_gd6qi"]
+[ext_resource type="PackedScene" uid="uid://qqexylfocit" path="res://assets/gobkit/animals-1/Corgi.glb" id="2_fm4hl"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_b11ob"]
+friction = 0.9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d5yr7"]
+size = Vector3(0.58, 0.64, 0.68)
+
+[node name="CritterCorgi" type="RigidBody3D" unique_id=1761924723]
+collision_layer = 4
+collision_mask = 7
+mass = 4.0
+physics_material_override = SubResource("PhysicsMaterial_b11ob")
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0.256, 0)
+contact_monitor = true
+max_contacts_reported = 6
+linear_damp = 0.2
+angular_damp = 1.2
+script = ExtResource("1_gd6qi")
+critter_id = "corgi"
+display_name = "Corgi"
+weight_class = "medium"
+collider_height = 0.64
+footprint_radius = 0.35
+squeak_pitch_base = 1.05
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=826238493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+shape = SubResource("BoxShape3D_d5yr7")
+
+[node name="Visual" type="Node3D" parent="." unique_id=320286638]
+
+[node name="Model" parent="Visual" unique_id=171803217 instance=ExtResource("2_fm4hl")]
+transform = Transform3D(0.00198, 0, 0, 0, 0.00198, 0, 0, 0, 0.00198, 0, 0, 0)

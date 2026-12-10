@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dkdxs8qg2nrfd"]
+
+[ext_resource type="Script" uid="uid://5oxled70ixlb" path="res://scripts/critters/critter.gd" id="1_ib1hb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a2tnv"]
+
+[node name="CritterBase" type="RigidBody3D" unique_id=416402526]
+collision_layer = 4
+collision_mask = 7
+center_of_mass_mode = 1
+contact_monitor = true
+max_contacts_reported = 6
+linear_damp = 0.2
+angular_damp = 1.2
+script = ExtResource("1_ib1hb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1179383753]
+shape = SubResource("BoxShape3D_a2tnv")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1239094293]

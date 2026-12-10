@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bnl3uik06wmqq"]
+
+[ext_resource type="Script" uid="uid://5oxled70ixlb" path="res://scripts/critters/critter.gd" id="1_u650p"]
+[ext_resource type="PackedScene" uid="uid://b8ym6qts04e3w" path="res://assets/gobkit/animals-2/Rat.glb" id="2_tme03"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qhhw4"]
+friction = 0.9
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mdacu"]
+radius = 0.23
+height = 0.74
+
+[node name="CritterRat" type="RigidBody3D" unique_id=2138813268]
+collision_layer = 4
+collision_mask = 7
+mass = 1.2
+physics_material_override = SubResource("PhysicsMaterial_qhhw4")
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0.184, 0)
+contact_monitor = true
+max_contacts_reported = 6
+linear_damp = 0.2
+angular_damp = 1.2
+script = ExtResource("1_u650p")
+critter_id = "rat"
+display_name = "Rat"
+weight_class = "light"
+collider_height = 0.46
+footprint_radius = 0.34
+anim_track_name = "Take 001"
+squeak_pitch_base = 1.44
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1935519415]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.23, 0)
+shape = SubResource("CapsuleShape3D_mdacu")
+
+[node name="Visual" type="Node3D" parent="." unique_id=252547322]
+
+[node name="Model" parent="Visual" unique_id=1912726034 instance=ExtResource("2_tme03")]
+transform = Transform3D(0.15003, 0, 0, 0, 0.15003, 0, 0, 0, 0.15003, 0, 0, 0.031)

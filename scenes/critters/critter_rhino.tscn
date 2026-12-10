@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://ccjtvxcusgyu8"]
+
+[ext_resource type="Script" uid="uid://5oxled70ixlb" path="res://scripts/critters/critter.gd" id="1_sh6in"]
+[ext_resource type="PackedScene" uid="uid://botwf8qqespq7" path="res://assets/gobkit/animals-1/Rhino.glb" id="2_4gmnt"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_hqdjl"]
+friction = 0.9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4ej2"]
+size = Vector3(0.76, 0.76, 0.96)
+
+[node name="CritterRhino" type="RigidBody3D" unique_id=402389142]
+collision_layer = 4
+collision_mask = 7
+mass = 8.0
+physics_material_override = SubResource("PhysicsMaterial_hqdjl")
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0.304, 0)
+contact_monitor = true
+max_contacts_reported = 6
+linear_damp = 0.2
+angular_damp = 1.2
+script = ExtResource("1_sh6in")
+critter_id = "rhino"
+display_name = "Rhino"
+footprint_radius = 0.46
+squeak_pitch_base = 0.82
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1574121163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
+shape = SubResource("BoxShape3D_g4ej2")
+
+[node name="Visual" type="Node3D" parent="." unique_id=828691615]
+
+[node name="Model" parent="Visual" unique_id=1813963669 instance=ExtResource("2_4gmnt")]
+transform = Transform3D(0.00247, 0, 0, 0, 0.00247, 0, 0, 0, 0.00247, 0, 0, 0)

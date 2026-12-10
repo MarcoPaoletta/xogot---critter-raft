@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bpkpqn2i1yhj1"]
+
+[ext_resource type="Script" uid="uid://5oxled70ixlb" path="res://scripts/critters/critter.gd" id="1_vnwoi"]
+[ext_resource type="PackedScene" uid="uid://dogl7t5w8juv" path="res://assets/gobkit/animals-2/Whale.glb" id="2_8wt0t"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8ajcd"]
+friction = 0.6
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8uw6j"]
+radius = 0.34
+height = 1.26
+
+[node name="CritterWhale" type="RigidBody3D" unique_id=139449564]
+collision_layer = 4
+collision_mask = 7
+mass = 10.0
+physics_material_override = SubResource("PhysicsMaterial_8ajcd")
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0.272, 0)
+contact_monitor = true
+max_contacts_reported = 6
+linear_damp = 0.2
+angular_damp = 1.2
+script = ExtResource("1_vnwoi")
+critter_id = "whale"
+display_name = "Whale"
+collider_height = 0.68
+footprint_radius = 0.56
+anim_track_name = "Take 001"
+squeak_pitch_base = 0.72
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1455345004]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.34, 0)
+shape = SubResource("CapsuleShape3D_8uw6j")
+
+[node name="Visual" type="Node3D" parent="." unique_id=428974344]
+
+[node name="Model" parent="Visual" unique_id=43511052 instance=ExtResource("2_8wt0t")]
+transform = Transform3D(0.25748, 0, 0, 0, 0.25748, 0, 0, 0, 0.25748, 0, -0.108, 0.168)

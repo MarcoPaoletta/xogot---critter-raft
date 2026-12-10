@@ -3,8 +3,8 @@
 | Step | Name | Status | Tests / Evidence |
 | --: | :-- | :-- | :-- |
 | 1 | Setup check & asset measurements | Done | Packs verified, zero Kenney, Jolt 12/4 + InputMap set |
-| 2 | Critter scenes (12) + Fugu | In progress | T4, T5 pending |
-| 3 | Raft & floater | Pending | T1 pending |
+| 2 | Critter scenes (12) + Fugu | Done | T4 PASS (20/20), T5 PASS, `step2_critter_lineup.png` |
+| 3 | Raft & floater | In progress | T1 pending |
 | 4 | The drop (signature, first playable) | Pending | Perceptual gate pending |
 | 5 | River & sections blockout | Pending | T2, T3 pending |
 | 6 | Balance meter & lean | Pending | |

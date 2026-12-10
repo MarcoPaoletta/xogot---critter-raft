@@ -30,3 +30,13 @@ Decisions, measurements, tuning values, and video moments logged throughout the 
 | 23:20 | `xogot_editor_state` / `xo doctor` | Verified live Xogot 4.8 editor connection, ACP tools, and `xo` Code-Mode |
 | 23:22 | `xo eval` | Measured all 12 Gobkit critters, Fugu, nature kit, and Tiny Treats picnic assets and inspected Jolt 4.8 solver settings |
 | 23:23 | `xo project setting set` / `xo inputmap` | Raised Jolt solver to 12 velocity / 4 position steps, set 2048 directional shadow atlas, named 3D physics layers, and configured all 8 InputMap actions |
+| 23:31 | `xo js` | Authored `critter_base.tscn`, all 12 `critter_<name>.tscn`, `fugu_swimmer.tscn`, and `held_ghost_rim.tres` with exact scales, colliders, masses, and lowered CoM |
+| 23:33 | `xo project run` / `xo game eval` / `xo editor screenshot` | Verified all 12 critters visually (`step2_critter_lineup.png`) and passed T4 (20/20) and T5 (level stays, 8° slides) with zero errors |
+
+## Step 2: Critter scenes & T4/T5 (2026-12-09 23:34 -0300)
+
+- Built `scenes/critters/critter_base.tscn`, all 12 `scenes/critters/critter_<name>.tscn` (`hippo`, `rhino`, `boar`, `whale`, `corgi`, `red_panda`, `goat`, `seal`, `owl`, `duck`, `rat`, `bee`), and `scenes/critters/fugu_swimmer.tscn`.
+- Each critter uses one primitive collider (box, upright cylinder, lying capsule along Z, or sphere) centered on the visual body with origin at feet (`y = 0`), custom CoM lowered 10% below collider center (`0.40 * height`), settle assist (`angular_damp = 5.0` for `0.5 s` on first contact, returning to `1.2`), and range-looped 24 fps animations (`idle`, `cheer`, `swim`; never `dead`).
+- Visual lineup verified in `docs/records/evidence/step2_critter_lineup.png`: all 12 critters face `+Z`, match GDD/ASSETS scale table, sit flush on floor.
+- **T4 PASS:** 20/20 light-on-heavy drops (`duck`/`owl` onto `hippo` from `0.9 m`) stayed on and settled cleanly (max settle `0.01 s < 1.5 s`).
+- **T5 PASS:** `seal` stayed on 0° level back (`drift = 0.00 m`, `y = 0.75 m`) and slid off 8° tilted back (`drift = 0.87 m`, `y = 0.16 m`).

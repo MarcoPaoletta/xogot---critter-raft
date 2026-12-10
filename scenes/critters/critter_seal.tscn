@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bn3q5pxgo40uy"]
+
+[ext_resource type="Script" uid="uid://5oxled70ixlb" path="res://scripts/critters/critter.gd" id="1_7lyn4"]
+[ext_resource type="PackedScene" uid="uid://c8edusraegx6c" path="res://assets/gobkit/animals-2/Seal.glb" id="2_y84b3"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_y84b3"]
+friction = 0.35
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_bngwg"]
+radius = 0.29
+height = 1.05
+
+[node name="CritterSeal" type="RigidBody3D" unique_id=929203247]
+collision_layer = 4
+collision_mask = 7
+mass = 4.0
+physics_material_override = SubResource("PhysicsMaterial_y84b3")
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, 0.232, 0)
+contact_monitor = true
+max_contacts_reported = 6
+linear_damp = 0.2
+angular_damp = 1.2
+script = ExtResource("1_7lyn4")
+critter_id = "seal"
+display_name = "Seal"
+weight_class = "medium"
+collider_height = 0.58
+footprint_radius = 0.46
+is_slippery = true
+anim_track_name = "Take 001"
+squeak_pitch_base = 1.08
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1068776255]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.29, 0)
+shape = SubResource("CapsuleShape3D_bngwg")
+
+[node name="Visual" type="Node3D" parent="." unique_id=523798648]
+
+[node name="Model" parent="Visual" unique_id=1604598084 instance=ExtResource("2_y84b3")]
+transform = Transform3D(0.22393, 0, 0, 0, 0.22393, 0, 0, 0, 0.22393, 0, 0, 0.173)
