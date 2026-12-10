@@ -12,6 +12,6 @@
 | 8 | Picnic ending (3 tiers) | Done | T7 PASS (3 stars, Big tier, 12 cheering), T8 PASS (Small tier, restart), `step8_picnic_big.png` |
 | 9 | Section dressing & lighting | Done | 4 dressed sections + `rock_river.tscn`, `step9_four_sections_grid.png` |
 | 10 | UI, portraits, font & touch | Done | T9 PASS, T10 PASS (`0.67s`), `step10_title.png`, `comparison-01/02/03.png` |
-| 11 | Audio (music, ambience, SFX) | In progress | |
-| 12 | Presenter panel & OBS benchmark | Pending | T11 pending |
+| 11 | Audio (music, ambience, SFX) | Done | 18 acoustic WAVs (48s river loop, fanfare, 4 ambiences, 11 SFX) + `AudioController` |
+| 12 | Presenter panel & OBS benchmark | In progress | T11 pending |
 | 13 | Full playtests & fixes | Pending | 3 runs + T12 pending |

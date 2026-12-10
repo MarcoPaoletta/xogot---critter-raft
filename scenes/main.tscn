@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dbb6inahrepe2" path="res://scenes/ui/title.tscn" id="11_a8y0u"]
 [ext_resource type="PackedScene" uid="uid://c63e4a0ub2dkm" path="res://scenes/ui/pause.tscn" id="12_jkv2x"]
 [ext_resource type="PackedScene" uid="uid://c00g4a33a330p" path="res://scenes/ui/end_panel.tscn" id="13_jbj1t"]
+[ext_resource type="PackedScene" uid="uid://cx8sdw4hvg3up" path="res://scenes/audio/audio_controller.tscn" id="14_a8y0u"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_85g3d"]
 orientation = 1
@@ -77,3 +78,5 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.08, 0.15, 0.22, 1)
+
+[node name="AudioController" parent="." unique_id=35047254 instance=ExtResource("14_a8y0u")]

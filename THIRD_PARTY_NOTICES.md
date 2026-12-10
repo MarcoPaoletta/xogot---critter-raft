@@ -20,6 +20,7 @@ Added during the build, one row each (path, author, license, source). Only CC0, 
 | Path | Author | License | Source |
 | :-- | :-- | :-- | :-- |
 | `assets/fonts/Fredoka.ttf` | Milena Brandão / Hafontia | SIL OFL 1.1 (`assets/fonts/OFL.txt`) | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/fredoka) |
+| `assets/audio/**` (18 WAV files) | Project-authored (synthesized in-project) | MIT | Logged in `docs/records/AUDIO_LICENSES.md` |
 
 ## Project authored
 

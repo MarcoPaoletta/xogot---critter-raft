@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cx8sdw4hvg3up"]
+
+[ext_resource type="Script" uid="uid://cfy3xniksnlfm" path="res://scripts/core/audio_controller.gd" id="1_fggnm"]
+
+[node name="AudioController" type="Node" unique_id=35047254]
+script = ExtResource("1_fggnm")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=837518820]
+
+[node name="FanfarePlayer" type="AudioStreamPlayer" parent="." unique_id=1462123084]
+
+[node name="AmbRiver" type="AudioStreamPlayer" parent="." unique_id=1682912888]
+
+[node name="AmbRapids" type="AudioStreamPlayer" parent="." unique_id=1467304927]
+
+[node name="AmbBirds" type="AudioStreamPlayer" parent="." unique_id=72961918]
+
+[node name="AmbCrickets" type="AudioStreamPlayer" parent="." unique_id=626747798]
+
+[node name="SfxPool" type="Node" parent="." unique_id=1601947882]
+
+[node name="Sfx0" type="AudioStreamPlayer" parent="SfxPool" unique_id=1700177292]
+
+[node name="Sfx1" type="AudioStreamPlayer" parent="SfxPool" unique_id=29302363]
+
+[node name="Sfx2" type="AudioStreamPlayer" parent="SfxPool" unique_id=431358233]
+
+[node name="Sfx3" type="AudioStreamPlayer" parent="SfxPool" unique_id=1259361471]
+
+[node name="Sfx4" type="AudioStreamPlayer" parent="SfxPool" unique_id=1354565852]
+
+[node name="Sfx5" type="AudioStreamPlayer" parent="SfxPool" unique_id=1150643500]
+
+[node name="Sfx6" type="AudioStreamPlayer" parent="SfxPool" unique_id=1023746971]
+
+[node name="Sfx7" type="AudioStreamPlayer" parent="SfxPool" unique_id=1967806259]

@@ -31,8 +31,8 @@ The numbers of the video for this build. Fill as you go, from tools and files, n
 | Step 8: Picnic ending (3 tiers) + T7 & T8 | 2026-12-10 00:21 -0300 | 1:01 |
 | Step 9: Section dressing, lighting & concept match | 2026-12-10 00:30 -0300 | 1:10 |
 | Step 10: UI, portraits, font, touch + T9 & T10 | 2026-12-10 00:42 -0300 | 1:22 |
-| Step 11: Audio (music, ambience, SFX) | *(in progress)* | |
-| Step 12: Presenter panel & OBS performance (T11) | | |
+| Step 11: Audio (music, ambience, SFX) | 2026-12-10 00:48 -0300 | 1:28 |
+| Step 12: Presenter panel & OBS performance (T11) | *(in progress)* | |
 | Step 13: Full playtests (3 runs) + T12 + final gate | | |
 
 | Split (where the logs support it) | Duration |

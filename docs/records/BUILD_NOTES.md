@@ -86,3 +86,11 @@ Decisions, measurements, tuning values, and video moments logged throughout the 
 - **Concept Match comparisons (`comparison-01.png`, `comparison-02.png`, `comparison-03.png`)**: Matched Concept 1–3 layout, palette, and HUD; spotted and fixed `0.0m` height on direct picnic jump (`_recompute_tower_height_now()`) and deepened Section 1 water teal slightly closer to Concept 1.
 - **T9 PASS:** Keyboard (Q/E rotate, Space drop, A/D lean), Mouse (aim, wheel rotate, click drop, cursor lean), and Emulated Touch (120px-above-finger drag, touch rotate buttons, lift drop, screen-edge lean) all verified.
 - **T10 PASS:** Play button to first critter drop took `0.67 s` (`< 10.0 s`).
+
+## Step 11: Audio (Music, Ambience & SFX) (2026-12-10 00:48 -0300)
+
+- Synthesized 18 normalized cozy acoustic WAV assets (project-authored MIT, zero Kenney, all logged in `AUDIO_LICENSES.md` and `THIRD_PARTY_NOTICES.md`):
+  - Music: 48.0 s Karplus-Strong nylon ukulele/guitar + marimba + soft shaker river loop (`river_acoustic_loop.wav`), 3.0 s picnic fanfare (`picnic_fanfare.wav`), 24.0 s sunset calm loop (`picnic_calm_loop.wav`).
+  - Ambience: `river_gentle.wav`, `rapids_roar.wav` (crossfades in Section 3), `meadow_birds.wav` (Sections 1–2), `evening_crickets.wav` (Section 4 & Picnic).
+  - SFX (all played with ±8% random pitch variation from pre-allocated 8-player pool): `pickup_pop`, `drop_whoosh`, `thump_heavy`/`thump_medium`/`thump_light`, `critter_squeak` (scaled by critter mass), `splash`, `raft_creak`, `dock_bell`, `rope_untie`, `star_chime` (ascending triad), `confetti`, `ui_click`.
+- Authored modular `scenes/audio/audio_controller.tscn` (`scripts/core/audio_controller.gd`) and wired into `scenes/main.tscn`, Pause menu volume sliders, and `M` mute toggle.
