@@ -123,3 +123,5 @@ PLAN LIMITS NOT READABLE by this tool and no reading given: stop before building
 API pricing equivalent of the tokens above at 3.00,0.00,0.15,15.00 USD per million: 32.51 USD. Not what was paid: the plan is a flat subscription shared by every project of the user.
 
 V2 complete (2026-12-10 10:56 -0300, 0:32 elapsed): all 8 Marco playtest items verified + T11 (59.99 FPS) + T12 PASS + 0 warnings/errors
+
+V2 end reading from Marco's screenshot (2026-12-10, taken about 15:48 -0300, almost 5h after V2 ended, so the 5h figure does not measure V2): Gemini 5h 100% left (0% used), Weekly 41% left (59% used, +3 pp vs V2 start, resets in 2d 5h)

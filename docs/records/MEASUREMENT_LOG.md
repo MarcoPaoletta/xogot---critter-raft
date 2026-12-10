@@ -93,7 +93,8 @@ This is the list price equivalent of the tokens. Nobody pays it, including Marco
 | :-- | :-- |
 | V2 start / end (local time) | `2026-12-10 10:24 -0300` to `2026-12-10 10:57 -0300` (`0:33` wall clock) |
 | Plan usage at V2 start (Marco's screenshot, saved locally `_raw_v2_plan_limits_start.jpg`) | Gemini 5h: `100% left` (`0% used`); Weekly: `44% left` (`56% used`, resets in `2d 10h`) |
-| Plan usage at V2 end (Marco's reading) | *(awaiting end screenshot from Marco)* |
+| Plan usage at V2 end (Marco's screenshot, saved locally `_raw_v2_plan_limits_end.webp`) | Gemini 5h: `100% left` (`0% used`); Weekly: `41% left` (`59% used`, resets in `2d 5h`) |
+| Change of V2's plan usage (end minus start, percentage points, upper bound: the plan also runs Marco's other sessions) | **Weekly: +3 percentage points** (56% -> 59% used); **5h:** not measurable, the end reading was taken about 15:48 -0300, almost five hours after V2 ended, so the window had already recovered |
 | V2 delta tokens (`v2_end` minus `v2_start`, 37 generations) | Input: `3,392,660`; Cache write: `0`; Cache read: `9,434,262`; Output (thinking incl.): `72,926` (Thinking: `17,538`) |
 | Cumulative V1 + V2 tokens (`USAGE_LOG.md`, 336 generations) | Input: `5,125,868`; Cache write: `0`; Cache read: `69,746,160`; Output (thinking incl.): `444,718` (Thinking: `119,897`) |
 | V2 interventions | `none` (after Marco's V2 feedback kickoff) |
