@@ -28,8 +28,8 @@ The numbers of the video for this build. Fill as you go, from tools and files, n
 | Step 5: River & sections blockout + T2 & T3 | 2026-12-10 00:16 -0300 | 0:56 |
 | Step 6: Balance meter, lean, curve lean & events | 2026-12-10 00:16 -0300 | 0:56 |
 | Step 7: Falls, swimmers, queues & score (T6) | 2026-12-10 00:16 -0300 | 0:56 |
-| Step 8: Picnic ending (3 tiers) + T7 & T8 | *(in progress)* | |
-| Step 9: Section dressing, lighting & concept match | | |
+| Step 8: Picnic ending (3 tiers) + T7 & T8 | 2026-12-10 00:21 -0300 | 1:01 |
+| Step 9: Section dressing, lighting & concept match | *(in progress)* | |
 | Step 10: UI, portraits, font, touch + T9 & T10 | | |
 | Step 11: Audio (music, ambience, SFX) | | |
 | Step 12: Presenter panel & OBS performance (T11) | | |

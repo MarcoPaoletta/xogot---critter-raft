@@ -10,6 +10,7 @@
 [ext_resource type="Material" uid="uid://54s516dkc8pj" path="res://assets/materials/telegraph_swell.tres" id="8_nm7t4"]
 [ext_resource type="Script" uid="uid://cdbjpoyy0ib7y" path="res://scripts/world/river_section.gd" id="9_gq5oa"]
 [ext_resource type="PackedScene" uid="uid://c7v2f363321vj" path="res://scenes/world/dock.tscn" id="10_74f0n"]
+[ext_resource type="PackedScene" uid="uid://cxm6khip7ux5g" path="res://scenes/picnic/picnic.tscn" id="11_b4rin"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ykotk"]
 sky_top_color = Color(0.18431373, 0.5411765, 0.9098039, 1)
@@ -204,3 +205,6 @@ dock_index = 4
 dock_name = "Golden Hour Dock"
 river_distance = 355
 queue_critter_ids = Array[String](["whale", "bee"])
+
+[node name="PicnicArea" parent="." unique_id=444490421 instance=ExtResource("11_b4rin")]
+transform = Transform3D(0.9519118, 0, -0.3063722, 0, 1, 0, 0.3063722, 0, 0.9519118, -1.1455889, 0, -431.23325)

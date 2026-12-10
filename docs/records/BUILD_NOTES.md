@@ -64,3 +64,9 @@ Decisions, measurements, tuning values, and video moments logged throughout the 
 - **T2 PASS:** 12-critter tower sailed Section 1 for 30 s with no lean (`12/12` survived, `0` fell).
 - **T3 PASS:** Rapids no-lean dropped `10/12` (real challenge); balanced 9-critter tower with active leaning survived `9/9` (`docs/records/evidence/step5_sailing_rapids.png`).
 - **T6 PASS:** Overboard `corgi` splashed, entered `SWIMMING` beside the raft, and rejoined the END of Dock 2's queue (`docs/records/evidence/step7_swimmer_rejoin.png`).
+
+## Step 8: Picnic Ending & T7/T8 (2026-12-10 00:21 -0300)
+
+- Authored `scenes/picnic/picnic.tscn` (instanced in `scenes/world/river_world.tscn` at the 475 m Picnic Pool) with all three Tiny Treats feast tiers (`TierSmall`: 1 red blanket, 1 basket, 6 foods; `TierMedium`: 2nd blue blanket, 2nd basket, trays, pillows, pastel bunting flags; `TierBig`: 3rd green blanket, cooler, radio, trays, bowls, wine bottle/glass, frisbee, confetti), 6 warm/pink paper lanterns that light up sequentially, 12 blanket critter slots, picnic dock, and Concept 3 side-view camera markers.
+- **T7 PASS:** 12/12 arriving critters -> 3 stars, `TierBig` feast visible, all 12 critters hopped off in arcs onto blankets playing `cheer` (`docs/records/evidence/step8_picnic_big.png`).
+- **T8 PASS:** 0 arriving critters -> no game over, `TierSmall` only, 0 stars, Play Again restarted Dock 1 cleanly.
