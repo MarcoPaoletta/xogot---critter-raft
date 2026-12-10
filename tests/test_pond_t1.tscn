@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://c053gvwo5ml5e"]
+
+[ext_resource type="Material" uid="uid://dyjsfdypnc6h2" path="res://assets/materials/river_water.tres" id="1_wmweh"]
+[ext_resource type="PackedScene" uid="uid://ccnvdt137281b" path="res://scenes/raft/raft.tscn" id="2_72lsl"]
+[ext_resource type="PackedScene" uid="uid://c7v2f363321vj" path="res://scenes/world/dock.tscn" id="3_dg111"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4s68q"]
+sky_top_color = Color(0.38, 0.45, 0.55, 1)
+sky_horizon_color = Color(0.65, 0.65, 0.67, 1)
+ground_bottom_color = Color(0.2, 0.17, 0.13, 1)
+ground_horizon_color = Color(0.65, 0.65, 0.67, 1)
+
+[sub_resource type="Sky" id="Sky_jyssx"]
+sky_material = SubResource("ProceduralSkyMaterial_4s68q")
+
+[sub_resource type="Environment" id="Environment_n7lh2"]
+background_mode = 2
+sky = SubResource("Sky_jyssx")
+ambient_light_source = 3
+ambient_light_energy = 0.9
+tonemap_mode = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_svq3j"]
+size = Vector2(40, 40)
+subdivide_width = 16
+subdivide_depth = 16
+
+[node name="TestPondT1" type="Node3D" unique_id=1944899482]
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=2032255620]
+transform = Transform3D(0.8480481, -0.381192, 0.36811286, 0, 0.6946584, 0.7193398, -0.52991927, -0.6100347, 0.58910376, 0, 0, 0)
+light_energy = 1.35
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_max_distance = 45.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=480535286]
+environment = SubResource("Environment_n7lh2")
+
+[node name="Water" type="MeshInstance3D" parent="." unique_id=40613697]
+material_override = ExtResource("1_wmweh")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_svq3j")
+
+[node name="Raft" parent="." unique_id=1713528777 instance=ExtResource("2_72lsl")]
+
+[node name="Dock" parent="." unique_id=843985419 instance=ExtResource("3_dg111")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1125558517]
+transform = Transform3D(0.9945219, -0.042515557, 0.0954915, 0, 0.9135454, 0.40673664, -0.104528464, -0.4045085, 0.90854096, 1.5, 5.5, 9.2)
+fov = 52.0

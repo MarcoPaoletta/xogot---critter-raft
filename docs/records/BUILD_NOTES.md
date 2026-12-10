@@ -40,3 +40,10 @@ Decisions, measurements, tuning values, and video moments logged throughout the 
 - Visual lineup verified in `docs/records/evidence/step2_critter_lineup.png`: all 12 critters face `+Z`, match GDD/ASSETS scale table, sit flush on floor.
 - **T4 PASS:** 20/20 light-on-heavy drops (`duck`/`owl` onto `hippo` from `0.9 m`) stayed on and settled cleanly (max settle `0.01 s < 1.5 s`).
 - **T5 PASS:** `seal` stayed on 0° level back (`drift = 0.00 m`, `y = 0.75 m`) and slid off 8° tilted back (`drift = 0.87 m`, `y = 0.16 m`).
+
+## Step 3: Raft, Dock, Water Shader & T1 (2026-12-09 23:50 -0300)
+
+- Built `scenes/raft/raft.tscn` (`AnimatableBody3D`, `sync_to_physics = true`, 5 cross-logs radius 0.24 m length 3.2 m, 2 cross-beams, 2 rope bands, decorative back-corner mast & red pennant with no collider, stylized foam `WakeRing` held flat at water height, `CoMDot`, and `RaftFloater` with exported spring-damper parameters matching GDD Section 3.2).
+- Built `scenes/world/dock.tscn` (10 wooden planks, 6 posts with tan rope coils, brass dock bell, mooring rope, 6 queue slot markers, moor point) and stylized turquoise `river_water.gdshader` (two scrolling noise samples, bank foam, zero screen/depth textures).
+- **Repair round 1 (T1 stability):** Initial T1 run showed zero falls (`fell=0`) after 120 s, but the sphere (`bee`) and lying capsule (`seal`) micro-rocked on calm 0.3° moored ripples (`0.11 rad/s`, `4.8 cm` drift). Added static rolling-friction resistance inside `critter.gd::_integrate_forces` exclusively for nearly-still bodies on calm `< 3°` surfaces (keeping `linear_damp = 0.2` intact and releasing immediately on real waves/slopes) plus soft mooring spring stabilization in `raft_floater.gd`.
+- **T1 PASS:** 12-critter centered tower stood 120.0 simulated seconds moored with zero falls, `max_top_drift = 0.0189 m (< 0.03 m)`, `max_ang_speed = 0.0000 rad/s (< 0.05 rad/s)`, zero jitter, zero runtime errors (`docs/records/evidence/step3_raft_t1.png`).

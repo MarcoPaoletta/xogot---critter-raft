@@ -339,12 +339,25 @@ func _integrate_forces(phys_state: PhysicsDirectBodyState3D) -> void:
 	var best_y: float = -1.0
 	for i in range(contact_count):
 		var n: Vector3 = phys_state.get_contact_local_normal(i)
+		if n.y < 0.0:
+			n = -n
 		if n.y > best_y:
 			best_y = n.y
 			_surface_normal = n
-	if best_y > 0.2:
+	if best_y > 0.35:
 		_has_support_contact = true
 		_surface_tilt_rad = acos(clampf(_surface_normal.y, -1.0, 1.0))
+	# Static rolling/settling resistance (Jolt has no rolling_friction material property):
+	# On calm surfaces (< 3.0 deg tilt) when nearly at rest, damp micro-roll & micro-jitter
+	# so stacked towers and round critters (Bee, Whale, Rat) don't creep on moored ripples.
+	# Releases completely on real waves/rapids (> 3.0 deg) or active drops.
+	if state == State.STACKED and _has_support_contact and not is_god_frozen:
+		var calm_tilt_deg: float = rad_to_deg(_surface_tilt_rad)
+		if calm_tilt_deg < 3.0 and phys_state.angular_velocity.length() < 0.35 and phys_state.linear_velocity.length() < 0.25:
+			var damp_k: float = 0.0 if (is_slippery and calm_tilt_deg >= 2.2) else 32.0
+			if damp_k > 0.0:
+				var factor: float = clampf(1.0 - damp_k * phys_state.step, 0.0, 1.0)
+				phys_state.angular_velocity *= factor
 	# Slippery Seal behavior (GDD Section 4 & T5):
 	# On a level back (< 4 deg) it stays put; on a back tilted >= 6 deg it visibly slips downhill.
 	if is_slippery and _has_support_contact and not is_god_frozen:
@@ -368,6 +381,15 @@ func _physics_process(delta: float) -> void:
 		if _settle_assist_timer <= 0.0:
 			angular_damp = _base_angular_damp
 	if state == State.STACKED:
+		# Keep linear_damp strictly at 0.2 (GDD 5.5) so critters ride the moving raft cleanly.
+		# Only add gentle rotational settling resistance on nearly-still bodies on calm (<3 deg) surfaces
+		# so round capsules/spheres don't micro-rock on moored ripples (releases immediately on waves/tilts).
+		if not is_god_frozen and _settle_assist_timer <= 0.0:
+			var ang_sq: float = angular_velocity.length_squared()
+			if _has_support_contact and rad_to_deg(_surface_tilt_rad) < 3.0 and ang_sq < 0.06:
+				angular_damp = 10.0
+			else:
+				angular_damp = _base_angular_damp
 		if is_resting():
 			settled_time += delta
 		else:

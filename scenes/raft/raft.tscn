@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://ccnvdt137281b"]
+
+[ext_resource type="Material" uid="uid://dketxxxj7aulu" path="res://assets/materials/raft_wood.tres" id="1_nbw2d"]
+[ext_resource type="Material" uid="uid://c3fnrvp21nqs0" path="res://assets/materials/raft_wood_dark.tres" id="2_uxm42"]
+[ext_resource type="Material" uid="uid://cm3rct6xnok14" path="res://assets/materials/rope_tan.tres" id="3_5j7ys"]
+[ext_resource type="Material" uid="uid://d2qeuoh00qam5" path="res://assets/materials/pennant_red.tres" id="4_eqi6o"]
+[ext_resource type="Material" uid="uid://bnmdfedjgwgjp" path="res://assets/materials/raft_wake.tres" id="5_hyxfu"]
+[ext_resource type="Material" uid="uid://d10ww2xovven0" path="res://assets/materials/com_dot_mat.tres" id="6_dhoey"]
+[ext_resource type="Script" uid="uid://poynd4hnm2xg" path="res://scripts/raft/raft_floater.gd" id="7_ls1m0"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_yae1n"]
+rough = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rrb02"]
+size = Vector3(3.2, 0.3, 2.4)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_stcnw"]
+top_radius = 0.24
+bottom_radius = 0.24
+height = 3.2
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lxsnc"]
+top_radius = 0.24
+bottom_radius = 0.24
+height = 3.2
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vd2au"]
+top_radius = 0.24
+bottom_radius = 0.24
+height = 3.2
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5funk"]
+top_radius = 0.24
+bottom_radius = 0.24
+height = 3.2
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5b2mh"]
+top_radius = 0.24
+bottom_radius = 0.24
+height = 3.2
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_5kxjr"]
+size = Vector3(0.18, 0.14, 2.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rquvb"]
+size = Vector3(0.18, 0.14, 2.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7lnyt"]
+size = Vector3(0.14, 0.51, 2.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_aya6d"]
+size = Vector3(0.14, 0.51, 2.46)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_onlq2"]
+top_radius = 0.032
+bottom_radius = 0.042
+height = 1.15
+radial_segments = 8
+
+[sub_resource type="PrismMesh" id="PrismMesh_d2u75"]
+size = Vector3(0.28, 0.52, 0.02)
+
+[sub_resource type="QuadMesh" id="QuadMesh_jlhoq"]
+size = Vector2(4.7, 3.8)
+orientation = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_j6ufu"]
+top_radius = 0.14
+bottom_radius = 0.14
+height = 0.02
+radial_segments = 16
+
+[node name="Raft" type="AnimatableBody3D" unique_id=1713528777]
+collision_layer = 2
+collision_mask = 0
+physics_material_override = SubResource("PhysicsMaterial_yae1n")
+
+[node name="DeckCollider" type="CollisionShape3D" parent="." unique_id=1682597336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("BoxShape3D_rrb02")
+
+[node name="Logs" type="Node3D" parent="." unique_id=512584886]
+
+[node name="Log1" type="MeshInstance3D" parent="Logs" unique_id=639611927]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.01, -0.96)
+material_override = ExtResource("1_nbw2d")
+mesh = SubResource("CylinderMesh_stcnw")
+
+[node name="Log2" type="MeshInstance3D" parent="Logs" unique_id=718848655]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.01, -0.48)
+material_override = ExtResource("1_nbw2d")
+mesh = SubResource("CylinderMesh_lxsnc")
+
+[node name="Log3" type="MeshInstance3D" parent="Logs" unique_id=1790510904]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.01, 0)
+material_override = ExtResource("1_nbw2d")
+mesh = SubResource("CylinderMesh_vd2au")
+
+[node name="Log4" type="MeshInstance3D" parent="Logs" unique_id=1314634366]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.01, 0.48)
+material_override = ExtResource("1_nbw2d")
+mesh = SubResource("CylinderMesh_5funk")
+
+[node name="Log5" type="MeshInstance3D" parent="Logs" unique_id=466355151]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0.01, 0.96)
+material_override = ExtResource("1_nbw2d")
+mesh = SubResource("CylinderMesh_5b2mh")
+
+[node name="CrossBeam1" type="MeshInstance3D" parent="Logs" unique_id=719209373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12, -0.18, 0)
+material_override = ExtResource("2_uxm42")
+mesh = SubResource("BoxMesh_5kxjr")
+
+[node name="CrossBeam2" type="MeshInstance3D" parent="Logs" unique_id=885221806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12, -0.18, 0)
+material_override = ExtResource("2_uxm42")
+mesh = SubResource("BoxMesh_rquvb")
+
+[node name="Ropes" type="Node3D" parent="." unique_id=2040879393]
+
+[node name="RopeBand1" type="MeshInstance3D" parent="Ropes" unique_id=733064449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.16, 0.01, 0)
+material_override = ExtResource("3_5j7ys")
+mesh = SubResource("BoxMesh_7lnyt")
+
+[node name="RopeBand2" type="MeshInstance3D" parent="Ropes" unique_id=588994799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.16, 0.01, 0)
+material_override = ExtResource("3_5j7ys")
+mesh = SubResource("BoxMesh_aya6d")
+
+[node name="Mast" type="Node3D" parent="." unique_id=1506356660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 0.18, 1.02)
+
+[node name="Pole" type="MeshInstance3D" parent="Mast" unique_id=411152684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57, 0)
+material_override = ExtResource("2_uxm42")
+mesh = SubResource("CylinderMesh_onlq2")
+
+[node name="Pennant" type="MeshInstance3D" parent="Mast" unique_id=2097766249]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.26, 0.96, 0)
+material_override = ExtResource("4_eqi6o")
+mesh = SubResource("PrismMesh_d2u75")
+
+[node name="WakeRing" type="MeshInstance3D" parent="." unique_id=67856843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+material_override = ExtResource("5_hyxfu")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_jlhoq")
+
+[node name="CoMDot" type="MeshInstance3D" parent="." unique_id=906648778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.265, 0)
+visible = false
+material_override = ExtResource("6_dhoey")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_j6ufu")
+
+[node name="RaftFloater" type="Node" parent="." unique_id=293502181]
+script = ExtResource("7_ls1m0")

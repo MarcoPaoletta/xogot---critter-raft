@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dyjsfdypnc6h2"]
+
+[ext_resource type="Shader" uid="uid://dvaw264mfn1sd" path="res://assets/shaders/river_water.gdshader" id="1_xuw22"]
+[ext_resource type="Texture2D" uid="uid://mmv6f7tx1or7" path="res://assets/materials/water_noise.tres" id="2_05p5i"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_xuw22")
+shader_parameter/shallow_color = Color(0.373, 0.839, 0.824, 1)
+shader_parameter/deep_color = Color(0.165, 0.659, 0.722, 1)
+shader_parameter/foam_color = Color(0.95, 0.99, 1, 1)
+shader_parameter/flow_speed = 0.55
+shader_parameter/foam_amount = 0.35
+shader_parameter/bank_foam_width = 0.075
+shader_parameter/uv_length_scale = 42.0
+shader_parameter/noise_tex = ExtResource("2_05p5i")

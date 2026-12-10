@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bnmdfedjgwgjp"]
+
+[ext_resource type="Shader" uid="uid://c1oi4y1h0d6wm" path="res://assets/shaders/raft_wake.gdshader" id="1_uh67l"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_uh67l")
+shader_parameter/foam_color = Color(0.95, 0.99, 1, 0.85)
+shader_parameter/pulse_speed = 2.4
