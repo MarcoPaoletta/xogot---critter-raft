@@ -40,6 +40,7 @@ Decisions, measurements, tuning values, and video moments logged throughout the 
 | 00:42 | `xo js` / `xo game eval` / `xo game screenshot` | Pre-rendered all 12 critter portraits, authored cozy Fredoka UI scenes (`hud`, `title`, `pause`, `end_panel`), passed T9 & T10 (`0.67 s`), and verified Concepts 1–3 side by side (`comparison-01/02/03.png`) |
 | 00:48 | `xo js` | Authored `audio_controller.tscn` with 18 synthesized cozy acoustic WAVs (music, section ambience crossfades, pitch-varied SFX) |
 | 01:20 | `xo eval` / `xo project run` / `xo game eval` | Built F1 Presenter Panel (`step12_presenter_panel.png`), optimized shadows/MSAA 2x/shaders/UI allocations, and passed T11 OBS benchmark under live OBS + `screencapture` |
+| 01:28 | `xo eval` / `xo project run` / `xo game eval` | Passed 3 complete playtest voyages (`perfect`, `sloppy`, `touch`), T12 leak/cycle test (`0` leaks, `0` errors), responsive `expand` checks (`16:9`, `21:9`, `4:3`), editor editability check, and final stray MultiMesh / UID cleanup |
 
 ## Step 2: Critter scenes & T4/T5 (2026-12-09 23:34 -0300)
 
@@ -111,3 +112,14 @@ Decisions, measurements, tuning values, and video moments logged throughout the 
   - Lowered MSAA 3D from 4x to 2x per GDD Section 17, switched `Sun` to single-pass `SHADOW_ORTHOGONAL` (`2048`, `38 m`), and disabled shadow casting on 152 far/decorative meshes while preserving shadows on raft, critters, docks, and close hero props.
   - Disabled full GGX specular on `river_water.gdshader` and `river_banks_mat.tres`, reduced sky radiance cubemap size to `64`, and gated ambient section `GPUParticles3D` to only the active section (`<= 4` live emitters).
 - **T11 PASS (`docs/records/PERFORMANCE.md` & `user://benchmark.csv`):** Measured on Apple A18 Pro (8 GB) with live OBS + webcam + extra `screencapture`: `1,736 frames`, `avg_ms = 3.148 ms (<= 6.0)`, `p95 = 4.601 ms`, `p99 = 9.245 ms (<= 10.0)`, `max = 9.596 ms`, `frames_over_16_7ms = 0`, `avg_gpu = 4.990 ms` (`p50 = 2.949 ms`), `avg_dc = 182.8`, `max_dc = 254 (<= 350)`, `avg_tri = 29,654`, `max_tri = 56,164 (<= 250,000)`, zero errors.
+
+## Step 13: Full Playtests, T12, Responsive Aspect & Editor Editability Checks (2026-12-10 01:32 -0300)
+
+- **Three full end-to-end playtests + T12 (`tests/game/test_full_playtests_t12.gd`):**
+  - Run 1 (Keyboard/Mouse active lean): `reached_picnic=true`, `end_visible=true`, `arrived=7`, `drops=16`, `score=260`, `tier=medium`.
+  - Run 2 (Sloppy drops & no lean, testing overboard swim & dock rejoin): `reached_picnic=true`, `end_visible=true`, `arrived=7`, `drops=19`, `score=230`, `tier=medium`, zero game overs.
+  - Run 3 (Emulated touch drag/lift drop + touch lean): `reached_picnic=true`, `end_visible=true`, `arrived=11`, `drops=17`, `score=295`, `tier=big` (3 stars!).
+  - **T12 PASS:** Two complete Title -> Game -> Picnic -> Title cycles verified `0` leaked critters in `Critters` container and `0` runtime errors.
+- **Responsive `expand` aspect verification (`window/stretch/mode="canvas_items"`, `aspect="expand"`):** Verified live HUD layout rects and screenshots at `16:9` (`1920x1080`, `aspect_16x9_hud.png`), `21:9` wide (`2520x1080`, `aspect_21x9_wide_hud.png`), and `4:3` tall iPad (`1920x1440`, `aspect_4x3_tall_hud.png`) — `0` clipped controls, `0` overlapping controls, full world coverage with zero black bars.
+- **Editor Editability & Repair Round 5:** Verified `scenes/main.tscn` opens with the full dressed world editable before Play, all 5 UI panels (`HUD`, `TitleScreen`, `PauseMenu`, `EndPanel`, `PresenterPanel`) hidden by default in saved scenes, and zero stray scenes at `res://` root. Visual editor inspection caught 27 stray near-origin `MultiMesh` instances in `mm_s1_*.res` and an uncached script UID warning in `presenter_panel.tscn`; relocated all 27 instances onto Section 1 banks, cleaned the UID reference, and confirmed `xo editor output` runs with **0 errors and 0 warnings**.
+- **Playtest QA Gates 1–13:** All 13 gates checked and satisfied (no agent version labels, preloaded & warmed assets with zero per-frame UI allocations, OBS benchmark passed on Apple A18 Pro with live OBS + `screencapture`, all 12 critters + Fugu continuously animated in 24 fps loops with zero A/T poses, exact primitive colliders, all 4 camera modes verified visually, clear ghost + landing shadow drop feedback, crisp native resolution with MSAA 2x and zero blur filters, non-fighting camera, dressed banks across all 4 distinct lighting moods, real-scale held critters & Tiny Treats picnic spread).

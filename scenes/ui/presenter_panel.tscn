@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://31s4kcp2s7oi"]
 
 [ext_resource type="Theme" uid="uid://j2g6w85gill4" path="res://assets/ui/critter_theme.tres" id="1_roi4m"]
-[ext_resource type="Script" uid="uid://baxo8i1l5pmpv" path="res://scripts/ui/presenter_panel.gd" id="2_7etf4"]
+[ext_resource type="Script" path="res://scripts/ui/presenter_panel.gd" id="2_7etf4"]
 [ext_resource type="StyleBox" uid="uid://bwplryd077lu0" path="res://assets/ui/sb_cream_card.tres" id="3_vaitt"]
 
 [node name="PresenterPanel" type="Control" unique_id=723938213]

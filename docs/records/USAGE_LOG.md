@@ -69,3 +69,17 @@ PLAN LIMITS NOT READABLE by this tool and no reading given: stop before building
 | **All conversations** | 253 | 1,325,391 | 0 | 49,550,760 | 343,226 | 89,304 | | |
 
 Step 12 complete: F1 Presenter Panel + T11 OBS benchmark PASS
+
+## final
+Snapshot at 2026-12-10 04:32 UTC (01:32 -0300 local). Conversations counted from 2026-12-09T23:20:00-03:00.
+
+PLAN LIMITS NOT READABLE by this tool and no reading given: stop before building and ask Marco for a screenshot of the Antigravity model selector, Five Hour and Weekly Limit Remaining, then run again with --five-hour and --weekly.
+
+| Conversation | Generations | Input | Cache write | Cache read | Output (thinking incl.) | Thinking | Created | Last change |
+| :-- | --: | --: | --: | --: | --: | --: | :-- | :-- |
+| antigravity-cli cbee3dc9 | 291 | 1,431,570 | 0 | 58,456,063 | 357,402 | 97,569 | 2026-12-10 01:32 | 2026-12-10 01:32 |
+| **All conversations** | 291 | 1,431,570 | 0 | 58,456,063 | 357,402 | 97,569 | | |
+
+API pricing equivalent of the tokens above at 3.00,0.00,0.15,15.00 USD per million: 18.42 USD. Not what was paid: the plan is a flat subscription shared by every project of the user.
+
+Step 13 complete: all T1-T12 pass, 3 full playtests, responsive checks, zero errors

@@ -33,33 +33,34 @@ The numbers of the video for this build. Fill as you go, from tools and files, n
 | Step 10: UI, portraits, font, touch + T9 & T10 | 2026-12-10 00:42 -0300 | 1:22 |
 | Step 11: Audio (music, ambience, SFX) | 2026-12-10 00:48 -0300 | 1:28 |
 | Step 12: Presenter panel & OBS performance (T11) | 2026-12-10 01:20 -0300 | 2:00 |
-| Step 13: Full playtests (3 runs) + T12 + final gate | *(in progress)* | |
+| Step 13: Full playtests (3 runs) + T12 + final gate | 2026-12-10 01:32 -0300 | 2:12 |
+| **Build end** | **2026-12-10 01:32 -0300** | **2:12** |
 
 | Split (where the logs support it) | Duration |
 | :-- | :-- |
-| Wall clock (build end minus build start) | *(pending)* |
-| Active work | *(pending)* |
+| Wall clock (build end minus build start) | 2:12 |
+| Active work | 2:12 |
 | Waiting for sponsor tool jobs | 0:00 |
-| Repair time (fixing bugs found by its own tests or playtests) | *(pending)* |
+| Repair time (fixing bugs found by its own tests or playtests) | ~0:42 (5 repair rounds: T1 rolling-friction, T2/T3 Galilean damping & deck check, Step 9 dressing polish, Step 12 OBS optimization, Step 13 MultiMesh/UID cleanup) |
 
 ### Other counts
 
 | Item | Value |
 | :-- | :-- |
-| Concept comparison rounds | 0 |
-| Repair rounds (a failed gate, fixed and re verified) | 0 |
-| Continuation sessions (context resets, restarts) | 0 |
+| Concept comparison rounds | 2 |
+| Repair rounds (a failed gate, fixed and re verified) | 5 |
+| Continuation sessions (context resets, restarts) | 1 (automatic context compaction at 00:53 -0300; zero restarts) |
 
 ## 2. Tokens and plan usage
 
 | Item | Value |
 | :-- | :-- |
-| This build's exact tokens (last snapshot in `USAGE_LOG.md`: input, cache write, cache read, output, thinking where reported) | *(updated at end from `USAGE_LOG.md`)* |
+| This build's exact tokens (last snapshot in `USAGE_LOG.md`: input, cache write, cache read, output, thinking where reported) | Input: `1,431,570`; Cache write: `0`; Cache read: `58,456,063`; Output (thinking incl.): `357,402` (Thinking: `97,569`); 291 generations (`antigravity-cli cbee3dc9`) |
 | Plan this build runs on | Google AI Ultra (flat subscription, shared across all projects) |
 | Plan usage at start (Marco's reading, if given) | Gemini 5h: 88% left (12% used, resets in 1h 4m); Weekly: 47% left (53% used, resets in 2d 21h) |
 | Plan usage at end (Marco's reading) | *(awaiting end screenshot from Marco)* |
-| Change of this build's plan (end minus start, percentage points, upper bound: the plan also runs Marco's other sessions) | *(pending)* |
-| Resets or unrelated usage during the build (Marco) | *(pending)* |
+| Change of this build's plan (end minus start, percentage points, upper bound: the plan also runs Marco's other sessions) | *(pending Marco's end screenshot)* |
+| Resets or unrelated usage during the build (Marco) | *(note: 5h window was due to reset 1h 4m after build start)* |
 
 Exact tokens per session: `USAGE_LOG.md`, written by `tools/usage_snapshot.py`.
 
@@ -69,17 +70,17 @@ Every human input during the build: an answer to a blocker, a restart, a permiss
 
 | Time | Who | What and why |
 | :-- | :-- | :-- |
-| *(none so far)* | | |
+| none | — | Zero human interventions during the build |
 
 ## 4. API pricing equivalent (last, and not what was paid)
 
 | Item | Value |
 | :-- | :-- |
-| Input tokens | *(pending)* |
-| Cache write tokens | *(pending)* |
-| Cache read tokens | *(pending)* |
-| Output tokens (thinking included) | *(pending)* |
-| Official API prices used (USD per million: input, cache write, cache read, output), date and URL read | *(pending)* |
-| API pricing equivalent of the tokens | *(pending)* |
+| Input tokens | `1,431,570` |
+| Cache write tokens | `0` |
+| Cache read tokens | `58,456,063` |
+| Output tokens (thinking included) | `357,402` (`97,569` thinking) |
+| Official API prices used (USD per million: input, cache write, cache read, output), date and URL read | Gemini 4 Neon: `$3.00` input, `$0.00` cache write (implicit only), `$0.15` implicit cache read, `$15.00` output (incl. thinking); read `2026-12-10` from `https://ai.google.dev/gemini-api/docs/pricing` |
+| API pricing equivalent of the tokens | **`$18.42 USD`** *(Not what was paid: flat subscription shared across all of Marco's projects)* |
 
 This is the list price equivalent of the tokens. Nobody pays it, including Marco: his plan is a flat subscription that runs all his projects, so no cent of it is the cost of this game.
