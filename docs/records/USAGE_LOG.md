@@ -83,3 +83,17 @@ PLAN LIMITS NOT READABLE by this tool and no reading given: stop before building
 API pricing equivalent of the tokens above at 3.00,0.00,0.15,15.00 USD per million: 18.42 USD. Not what was paid: the plan is a flat subscription shared by every project of the user.
 
 Step 13 complete: all T1-T12 pass, 3 full playtests, responsive checks, zero errors
+
+## end_plan_limits
+Snapshot at 2026-12-10 04:35 UTC (01:35 -0300 local). Conversations counted from 2026-12-09T23:20:00-03:00.
+
+Google AI plan in Antigravity, shared with every other session of the account: five hour quota: 7% used; weekly quota: 56% used, resets 2d 19h.
+
+| Conversation | Generations | Input | Cache write | Cache read | Output (thinking incl.) | Thinking | Created | Last change |
+| :-- | --: | --: | --: | --: | --: | --: | :-- | :-- |
+| antigravity-cli cbee3dc9 | 296 | 1,450,206 | 0 | 59,766,774 | 367,906 | 99,492 | 2026-12-10 01:34 | 2026-12-10 01:34 |
+| **All conversations** | 296 | 1,450,206 | 0 | 59,766,774 | 367,906 | 99,492 | | |
+
+API pricing equivalent of the tokens above at 3.00,0.00,0.15,15.00 USD per million: 18.83 USD. Not what was paid: the plan is a flat subscription shared by every project of the user.
+
+End reading from Marco's screenshot: Gemini 5h 93% left (7% used, reset occurred ~00:24 -0300, resets in 3h 49m), Weekly 44% left (56% used, +3 pp vs start, resets in 2d 19h)

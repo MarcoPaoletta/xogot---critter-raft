@@ -58,9 +58,9 @@ The numbers of the video for this build. Fill as you go, from tools and files, n
 | This build's exact tokens (last snapshot in `USAGE_LOG.md`: input, cache write, cache read, output, thinking where reported) | Input: `1,431,570`; Cache write: `0`; Cache read: `58,456,063`; Output (thinking incl.): `357,402` (Thinking: `97,569`); 291 generations (`antigravity-cli cbee3dc9`) |
 | Plan this build runs on | Google AI Ultra (flat subscription, shared across all projects) |
 | Plan usage at start (Marco's reading, if given) | Gemini 5h: 88% left (12% used, resets in 1h 4m); Weekly: 47% left (53% used, resets in 2d 21h) |
-| Plan usage at end (Marco's reading) | *(awaiting end screenshot from Marco)* |
-| Change of this build's plan (end minus start, percentage points, upper bound: the plan also runs Marco's other sessions) | *(pending Marco's end screenshot)* |
-| Resets or unrelated usage during the build (Marco) | *(note: 5h window was due to reset 1h 4m after build start)* |
+| Plan usage at end (Marco's reading) | Gemini 5h: 93% left (7% used, resets in 3h 49m); Weekly: 44% left (56% used, resets in 2d 19h) *(saved locally in `docs/records/evidence/_raw_plan_limits_end.jpg`)* |
+| Change of this build's plan (end minus start, percentage points, upper bound: the plan also runs Marco's other sessions) | **Weekly: +3 percentage points** (53% -> 56% used); **5h:** reset occurred ~1h 04m into the build (~00:24 -0300), then **+7 percentage points** used in the fresh 5h window |
+| Resets or unrelated usage during the build (Marco) | Gemini 5h quota window reset during the build (~00:24 -0300) |
 
 Exact tokens per session: `USAGE_LOG.md`, written by `tools/usage_snapshot.py`.
 

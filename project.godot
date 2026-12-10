@@ -309,7 +309,6 @@ anti_aliasing/quality/msaa_3d=1
 
 project/editorState=[{
 "column": 0,
-"current": true,
 "line": 0,
 "path": "res://scripts/core/drop_controller.gd",
 "transient": true,
