@@ -32,6 +32,14 @@ Decisions, measurements, tuning values, and video moments logged throughout the 
 | 23:23 | `xo project setting set` / `xo inputmap` | Raised Jolt solver to 12 velocity / 4 position steps, set 2048 directional shadow atlas, named 3D physics layers, and configured all 8 InputMap actions |
 | 23:31 | `xo js` | Authored `critter_base.tscn`, all 12 `critter_<name>.tscn`, `fugu_swimmer.tscn`, and `held_ghost_rim.tres` with exact scales, colliders, masses, and lowered CoM |
 | 23:33 | `xo project run` / `xo game eval` / `xo editor screenshot` | Verified all 12 critters visually (`step2_critter_lineup.png`) and passed T4 (20/20) and T5 (level stays, 8° slides) with zero errors |
+| 23:49 | `xo js` / `xo game eval` | Built `raft.tscn`, `dock.tscn`, `river_water.gdshader` and passed the 120-second T1 stability test (`0.0189 m` drift, `0.000 rad/s`, `step3_raft_t1.png`) |
+| 23:59 | `xo js` / `xo game eval` / `xo game screenshot` | Built the Drop mechanic, FX pool, CameraRig, `river_world.tscn` & `main.tscn`, achieving first playable on Dock 1 (`step4_drop_held.png`, `step4_drop_sailing.png`) |
+| 00:16 | `xo game eval` / `xo game screenshot` | Tuned Galilean-invariant sailing physics, lean, telegraphed rapids & swimmer rejoining; passed T2, T3 and T6 (`step5_sailing_rapids.png`, `step7_swimmer_rejoin.png`) |
+| 00:21 | `xo js` / `xo game eval` / `xo game screenshot` | Built 3-tier Sunset Picnic (`picnic.tscn`) with Tiny Treats feast props, bunting and lanterns; passed T7 and T8 (`step8_picnic_big.png`) |
+| 00:30 | `xo js` / `xo game screenshot` | Dressed all four river sections (`section_meadow`, `section_pine_bend`, `section_rapids`, `section_golden_hour`) with hero props, MultiMesh scatter, waterfall and Fugu (`step9_four_sections_grid.png`) |
+| 00:42 | `xo js` / `xo game eval` / `xo game screenshot` | Pre-rendered all 12 critter portraits, authored cozy Fredoka UI scenes (`hud`, `title`, `pause`, `end_panel`), passed T9 & T10 (`0.67 s`), and verified Concepts 1–3 side by side (`comparison-01/02/03.png`) |
+| 00:48 | `xo js` | Authored `audio_controller.tscn` with 18 synthesized cozy acoustic WAVs (music, section ambience crossfades, pitch-varied SFX) |
+| 01:20 | `xo eval` / `xo project run` / `xo game eval` | Built F1 Presenter Panel (`step12_presenter_panel.png`), optimized shadows/MSAA 2x/shaders/UI allocations, and passed T11 OBS benchmark under live OBS + `screencapture` |
 
 ## Step 2: Critter scenes & T4/T5 (2026-12-09 23:34 -0300)
 
@@ -94,3 +102,12 @@ Decisions, measurements, tuning values, and video moments logged throughout the 
   - Ambience: `river_gentle.wav`, `rapids_roar.wav` (crossfades in Section 3), `meadow_birds.wav` (Sections 1–2), `evening_crickets.wav` (Section 4 & Picnic).
   - SFX (all played with ±8% random pitch variation from pre-allocated 8-player pool): `pickup_pop`, `drop_whoosh`, `thump_heavy`/`thump_medium`/`thump_light`, `critter_squeak` (scaled by critter mass), `splash`, `raft_creak`, `dock_bell`, `rope_untie`, `star_chime` (ascending triad), `confetti`, `ui_click`.
 - Authored modular `scenes/audio/audio_controller.tscn` (`scripts/core/audio_controller.gd`) and wired into `scenes/main.tscn`, Pause menu volume sliders, and `M` mute toggle.
+
+## Step 12: F1 Presenter Panel & OBS Performance Benchmark (T11) (2026-12-10 01:20 -0300)
+
+- Authored modular `scenes/ui/presenter_panel.tscn` (`scripts/ui/presenter_panel.gd`), hidden by default in `scenes/main.tscn` and toggled by `F1` or 3-finger tap (`docs/records/evidence/step12_presenter_panel.png`): Jump to Dock 1–4 / Picnic, 1x/2x/4x time scale, God Mode, CoM dot toggle, Hide HUD, live Wave Scale & Roll Damping sliders, live FPS/ms/Draw Calls/Triangles readout, Run Benchmark button, and Restart.
+- **Repair round 4 (OBS performance optimization):**
+  - Eliminated per-frame `StyleBoxFlat.new()` allocation inside `RiverProgressBar._draw()` (pre-allocated in `_ready()`).
+  - Lowered MSAA 3D from 4x to 2x per GDD Section 17, switched `Sun` to single-pass `SHADOW_ORTHOGONAL` (`2048`, `38 m`), and disabled shadow casting on 152 far/decorative meshes while preserving shadows on raft, critters, docks, and close hero props.
+  - Disabled full GGX specular on `river_water.gdshader` and `river_banks_mat.tres`, reduced sky radiance cubemap size to `64`, and gated ambient section `GPUParticles3D` to only the active section (`<= 4` live emitters).
+- **T11 PASS (`docs/records/PERFORMANCE.md` & `user://benchmark.csv`):** Measured on Apple A18 Pro (8 GB) with live OBS + webcam + extra `screencapture`: `1,736 frames`, `avg_ms = 3.148 ms (<= 6.0)`, `p95 = 4.601 ms`, `p99 = 9.245 ms (<= 10.0)`, `max = 9.596 ms`, `frames_over_16_7ms = 0`, `avg_gpu = 4.990 ms` (`p50 = 2.949 ms`), `avg_dc = 182.8`, `max_dc = 254 (<= 350)`, `avg_tri = 29,654`, `max_tri = 56,164 (<= 250,000)`, zero errors.

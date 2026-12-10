@@ -84,6 +84,19 @@ func _ready() -> void:
 		apply_section_immediate(sections[0])
 
 
+func _update_section_particles(active_idx: int) -> void:
+	var map := {
+		1: "Dressing/SectionMeadow/Butterflies",
+		2: "Dressing/SectionPineBend/PineNeedles",
+		3: "Dressing/SectionRapids/RapidsMist",
+		4: "Dressing/SectionGoldenHour/Fireflies",
+	}
+	for k in map.keys():
+		var gp: GPUParticles3D = get_node_or_null(String(map[k])) as GPUParticles3D
+		if gp != null:
+			gp.emitting = (int(k) == active_idx)
+
+
 func get_total_length() -> float:
 	if river_path != null and river_path.curve != null:
 		return river_path.curve.get_baked_length()
@@ -130,6 +143,7 @@ func apply_section_immediate(sec: RiverSection) -> void:
 	_target_section = sec
 	_crossfade_t = 1.0
 	_apply_blended_visuals(sec, 1.0)
+	_update_section_particles(active_section_idx)
 
 
 func transition_to_section(sec: RiverSection) -> void:
@@ -139,6 +153,7 @@ func transition_to_section(sec: RiverSection) -> void:
 	_target_section = sec
 	active_section_idx = sec.section_index
 	_crossfade_t = 0.0
+	_update_section_particles(active_section_idx)
 
 
 func show_rapid_telegraph(distance_m: float, duration: float = 1.2) -> void:

@@ -49,7 +49,7 @@ draw_pass_1 = ExtResource("6_uyctn")
 [node name="Waterfall" type="Node3D" parent="." unique_id=1227908523]
 transform = Transform3D(0.7730655, 0, 0.63432616, 0, 1, 0, -0.63432616, 0, 0.7730655, 12.127665, 0, -152.2738)
 
-[node name="CliffBehind" parent="Waterfall" unique_id=93647506 instance=ExtResource("7_46w2y")]
+[node name="CliffBehind" type="Node3D" parent="Waterfall" unique_id=93647506 instance=ExtResource("7_46w2y")]
 transform = Transform3D(0.015, 0, 0, 0, 0.016, 0, 0, 0, 0.015, -1.5, -0.5, 0)
 
 [node name="StreamQuad" type="MeshInstance3D" parent="Waterfall" unique_id=1450379657]
@@ -58,14 +58,14 @@ material_override = ExtResource("8_kvdmf")
 cast_shadow = 0
 mesh = SubResource("QuadMesh_2nb1h")
 
-[node name="PineRock1" parent="." unique_id=1489216979 instance=ExtResource("9_q7de3")]
+[node name="PineRock1" type="Node3D" parent="." unique_id=1489216979 instance=ExtResource("9_q7de3")]
 transform = Transform3D(0.892708, 0, 0.3249191, 0, 0.95, 0, -0.3249191, 0, 0.892708, 15, 0, -138)
 
-[node name="PineRock2" parent="." unique_id=350620859 instance=ExtResource("9_q7de3")]
+[node name="PineRock2" type="Node3D" parent="." unique_id=350620859 instance=ExtResource("9_q7de3")]
 transform = Transform3D(0.8043466, 0, -0.67492694, 0, 1.05, 0, 0.67492694, 0, 0.8043466, -13.5, 0, -184)
 
-[node name="PineRock3" parent="." unique_id=634645496 instance=ExtResource("9_q7de3")]
+[node name="PineRock3" type="Node3D" parent="." unique_id=634645496 instance=ExtResource("9_q7de3")]
 transform = Transform3D(0.44999996, 0, 0.7794229, 0, 0.9, 0, -0.7794229, 0, 0.44999996, 20.5, 0, -214)
 
-[node name="PineCloud1" parent="." unique_id=764505185 instance=ExtResource("10_pyr6x")]
+[node name="PineCloud1" type="Node3D" parent="." unique_id=764505185 instance=ExtResource("10_pyr6x")]
 transform = Transform3D(0.035453077, 0, 0.006251334, 0, 0.03, 0, -0.006251334, 0, 0.035453077, 8, 26, -188)

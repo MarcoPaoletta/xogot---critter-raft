@@ -57,3 +57,15 @@ PLAN LIMITS NOT READABLE by this tool and no reading given: stop before building
 | **All conversations** | 142 | 905,159 | 0 | 28,459,458 | 208,683 | 51,618 | | |
 
 Steps 5-9 complete: T1-T8 passing, 4 dressed sections visually verified
+
+## step12_perf_t11
+Snapshot at 2026-12-10 04:21 UTC (01:21 -0300 local). Conversations counted from 2026-12-09T23:20:00-03:00.
+
+PLAN LIMITS NOT READABLE by this tool and no reading given: stop before building and ask Marco for a screenshot of the Antigravity model selector, Five Hour and Weekly Limit Remaining, then run again with --five-hour and --weekly.
+
+| Conversation | Generations | Input | Cache write | Cache read | Output (thinking incl.) | Thinking | Created | Last change |
+| :-- | --: | --: | --: | --: | --: | --: | :-- | :-- |
+| antigravity-cli cbee3dc9 | 253 | 1,325,391 | 0 | 49,550,760 | 343,226 | 89,304 | 2026-12-10 01:21 | 2026-12-10 01:21 |
+| **All conversations** | 253 | 1,325,391 | 0 | 49,550,760 | 343,226 | 89,304 | | |
+
+Step 12 complete: F1 Presenter Panel + T11 OBS benchmark PASS

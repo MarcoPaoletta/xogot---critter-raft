@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_lambert, specular_schlick_ggx;
+render_mode depth_draw_opaque, cull_back, diffuse_lambert, specular_disabled;
 
 uniform vec4 shallow_color : source_color = vec4(0.373, 0.839, 0.824, 1.0); // #5FD6D2
 uniform vec4 deep_color : source_color = vec4(0.165, 0.659, 0.722, 1.0);    // #2AA8B8
@@ -44,6 +44,4 @@ void fragment() {
 	float foam = clamp(bank_mask * 0.92 + rapid_streaks * 0.85, 0.0, 1.0);
 
 	ALBEDO = mix(water_col, foam_color.rgb, foam);
-	ROUGHNESS = mix(0.22, 0.55, foam);
-	SPECULAR = mix(0.65, 0.15, foam);
 }

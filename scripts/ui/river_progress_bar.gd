@@ -8,6 +8,21 @@ extends Control
 
 var progress: float = 0.0
 var _wave_time: float = 0.0
+var _sb_shadow: StyleBoxFlat = null
+var _sb_border: StyleBoxFlat = null
+var _sb_fill: StyleBoxFlat = null
+var _sb_track: StyleBoxFlat = null
+
+
+func _ready() -> void:
+	_sb_shadow = StyleBoxFlat.new()
+	_sb_shadow.bg_color = Color(0.15, 0.12, 0.08, 0.22)
+	_sb_border = StyleBoxFlat.new()
+	_sb_border.bg_color = Color("#D6C19D")
+	_sb_fill = StyleBoxFlat.new()
+	_sb_fill.bg_color = Color("#FFF7E6")
+	_sb_track = StyleBoxFlat.new()
+	_sb_track.bg_color = Color("#DCEFF5")
 
 
 func set_progress(p: float) -> void:
@@ -15,6 +30,8 @@ func set_progress(p: float) -> void:
 
 
 func _process(delta: float) -> void:
+	if not visible:
+		return
 	_wave_time += delta * 4.0
 	queue_redraw()
 
@@ -28,13 +45,13 @@ func _draw() -> void:
 	var track_h: float = h - pad_y * 2.0
 	var track_rect := Rect2(pad_x, pad_y, track_w, track_h)
 
-	# Outer cream capsule shadow + border + fill
-	_draw_pill(Rect2(0.0, 5.0, w, h - 4.0), h * 0.48, Color(0.15, 0.12, 0.08, 0.22))
-	_draw_pill(Rect2(0.0, 0.0, w, h - 4.0), h * 0.48, Color("#D6C19D"))
-	_draw_pill(Rect2(4.0, 4.0, w - 8.0, h - 12.0), (h - 8.0) * 0.48, Color("#FFF7E6"))
+	# Outer cream capsule shadow + border + fill (zero per-frame allocations)
+	_draw_pill(_sb_shadow, Rect2(0.0, 5.0, w, h - 4.0), h * 0.48)
+	_draw_pill(_sb_border, Rect2(0.0, 0.0, w, h - 4.0), h * 0.48)
+	_draw_pill(_sb_fill, Rect2(4.0, 4.0, w - 8.0, h - 12.0), (h - 8.0) * 0.48)
 
 	# Recessed empty river track
-	_draw_pill(track_rect, track_h * 0.46, Color("#DCEFF5"))
+	_draw_pill(_sb_track, track_rect, track_h * 0.46)
 
 	# Filled animated wavy blue water up to progress
 	var fill_w: float = maxf(24.0, track_w * progress)
@@ -69,8 +86,10 @@ func _draw() -> void:
 		draw_texture_rect(flag_icon, Rect2(w - 76.0, 8.0, 64.0, 68.0), false)
 
 
-func _draw_pill(rect: Rect2, radius: float, col: Color) -> void:
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = col
-	sb.set_corner_radius_all(int(radius))
+func _draw_pill(sb: StyleBoxFlat, rect: Rect2, radius: float) -> void:
+	if sb == null:
+		return
+	var r: int = int(radius)
+	if sb.corner_radius_top_left != r:
+		sb.set_corner_radius_all(r)
 	draw_style_box(sb, rect)

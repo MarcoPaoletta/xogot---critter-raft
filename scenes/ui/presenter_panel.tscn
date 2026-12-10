@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://31s4kcp2s7oi"]
+
+[ext_resource type="Theme" uid="uid://j2g6w85gill4" path="res://assets/ui/critter_theme.tres" id="1_roi4m"]
+[ext_resource type="Script" uid="uid://baxo8i1l5pmpv" path="res://scripts/ui/presenter_panel.gd" id="2_7etf4"]
+[ext_resource type="StyleBox" uid="uid://bwplryd077lu0" path="res://assets/ui/sb_cream_card.tres" id="3_vaitt"]
+
+[node name="PresenterPanel" type="Control" unique_id=723938213]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_roi4m")
+script = ExtResource("2_7etf4")
+
+[node name="Card" type="PanelContainer" parent="." unique_id=236325793]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 164.0
+offset_right = 520.0
+offset_bottom = 780.0
+theme_override_styles/panel = ExtResource("3_vaitt")
+
+[node name="VBox" type="VBoxContainer" parent="Card" unique_id=375219585]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="Card/VBox" unique_id=108628313]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Card/VBox/HeaderRow" unique_id=1950427548]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "Presenter Panel (F1)"
+
+[node name="CloseBtn" type="Button" parent="Card/VBox/HeaderRow" unique_id=92269509]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "X"
+
+[node name="StatsLabel" type="Label" parent="Card/VBox" unique_id=501161886]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "FPS -- | -- ms | DC -- | Tri --"
+
+[node name="JumpRow" type="HBoxContainer" parent="Card/VBox" unique_id=1061818681]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Jump1" type="Button" parent="Card/VBox/JumpRow" unique_id=1364018158]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "D1"
+
+[node name="Jump2" type="Button" parent="Card/VBox/JumpRow" unique_id=2020057570]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "D2"
+
+[node name="Jump3" type="Button" parent="Card/VBox/JumpRow" unique_id=1140102972]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "D3"
+
+[node name="Jump4" type="Button" parent="Card/VBox/JumpRow" unique_id=1921707691]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "D4"
+
+[node name="Jump5" type="Button" parent="Card/VBox/JumpRow" unique_id=1048689871]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Picnic"
+
+[node name="TimeRow" type="HBoxContainer" parent="Card/VBox" unique_id=365378532]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Scale1x" type="Button" parent="Card/VBox/TimeRow" unique_id=760828107]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "1x"
+
+[node name="Scale2x" type="Button" parent="Card/VBox/TimeRow" unique_id=1232417680]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "2x"
+
+[node name="Scale4x" type="Button" parent="Card/VBox/TimeRow" unique_id=289591853]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "4x"
+
+[node name="GodToggle" type="CheckButton" parent="Card/VBox" unique_id=1477971216]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "God Mode (No Falls)"
+
+[node name="ComToggle" type="CheckButton" parent="Card/VBox" unique_id=1901069499]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Show CoM Dot"
+
+[node name="HideHudToggle" type="CheckButton" parent="Card/VBox" unique_id=2122079296]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Hide HUD (Clean Shot)"
+
+[node name="WaveRow" type="HBoxContainer" parent="Card/VBox" unique_id=1322108235]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Lbl" type="Label" parent="Card/VBox/WaveRow" unique_id=64170695]
+custom_minimum_size = Vector2(76, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Wave"
+
+[node name="Slider" type="HSlider" parent="Card/VBox/WaveRow" unique_id=1508531552]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 2.0
+step = 0.05
+value = 1.0
+
+[node name="Val" type="Label" parent="Card/VBox/WaveRow" unique_id=1949817595]
+custom_minimum_size = Vector2(54, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "1.00"
+
+[node name="DampRow" type="HBoxContainer" parent="Card/VBox" unique_id=269055685]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Lbl" type="Label" parent="Card/VBox/DampRow" unique_id=1748334574]
+custom_minimum_size = Vector2(76, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Damp"
+
+[node name="Slider" type="HSlider" parent="Card/VBox/DampRow" unique_id=1642815157]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 1.5
+max_value = 8.0
+step = 0.1
+value = 3.6
+
+[node name="Val" type="Label" parent="Card/VBox/DampRow" unique_id=801059018]
+custom_minimum_size = Vector2(54, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "3.6"
+
+[node name="ActionRow" type="HBoxContainer" parent="Card/VBox" unique_id=537177513]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BenchBtn" type="Button" parent="Card/VBox/ActionRow" unique_id=578707281]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Benchmark"
+
+[node name="RestartBtn" type="Button" parent="Card/VBox/ActionRow" unique_id=2030662215]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "Restart"
+
+[node name="BenchStatus" type="Label" parent="Card/VBox" unique_id=1164812909]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Ready"
+autowrap_mode = 2

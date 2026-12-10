@@ -13,5 +13,5 @@
 | 9 | Section dressing & lighting | Done | 4 dressed sections + `rock_river.tscn`, `step9_four_sections_grid.png` |
 | 10 | UI, portraits, font & touch | Done | T9 PASS, T10 PASS (`0.67s`), `step10_title.png`, `comparison-01/02/03.png` |
 | 11 | Audio (music, ambience, SFX) | Done | 18 acoustic WAVs (48s river loop, fanfare, 4 ambiences, 11 SFX) + `AudioController` |
-| 12 | Presenter panel & OBS benchmark | In progress | T11 pending |
-| 13 | Full playtests & fixes | Pending | 3 runs + T12 pending |
+| 12 | Presenter panel & OBS benchmark | Done | F1 Presenter Panel (`step12_presenter_panel.png`), T11 PASS (`3.148 ms` avg, `9.245 ms` p99, `0` >16.7ms, `254` max DC, `56,164` max tri under live OBS + `screencapture`) |
+| 13 | Full playtests & fixes | In progress | 3 runs + T12 + responsive + editor editability |

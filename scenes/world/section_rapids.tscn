@@ -41,32 +41,32 @@ visibility_aabb = AABB(-24, -4, -60, 48, 12, 120)
 process_material = ExtResource("5_aifbq")
 draw_pass_1 = ExtResource("6_5lh47")
 
-[node name="RapidBoulder1" parent="." unique_id=1489216979 instance=ExtResource("7_6roao")]
+[node name="RapidBoulder1" type="Node3D" parent="." unique_id=1489216979 instance=ExtResource("7_6roao")]
 transform = Transform3D(-0.38639975, 0, 0.8678682, 0, 0.95, 0, -0.8678682, 0, -0.38639975, 12.465544, 0, -223.35707)
 
-[node name="RapidBoulder2" parent="." unique_id=1302018127 instance=ExtResource("7_6roao")]
+[node name="RapidBoulder2" type="Node3D" parent="." unique_id=1302018127 instance=ExtResource("7_6roao")]
 transform = Transform3D(-0.8546165, 0, 0.7695002, 0, 1.15, 0, -0.7695002, 0, -0.8546165, 15.142833, 0, -236.60867)
 
-[node name="RapidBoulder3" parent="." unique_id=1124984620 instance=ExtResource("7_6roao")]
+[node name="RapidBoulder3" type="Node3D" parent="." unique_id=1124984620 instance=ExtResource("7_6roao")]
 transform = Transform3D(-0.17672488, 0, 0.8314255, 0, 0.85, 0, -0.8314255, 0, -0.17672488, 2.8458436, 0, -243.66763)
 
-[node name="RapidBoulder4" parent="." unique_id=1225179972 instance=ExtResource("7_6roao")]
+[node name="RapidBoulder4" type="Node3D" parent="." unique_id=1225179972 instance=ExtResource("7_6roao")]
 transform = Transform3D(-1.0825317, 0, 0.62500006, 0, 1.25, 0, -0.62500006, 0, -1.0825317, 5.9192333, 0, -256.05692)
 
-[node name="RapidBoulder5" parent="." unique_id=1548215556 instance=ExtResource("7_6roao")]
+[node name="RapidBoulder5" type="Node3D" parent="." unique_id=1548215556 instance=ExtResource("7_6roao")]
 transform = Transform3D(-0.6171744, 0, 0.8494678, 0, 1.05, 0, -0.8494678, 0, -0.6171744, -6.088732, 0, -263.7967)
 
-[node name="RapidBoulder6" parent="." unique_id=172045342 instance=ExtResource("7_6roao")]
+[node name="RapidBoulder6" type="Node3D" parent="." unique_id=172045342 instance=ExtResource("7_6roao")]
 transform = Transform3D(-0.27811524, 0, 0.8559509, 0, 0.9, 0, -0.8559509, 0, -0.27811524, -3.1196153, 0, -277.74796)
 
-[node name="RapidBoulder7" parent="." unique_id=176440486 instance=ExtResource("7_6roao")]
+[node name="RapidBoulder7" type="Node3D" parent="." unique_id=176440486 instance=ExtResource("7_6roao")]
 transform = Transform3D(-0.9708205, 0, 0.70534223, 0, 1.2, 0, -0.70534223, 0, -0.9708205, -12.196227, 0, -289.14603)
 
-[node name="RapidBoulder8" parent="." unique_id=272703411 instance=ExtResource("7_6roao")]
+[node name="RapidBoulder8" type="Node3D" parent="." unique_id=272703411 instance=ExtResource("7_6roao")]
 transform = Transform3D(-0.38639975, 0, 0.8678682, 0, 0.95, 0, -0.8678682, 0, -0.38639975, 0.0711503, 0, -296.93634)
 
-[node name="RapidBoulder9" parent="." unique_id=1244256059 instance=ExtResource("7_6roao")]
+[node name="RapidBoulder9" type="Node3D" parent="." unique_id=1244256059 instance=ExtResource("7_6roao")]
 transform = Transform3D(-0.73604375, 0, 0.8174593, 0, 1.1, 0, -0.8174593, 0, -0.73604375, -0.59718394, 0, -309.36307)
 
-[node name="RapidsCloud1" parent="." unique_id=1739250074 instance=ExtResource("8_wtanv")]
+[node name="RapidsCloud1" type="Node3D" parent="." unique_id=1739250074 instance=ExtResource("8_wtanv")]
 transform = Transform3D(0.036, 0, 0, 0, 0.03, 0, 0, 0, 0.036, -14, 24, -315)

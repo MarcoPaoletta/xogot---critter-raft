@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://c63e4a0ub2dkm" path="res://scenes/ui/pause.tscn" id="12_jkv2x"]
 [ext_resource type="PackedScene" uid="uid://c00g4a33a330p" path="res://scenes/ui/end_panel.tscn" id="13_jbj1t"]
 [ext_resource type="PackedScene" uid="uid://cx8sdw4hvg3up" path="res://scenes/audio/audio_controller.tscn" id="14_a8y0u"]
+[ext_resource type="PackedScene" uid="uid://31s4kcp2s7oi" path="res://scenes/ui/presenter_panel.tscn" id="14_jkv2x"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_85g3d"]
 orientation = 1
@@ -68,6 +69,8 @@ script = ExtResource("9_muem4")
 [node name="PauseMenu" parent="UILayer" unique_id=855052227 instance=ExtResource("12_jkv2x")]
 
 [node name="EndPanel" parent="UILayer" unique_id=676651784 instance=ExtResource("13_jbj1t")]
+
+[node name="PresenterPanel" parent="UILayer" unique_id=723938213 instance=ExtResource("14_jkv2x")]
 
 [node name="ScreenFade" type="ColorRect" parent="UILayer" unique_id=1502899447]
 visible = false

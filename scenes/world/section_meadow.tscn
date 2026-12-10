@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://bc72wkb72l78b" path="res://assets/gobkit/nature/MountainFar001.glb" id="19_l1jq1"]
 [ext_resource type="PackedScene" uid="uid://h7xtlrty3nc1" path="res://assets/gobkit/nature/MountainFar002.glb" id="20_86fqx"]
 [ext_resource type="PackedScene" uid="uid://bi3ffjg3ymlfq" path="res://scenes/critters/fugu_swimmer.tscn" id="21_ay3xx"]
+[ext_resource type="Script" uid="uid://c0565hx6p0lqe" path="res://scripts/critters/fugu_swimmer.gd" id="22_poanh"]
 
 [node name="SectionMeadowDressing" type="Node3D" unique_id=2044986054]
 
@@ -59,56 +60,58 @@ visibility_aabb = AABB(-24, -4, -60, 48, 12, 120)
 process_material = ExtResource("6_a50ty")
 draw_pass_1 = ExtResource("7_ydume")
 
-[node name="HeroCliffLeft1" parent="." unique_id=1120201872 instance=ExtResource("8_otekt")]
+[node name="HeroCliffLeft1" type="Node3D" parent="." unique_id=1120201872 instance=ExtResource("8_otekt")]
 transform = Transform3D(0.009969385, 0, 0.004648801, 0, 0.01, 0, -0.004648801, 0, 0.009969385, -13.5, 0.2, -11)
 
-[node name="HeroCliffLeft2" parent="." unique_id=604715055 instance=ExtResource("9_qfxmu")]
+[node name="HeroCliffLeft2" type="Node3D" parent="." unique_id=604715055 instance=ExtResource("9_qfxmu")]
 transform = Transform3D(0.011591109, 0, -0.0031058285, 0, 0.011, 0, 0.0031058285, 0, 0.011591109, -13, 0.4, -36)
 
-[node name="HeroTreeLeft1" parent="." unique_id=1976150674 instance=ExtResource("10_1gn4r")]
+[node name="HeroTreeLeft1" type="Node3D" parent="." unique_id=1976150674 instance=ExtResource("10_1gn4r")]
 transform = Transform3D(0.008426488, 0, 0.0070706634, 0, 0.011, 0, -0.0070706634, 0, 0.008426488, -9.5, 0.9, -4)
 
-[node name="HeroTreeLeft2" parent="." unique_id=683299744 instance=ExtResource("11_7ok3b")]
+[node name="HeroTreeLeft2" type="Node3D" parent="." unique_id=683299744 instance=ExtResource("11_7ok3b")]
 transform = Transform3D(0.010832885, 0, 0.0019101299, 0, 0.011, 0, -0.0019101299, 0, 0.010832885, -14, 3.2, -16)
 
-[node name="HeroTreeRight1" parent="." unique_id=1451377952 instance=ExtResource("12_bt7o1")]
+[node name="HeroTreeRight1" type="Node3D" parent="." unique_id=1451377952 instance=ExtResource("12_bt7o1")]
 transform = Transform3D(0.0103923045, 0, -0.006, 0, 0.012, 0, 0.006, 0, 0.0103923045, 10.2, 0.9, -12)
 
-[node name="HeroTreeRight2" parent="." unique_id=1017781335 instance=ExtResource("13_e3h22")]
+[node name="HeroTreeRight2" type="Node3D" parent="." unique_id=1017781335 instance=ExtResource("13_e3h22")]
 transform = Transform3D(0.0063093407, 0, 0.009010673, 0, 0.011, 0, -0.009010673, 0, 0.0063093407, 12, 1.1, -28)
 
-[node name="HeroBushLeft1" parent="." unique_id=1882341987 instance=ExtResource("14_eedo2")]
+[node name="HeroBushLeft1" type="Node3D" parent="." unique_id=1882341987 instance=ExtResource("14_eedo2")]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, -8.2, 0.8, 1.5)
 
-[node name="HeroRockLeft1" parent="." unique_id=1489216979 instance=ExtResource("15_n2icr")]
+[node name="HeroRockLeft1" type="Node3D" parent="." unique_id=1489216979 instance=ExtResource("15_n2icr")]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -6.4, 0, -3.5)
 
-[node name="HeroRockRight1" parent="." unique_id=1344990484 instance=ExtResource("15_n2icr")]
+[node name="HeroRockRight1" type="Node3D" parent="." unique_id=1344990484 instance=ExtResource("15_n2icr")]
 transform = Transform3D(0.6010408, 0, -0.6010408, 0, 0.85, 0, 0.6010408, 0, 0.6010408, 6.2, 0, 5.5)
 
-[node name="HeroRockMid1" parent="." unique_id=1824140429 instance=ExtResource("15_n2icr")]
+[node name="HeroRockMid1" type="Node3D" parent="." unique_id=1824140429 instance=ExtResource("15_n2icr")]
 transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, -6.8, 0, -44)
 
-[node name="HeroRockMid2" parent="." unique_id=557433639 instance=ExtResource("15_n2icr")]
+[node name="HeroRockMid2" type="Node3D" parent="." unique_id=557433639 instance=ExtResource("15_n2icr")]
 transform = Transform3D(0.8693332, 0, 0.23293713, 0, 0.9, 0, -0.23293713, 0, 0.8693332, 5.6, 0, -76)
 
-[node name="Cloud1" parent="." unique_id=1739250074 instance=ExtResource("16_10qyl")]
+[node name="Cloud1" type="Node3D" parent="." unique_id=1739250074 instance=ExtResource("16_10qyl")]
 transform = Transform3D(0.030909628, 0, 0.00828221, 0, 0.028, 0, -0.00828221, 0, 0.030909628, -18, 22, -58)
 
-[node name="Cloud2" parent="." unique_id=764505185 instance=ExtResource("17_0n15g")]
+[node name="Cloud2" type="Node3D" parent="." unique_id=764505185 instance=ExtResource("17_0n15g")]
 transform = Transform3D(0.033828933, 0, -0.012312724, 0, 0.03, 0, 0.012312724, 0, 0.033828933, 16, 25, -82)
 
-[node name="Cloud3" parent="." unique_id=1663508593 instance=ExtResource("18_t0v5e")]
+[node name="Cloud3" type="Node3D" parent="." unique_id=1663508593 instance=ExtResource("18_t0v5e")]
 transform = Transform3D(0.030641777, 0, 0.025711503, 0, 0.032, 0, -0.025711503, 0, 0.030641777, -4, 28, -115)
 
-[node name="MountainFar1" parent="." unique_id=239380951 instance=ExtResource("19_l1jq1")]
+[node name="MountainFar1" type="Node3D" parent="." unique_id=239380951 instance=ExtResource("19_l1jq1")]
 transform = Transform3D(0.09176295, 0, 0.024587808, 0, 0.085, 0, -0.024587808, 0, 0.09176295, -55, -1, -135)
 
-[node name="MountainFar2" parent="." unique_id=2083767531 instance=ExtResource("20_86fqx")]
+[node name="MountainFar2" type="Node3D" parent="." unique_id=2083767531 instance=ExtResource("20_86fqx")]
 transform = Transform3D(0.09516231, 0, -0.044374917, 0, 0.09, 0, 0.044374917, 0, 0.09516231, 52, -1, -145)
 
-[node name="Fugu1" parent="." unique_id=268518803 instance=ExtResource("21_ay3xx")]
+[node name="Fugu1" type="Node3D" parent="." unique_id=268518803 instance=ExtResource("21_ay3xx")]
 transform = Transform3D(0.76604444, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, 0.76604444, 2.2, 0.08, -7.5)
+script = ExtResource("22_poanh")
 
-[node name="Fugu2" parent="." unique_id=2054434319 instance=ExtResource("21_ay3xx")]
+[node name="Fugu2" type="Node3D" parent="." unique_id=2054434319 instance=ExtResource("21_ay3xx")]
 transform = Transform3D(0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, 0.81915206, -3.2, 0.08, -62)
+script = ExtResource("22_poanh")

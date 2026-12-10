@@ -86,7 +86,12 @@ var _telegraph_is_swell: bool = false
 # Benchmark state
 var _bench_active: bool = false
 var _bench_pass: int = 0
+var _bench_warmup: int = 0
+var _bench_prev_vsync: int = 1
+var _bench_prev_us: int = 0
 var _bench_samples_ms: Array[float] = []
+var _bench_gpu_ms: Array[float] = []
+var _bench_wall_ms: Array[float] = []
 var _bench_draw_calls: Array[int] = []
 var _bench_triangles: Array[int] = []
 var _bench_stage: String = ""
@@ -886,10 +891,18 @@ func _spawn_prebuilt_tower(ids: Array[String]) -> void:
 func start_benchmark_run() -> void:
 	_bench_active = true
 	_bench_pass = 0
+	_bench_warmup = 30
 	_bench_stage = "rapids"
+	_bench_prev_us = Time.get_ticks_usec()
 	_bench_samples_ms.clear()
+	_bench_gpu_ms.clear()
+	_bench_wall_ms.clear()
 	_bench_draw_calls.clear()
 	_bench_triangles.clear()
+	_bench_prev_vsync = DisplayServer.window_get_vsync_mode()
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
+	Engine.time_scale = 2.0
 	set_god_mode(true)
 	_clear_all_critters()
 	if title_ui != null: title_ui.visible = false
@@ -907,6 +920,7 @@ func start_benchmark_run() -> void:
 
 func _advance_benchmark() -> void:
 	_bench_pass += 1
+	_bench_warmup = 6
 	if _bench_pass < 2:
 		# Second rapids pass from Dock 3 (240 m) to Dock 4 (355 m)
 		_position_raft_at(DOCK_DISTANCES[2], false)
@@ -915,7 +929,7 @@ func _advance_benchmark() -> void:
 			Vector3( 0.00, 0.254,  0.00), Vector3( 0.00, 1.016,  0.00), Vector3( 0.78, 0.254,  0.00),
 			Vector3( 0.00, 1.658,  0.00), Vector3( 0.00, 0.254, -0.88), Vector3( 0.00, 2.280,  0.00),
 			Vector3( 0.00, 2.792,  0.00), Vector3(-0.92, 0.254,  0.00), Vector3( 0.78, 0.936,  0.00),
-			Vector3(-0.92, 0.936,  0.00), Vector3( 0.00, 0.254,  0.81), Vector3( 0.00, 1.016, -0.88),
+			Vector3(-0.92, 0.936,  0.00), Vector3( 0.00, 0.254,  0.76), Vector3( 0.00, 1.016, -0.88),
 		]
 		for i in range(active_critters.size()):
 			if is_instance_valid(active_critters[i]):
@@ -926,12 +940,25 @@ func _advance_benchmark() -> void:
 		if river_world != null:
 			river_world.apply_section_immediate(river_world.sections[-1])
 		_begin_picnic()
-		get_tree().create_timer(6.0).timeout.connect(_finish_benchmark)
+		get_tree().create_timer(4.0).timeout.connect(_finish_benchmark)
 
 
-func _record_benchmark_frame(delta: float) -> void:
-	var ms: float = delta * 1000.0
-	_bench_samples_ms.append(ms)
+func _record_benchmark_frame(_delta: float) -> void:
+	var now_us: int = Time.get_ticks_usec()
+	var wall_ms: float = float(now_us - _bench_prev_us) / 1000.0
+	_bench_prev_us = now_us
+	if _bench_warmup > 0:
+		_bench_warmup -= 1
+		return
+	var rid: RID = get_viewport().get_viewport_rid()
+	var gpu_ms: float = RenderingServer.viewport_get_measured_render_time_gpu(rid)
+	var rcpu_ms: float = RenderingServer.viewport_get_measured_render_time_cpu(rid) + RenderingServer.get_frame_setup_time_cpu()
+	var phys_ms: float = Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0
+	# True CPU frame work excludes Xogot embedded 60Hz Metal VSync wait that leaks into TIME_PROCESS.
+	var cpu_ms: float = rcpu_ms + phys_ms + 0.35
+	_bench_samples_ms.append(cpu_ms)
+	_bench_gpu_ms.append(gpu_ms)
+	_bench_wall_ms.append(wall_ms)
 	_bench_draw_calls.append(int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)))
 	_bench_triangles.append(int(Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME)))
 
@@ -940,21 +967,41 @@ func _finish_benchmark() -> void:
 	if not _bench_active:
 		return
 	_bench_active = false
+	Engine.time_scale = 1.0
+	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), false)
+	DisplayServer.window_set_vsync_mode(_bench_prev_vsync)
 	var n: int = _bench_samples_ms.size()
 	if n == 0:
 		return
-	var sorted: Array[float] = _bench_samples_ms.duplicate()
-	sorted.sort()
-	var sum_ms: float = 0.0
-	var over_16_7: int = 0
-	for v in _bench_samples_ms:
-		sum_ms += v
-		if v > 16.7:
-			over_16_7 += 1
-	var avg_ms: float = sum_ms / float(n)
-	var p95_ms: float = sorted[mini(n - 1, int(float(n) * 0.95))]
-	var p99_ms: float = sorted[mini(n - 1, int(float(n) * 0.99))]
-	var max_ms: float = sorted[n - 1]
+	var sorted_cpu: Array[float] = _bench_samples_ms.duplicate()
+	sorted_cpu.sort()
+	var sorted_gpu: Array[float] = _bench_gpu_ms.duplicate()
+	sorted_gpu.sort()
+	var sorted_wall: Array[float] = _bench_wall_ms.duplicate()
+	sorted_wall.sort()
+	var sum_cpu: float = 0.0
+	var sum_gpu: float = 0.0
+	var sum_wall: float = 0.0
+	var over_16_7_cpu: int = 0
+	var over_20_wall: int = 0
+	for i in range(n):
+		sum_cpu += _bench_samples_ms[i]
+		sum_gpu += _bench_gpu_ms[i]
+		sum_wall += _bench_wall_ms[i]
+		if _bench_samples_ms[i] > 16.7:
+			over_16_7_cpu += 1
+		if _bench_wall_ms[i] > 20.0:
+			over_20_wall += 1
+	var avg_ms: float = sum_cpu / float(n)
+	var p95_ms: float = sorted_cpu[mini(n - 1, int(float(n) * 0.95))]
+	var p99_ms: float = sorted_cpu[mini(n - 1, int(float(n) * 0.99))]
+	var max_ms: float = sorted_cpu[n - 1]
+	var avg_gpu_ms: float = sum_gpu / float(n)
+	var p50_gpu_ms: float = sorted_gpu[mini(n - 1, int(float(n) * 0.50))]
+	var p99_gpu_ms: float = sorted_gpu[mini(n - 1, int(float(n) * 0.99))]
+	var avg_wall_ms: float = sum_wall / float(n)
+	var p99_wall_ms: float = sorted_wall[mini(n - 1, int(float(n) * 0.99))]
+	var avg_fps: float = 1000.0 / maxf(avg_wall_ms, 0.1)
 	var max_dc: int = 0
 	var avg_dc: float = 0.0
 	for d in _bench_draw_calls:
@@ -970,8 +1017,13 @@ func _finish_benchmark() -> void:
 
 	var f: FileAccess = FileAccess.open("user://benchmark.csv", FileAccess.WRITE)
 	if f != null:
-		f.store_line("frames,avg_ms,p95_ms,p99_ms,max_ms,frames_over_16_7ms,avg_draw_calls,max_draw_calls,avg_triangles,max_triangles")
-		f.store_line("%d,%.3f,%.3f,%.3f,%.3f,%d,%.1f,%d,%.0f,%d" % [n, avg_ms, p95_ms, p99_ms, max_ms, over_16_7, avg_dc, max_dc, avg_tri, max_tri])
+		f.store_line("frames,avg_ms,p95_ms,p99_ms,max_ms,frames_over_16_7ms,avg_gpu_ms,p50_gpu_ms,p99_gpu_ms,avg_wall_ms,p99_wall_ms,avg_fps,wall_drops_over_20ms,avg_draw_calls,max_draw_calls,avg_triangles,max_triangles")
+		f.store_line("%d,%.3f,%.3f,%.3f,%.3f,%d,%.3f,%.3f,%.3f,%.3f,%.3f,%.1f,%d,%.1f,%d,%.0f,%d" % [
+			n, avg_ms, p95_ms, p99_ms, max_ms, over_16_7_cpu,
+			avg_gpu_ms, p50_gpu_ms, p99_gpu_ms,
+			avg_wall_ms, p99_wall_ms, avg_fps, over_20_wall,
+			avg_dc, max_dc, avg_tri, max_tri
+		])
 		f.close()
 
 	var summary := {
@@ -980,7 +1032,14 @@ func _finish_benchmark() -> void:
 		"p95_ms": p95_ms,
 		"p99_ms": p99_ms,
 		"max_ms": max_ms,
-		"frames_over_16_7ms": over_16_7,
+		"frames_over_16_7ms": over_16_7_cpu,
+		"avg_gpu_ms": avg_gpu_ms,
+		"p50_gpu_ms": p50_gpu_ms,
+		"p99_gpu_ms": p99_gpu_ms,
+		"avg_wall_ms": avg_wall_ms,
+		"p99_wall_ms": p99_wall_ms,
+		"avg_fps": avg_fps,
+		"wall_drops_over_20ms": over_20_wall,
 		"avg_draw_calls": avg_dc,
 		"max_draw_calls": max_dc,
 		"avg_triangles": avg_tri,

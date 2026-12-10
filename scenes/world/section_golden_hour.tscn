@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://c5o482lp8qy75" path="res://assets/gobkit/nature/Cloud001.glb" id="11_0r8a8"]
 [ext_resource type="PackedScene" uid="uid://bi3ffjg3ymlfq" path="res://scenes/critters/fugu_swimmer.tscn" id="12_iqv3p"]
 [ext_resource type="PackedScene" uid="uid://blqt8m0mgef7h" path="res://scenes/world/rock_river.tscn" id="13_4k16y"]
+[ext_resource type="Script" uid="uid://c0565hx6p0lqe" path="res://scripts/critters/fugu_swimmer.gd" id="13_h3y5g"]
 [ext_resource type="Material" uid="uid://c4qpshw3vhsjv" path="res://assets/materials/dock_post.tres" id="14_5o7gd"]
 [ext_resource type="Material" uid="uid://dwi0x34y0h8gm" path="res://assets/materials/lantern_warm.tres" id="15_wgeyy"]
 [ext_resource type="Material" uid="uid://c05516y4yswrb" path="res://assets/materials/lantern_pink.tres" id="16_omkud"]
@@ -109,28 +110,29 @@ visibility_aabb = AABB(-24, -4, -60, 48, 12, 120)
 process_material = ExtResource("5_nmqx7")
 draw_pass_1 = ExtResource("6_rtgxo")
 
-[node name="SunsetPeakLeft" parent="." unique_id=1081263940 instance=ExtResource("7_d25fo")]
+[node name="SunsetPeakLeft" type="Node3D" parent="." unique_id=1081263940 instance=ExtResource("7_d25fo")]
 transform = Transform3D(0.112763114, 0, 0.041042414, 0, 0.11, 0, -0.041042414, 0, 0.112763114, -52, -1, -555)
 
-[node name="SunsetPeakCenter" parent="." unique_id=239380951 instance=ExtResource("8_ret6e")]
+[node name="SunsetPeakCenter" type="Node3D" parent="." unique_id=239380951 instance=ExtResource("8_ret6e")]
 transform = Transform3D(0.12557036, 0, -0.033646476, 0, 0.12, 0, 0.033646476, 0, 0.12557036, 4, -1, -570)
 
-[node name="SunsetPeakRight" parent="." unique_id=2083767531 instance=ExtResource("9_qb8fj")]
+[node name="SunsetPeakRight" type="Node3D" parent="." unique_id=2083767531 instance=ExtResource("9_qb8fj")]
 transform = Transform3D(0.090106726, 0, 0.06309341, 0, 0.1, 0, -0.06309341, 0, 0.090106726, 58, -1, -550)
 
-[node name="SunsetCloud1" parent="." unique_id=1663508593 instance=ExtResource("10_1a3mo")]
+[node name="SunsetCloud1" type="Node3D" parent="." unique_id=1663508593 instance=ExtResource("10_1a3mo")]
 transform = Transform3D(0.035453077, 0, 0.006251334, 0, 0.028, 0, -0.006251334, 0, 0.035453077, -24, 20, -505)
 
-[node name="SunsetCloud2" parent="." unique_id=1739250074 instance=ExtResource("11_0r8a8")]
+[node name="SunsetCloud2" type="Node3D" parent="." unique_id=1739250074 instance=ExtResource("11_0r8a8")]
 transform = Transform3D(0.03570832, 0, -0.012996764, 0, 0.03, 0, 0.012996764, 0, 0.03570832, 26, 23, -518)
 
-[node name="PicnicFugu" parent="." unique_id=268518803 instance=ExtResource("12_iqv3p")]
+[node name="PicnicFugu" type="Node3D" parent="." unique_id=268518803 instance=ExtResource("12_iqv3p")]
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -2.2, 0.08, -468)
+script = ExtResource("13_h3y5g")
 
-[node name="PicnicRock1" parent="." unique_id=1489216979 instance=ExtResource("13_4k16y")]
+[node name="PicnicRock1" type="Node3D" parent="." unique_id=1489216979 instance=ExtResource("13_4k16y")]
 transform = Transform3D(0.8227241, 0, 0.475, 0, 0.95, 0, -0.475, 0, 0.8227241, 2.8, 0, -460)
 
-[node name="PicnicRock2" parent="." unique_id=894807879 instance=ExtResource("13_4k16y")]
+[node name="PicnicRock2" type="Node3D" parent="." unique_id=894807879 instance=ExtResource("13_4k16y")]
 transform = Transform3D(0.9969385, 0, -0.4648801, 0, 1.1, 0, 0.4648801, 0, 0.9969385, -9.2, 0, -472)
 
 [node name="BankLanterns" type="Node3D" parent="." unique_id=1474302780]
