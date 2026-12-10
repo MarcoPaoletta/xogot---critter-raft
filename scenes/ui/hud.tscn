@@ -157,7 +157,7 @@ theme_override_styles/panel = ExtResource("12_d5po8")
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3529412, 0.21960784, 0.12156863, 1)
 theme_override_font_sizes/font_size = 38
-text = "Drop critters on the raft. Q and E rotate."
+text = "Drop critters on raft. Q/E rotate, A/D steer!"
 horizontal_alignment = 1
 
 [node name="TouchRotateBox" type="HBoxContainer" parent="." unique_id=174171317]

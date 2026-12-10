@@ -27,13 +27,14 @@ const CRITTER_SCENES := {
 const GOOD_SHADOW_COLOR := Color(0.28, 0.92, 0.48, 0.82)
 const STEEP_SHADOW_COLOR := Color(0.98, 0.56, 0.20, 0.85)
 
-@export var hover_clearance_m: float = 0.90
+@export var hover_clearance_m: float = 0.85
 @export var deck_clamp_x: float = 1.90 # half-width 1.6 + 0.3 m
 @export var deck_clamp_z: float = 1.50 # half-length 1.2 + 0.3 m
+@export var stack_assist_pad_m: float = 0.28 # generous horizontal stacking threshold so held critter never jitters up/down
 @export var touch_finger_offset_px: float = 120.0
-@export var next_hop_delay_s: float = 0.50
-@export var still_settle_s: float = 1.00
-@export var max_wait_after_last_drop_s: float = 4.00
+@export var next_hop_delay_s: float = 0.45
+@export var still_settle_s: float = 0.90
+@export var max_wait_after_last_drop_s: float = 3.50
 
 var raft: AnimatableBody3D = null
 var camera: Camera3D = null
@@ -59,7 +60,9 @@ var _hopping_in: bool = false
 var _touch_active: bool = false
 var _touch_index: int = -1
 var _last_hit_y: float = 0.25
+var _smooth_hover_y: float = 1.10
 var _last_hit_steep: bool = false
+var _snapped_critter: Critter = null
 
 var _landing_shadow: MeshInstance3D = null
 var _shadow_mat: ShaderMaterial = null
@@ -260,7 +263,7 @@ func _process(delta: float) -> void:
 	if held_critter != null and not is_instance_valid(held_critter):
 		held_critter = null
 	if held_critter != null and not _hopping_in:
-		_update_held_transform()
+		_update_held_transform(delta)
 	if _waiting_for_settle:
 		_last_drop_elapsed += delta
 		var all_still: bool = true
@@ -314,32 +317,65 @@ func _compute_hover_world_pos() -> Vector3:
 	var world_xz: Vector3 = raft_origin + yaw_basis * Vector3(_aim_local_xz.x, 0.0, _aim_local_xz.y)
 	var hit_y: float = raft_origin.y + 0.25
 	var steep: bool = false
-	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
-	if space != null:
-		var ray_from := Vector3(world_xz.x, raft_origin.y + 14.0, world_xz.z)
-		var ray_to := Vector3(world_xz.x, raft_origin.y - 1.0, world_xz.z)
-		var query := PhysicsRayQueryParameters3D.create(ray_from, ray_to, 6) # layers 2 (Raft) + 3 (Critters)
-		var hit: Dictionary = space.intersect_ray(query)
-		if not hit.is_empty():
-			var hp: Vector3 = hit["position"]
-			var hn: Vector3 = hit["normal"]
-			hit_y = hp.y
-			steep = rad_to_deg(acos(clampf(hn.y, -1.0, 1.0))) > 20.0
+	var held_r: float = held_critter.footprint_radius if is_instance_valid(held_critter) else 0.32
+
+	# 1. Generous footprint-overlap check against all stacked critters (prevents edge up/down jitter!)
+	var best_top_y: float = -999.0
+	var best_critter: Critter = null
+	for c in stacked_critters:
+		if not is_instance_valid(c) or c.state != Critter.State.STACKED:
+			continue
+		var d_xz: float = Vector2(world_xz.x - c.global_position.x, world_xz.z - c.global_position.z).length()
+		var thresh: float = c.footprint_radius + maxf(stack_assist_pad_m, held_r * 0.55)
+		if _snapped_critter == c:
+			thresh += 0.14 # Hysteresis margin when already hovering over this critter
+		if d_xz <= thresh:
+			var top_y: float = c.get_top_world_y()
+			if top_y > best_top_y:
+				best_top_y = top_y
+				best_critter = c
+
+	_snapped_critter = best_critter
+	if best_critter != null:
+		hit_y = maxf(hit_y, best_top_y)
+		var off_dist: float = Vector2(world_xz.x - best_critter.global_position.x, world_xz.z - best_critter.global_position.z).length()
+		steep = off_dist > maxf(0.32, best_critter.footprint_radius * 0.85)
+	else:
+		# Fallback raycast onto raft deck or any collider directly beneath
+		var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+		if space != null:
+			var ray_from := Vector3(world_xz.x, raft_origin.y + 14.0, world_xz.z)
+			var ray_to := Vector3(world_xz.x, raft_origin.y - 1.0, world_xz.z)
+			var query := PhysicsRayQueryParameters3D.create(ray_from, ray_to, 6) # layers 2 (Raft) + 3 (Critters)
+			var hit: Dictionary = space.intersect_ray(query)
+			if not hit.is_empty():
+				var hp: Vector3 = hit["position"]
+				var hn: Vector3 = hit["normal"]
+				hit_y = maxf(hit_y, hp.y)
+				steep = rad_to_deg(acos(clampf(hn.y, -1.0, 1.0))) > 22.0
+
 	_last_hit_y = hit_y
 	_last_hit_steep = steep
 	return Vector3(world_xz.x, hit_y + hover_clearance_m, world_xz.z)
 
 
-func _update_held_transform() -> void:
+func _update_held_transform(delta: float = 0.0) -> void:
 	if not is_instance_valid(held_critter) or raft == null:
 		held_critter = null
 		return
-	var hover_pos: Vector3 = _compute_hover_world_pos()
+	var target_hover: Vector3 = _compute_hover_world_pos()
+	if delta <= 0.0:
+		_smooth_hover_y = target_hover.y
+	else:
+		# Fast rise so held critter clears the stack immediately, cushioned descent so it never bobs up/down
+		var speed_y: float = 22.0 if target_hover.y >= _smooth_hover_y else 12.0
+		_smooth_hover_y = lerpf(_smooth_hover_y, target_hover.y, 1.0 - exp(-speed_y * delta))
+	var hover_pos := Vector3(target_hover.x, _smooth_hover_y, target_hover.z)
 	held_critter.global_position = hover_pos
 	held_critter.global_rotation = Vector3(0.0, raft.global_rotation.y + _current_yaw_rad, 0.0)
 	if _landing_shadow != null:
 		_landing_shadow.visible = true
-		_landing_shadow.global_position = Vector3(hover_pos.x, _last_hit_y + 0.015, hover_pos.z)
+		_landing_shadow.global_position = Vector3(hover_pos.x, _last_hit_y + 0.02, hover_pos.z)
 		var d: float = maxf(0.55, held_critter.footprint_radius * 2.4)
 		_landing_shadow.scale = Vector3(d, 1.0, d)
 		if _shadow_mat != null:
@@ -356,12 +392,35 @@ func _project_screen_point_to_aim(screen_pos: Vector2) -> void:
 		return
 	var ray_orig: Vector3 = camera.project_ray_origin(screen_pos)
 	var ray_dir: Vector3 = camera.project_ray_normal(screen_pos)
-	var plane_y: float = _last_hit_y + hover_clearance_m
-	var plane := Plane(Vector3.UP, plane_y)
-	var hit: Variant = plane.intersects_ray(ray_orig, ray_dir)
-	if hit == null:
-		return
-	var world_pt: Vector3 = hit as Vector3
+	var world_pt := Vector3.ZERO
+	var got_pt := false
+
+	# First check if the cursor directly points at a stacked critter -> lock cleanly onto its top!
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	if space != null:
+		var q := PhysicsRayQueryParameters3D.create(ray_orig, ray_orig + ray_dir * 60.0, 4) # Layer 3: Critters only
+		var hit_c: Dictionary = space.intersect_ray(q)
+		if not hit_c.is_empty():
+			var col_obj: Object = hit_c.get("collider", null)
+			if col_obj is Critter and (col_obj as Critter).state == Critter.State.STACKED:
+				var target_c := col_obj as Critter
+				var hp: Vector3 = hit_c["position"]
+				# Gentle magnetic center-blend (45%) so aiming onto a critter's back feels effortless & rock steady
+				world_pt = Vector3(
+					lerpf(hp.x, target_c.global_position.x, 0.45),
+					target_c.get_top_world_y(),
+					lerpf(hp.z, target_c.global_position.z, 0.45)
+				)
+				got_pt = true
+
+	# Otherwise project onto a FIXED non-oscillating deck reference plane (never _last_hit_y!)
+	if not got_pt:
+		var deck_plane := Plane(Vector3.UP, raft.global_position.y + 0.35)
+		var hit_p: Variant = deck_plane.intersects_ray(ray_orig, ray_dir)
+		if hit_p == null:
+			return
+		world_pt = hit_p as Vector3
+
 	var inv_yaw := Basis(Vector3.UP, -raft.global_rotation.y)
 	var rel: Vector3 = inv_yaw * (world_pt - raft.global_position)
 	_aim_local_xz.x = clampf(rel.x, -deck_clamp_x, deck_clamp_x)

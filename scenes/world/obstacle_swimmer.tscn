@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bxx36k58evkis"]
+
+[ext_resource type="Script" path="res://scripts/world/river_obstacle.gd" id="1_jm0nr"]
+[ext_resource type="PackedScene" uid="uid://0m51a2yh7w03" path="res://assets/gobkit/animals-2/Fugu.glb" id="2_5wv0p"]
+[ext_resource type="Shader" path="res://assets/shaders/rapid_patch.gdshader" id="3_yrxvn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_544o6"]
+render_priority = 0
+shader = ExtResource("3_yrxvn")
+shader_parameter/foam_color = Color(0.94, 0.99, 1, 0.88)
+shader_parameter/swirl_aqua = Color(0.42, 0.88, 0.94, 0.55)
+
+[sub_resource type="QuadMesh" id="QuadMesh_qygac"]
+size = Vector2(3, 3)
+orientation = 1
+
+[node name="ObstacleSwimmer" type="Node3D" unique_id=2089656342]
+script = ExtResource("1_jm0nr")
+kind = 2
+hit_radius = 1.15
+bump_roll_deg = 24.0
+bob_amplitude = 0.14
+bob_speed = 2.8
+patrol_amplitude = 2.2
+patrol_speed = 0.75
+
+[node name="Visual" type="Node3D" parent="." unique_id=1841194494]
+
+[node name="RiverFugu" type="Node3D" parent="Visual" unique_id=1698549428 instance=ExtResource("2_5wv0p")]
+transform = Transform3D(0.32, 0, 0, 0, 0.32, 0, 0, 0, 0.32, 0, 0.25, 0)
+
+[node name="FoamRing" type="MeshInstance3D" parent="." unique_id=1679100678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+material_override = SubResource("ShaderMaterial_544o6")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_qygac")

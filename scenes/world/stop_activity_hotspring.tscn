@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://cf3s63j6o1ivk"]
+
+[ext_resource type="Script" path="res://scripts/world/stop_activity.gd" id="1_orswe"]
+[ext_resource type="PackedScene" uid="uid://bol2graiefgs3" path="res://assets/quaternius/nature/RockPath_Round_Wide.gltf" id="2_45s0u"]
+[ext_resource type="PackedScene" uid="uid://ccfbjx6nm26ee" path="res://assets/quaternius/nature/Rock_Medium_1.gltf" id="3_7kgmn"]
+[ext_resource type="PackedScene" uid="uid://8txyj2s4lnm0" path="res://assets/quaternius/nature/Rock_Medium_2.gltf" id="4_end82"]
+[ext_resource type="PackedScene" uid="uid://bpgtrwfmfi45l" path="res://assets/quaternius/nature/Rock_Medium_3.gltf" id="5_aco4q"]
+[ext_resource type="PackedScene" uid="uid://da301ymlm8bsq" path="res://assets/quaternius/nature/Plant_7_Big.gltf" id="6_7x7uv"]
+[ext_resource type="PackedScene" uid="uid://bub4hmoc2nd2y" path="res://assets/quaternius/nature/Fern_1.gltf" id="7_xobpj"]
+[ext_resource type="PackedScene" uid="uid://dc46fqygadoi4" path="res://assets/quaternius/nature/TwistedTree_2.gltf" id="8_3hwh3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hlxar"]
+shading_mode = 0
+albedo_color = Color(0.3529412, 0.9098039, 0.89411765, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_n1ddl"]
+top_radius = 2.65
+bottom_radius = 2.75
+height = 0.24
+radial_segments = 24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0w3m7"]
+shading_mode = 0
+albedo_color = Color(1, 0.8392157, 0.47843137, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_mhlex"]
+radius = 0.32
+height = 0.64
+radial_segments = 14
+rings = 8
+
+[node name="StopActivityHotSpring" type="Node3D" unique_id=227616233]
+script = ExtResource("1_orswe")
+dock_index = 3
+activity_name = "Hot Spring Spa"
+delivery_points_each = 60
+is_water_activity = true
+
+[node name="StepStone1" type="Node3D" parent="." unique_id=1176855682 instance=ExtResource("2_45s0u")]
+transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, -3, 0.02, 0)
+
+[node name="HotSpringWater" type="MeshInstance3D" parent="." unique_id=84158814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.08, 0)
+material_override = SubResource("StandardMaterial3D_hlxar")
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_n1ddl")
+
+[node name="SpaRock0" type="Node3D" parent="." unique_id=112415781 instance=ExtResource("3_7kgmn")]
+transform = Transform3D(0.55, 0, 0, 0, 0.48, 0, 0, 0, 0.55, 4.2, -0.15, 0)
+
+[node name="SpaRock1" type="Node3D" parent="." unique_id=1925856582 instance=ExtResource("4_end82")]
+transform = Transform3D(0.2496948, 0, 0.4900536, 0, 0.48, 0, -0.4900536, 0, 0.2496948, 3.4091883, -0.15, 1.767767)
+
+[node name="SpaRock2" type="Node3D" parent="." unique_id=495767573 instance=ExtResource("5_aco4q")]
+transform = Transform3D(-0.32328185, 0, 0.44495937, 0, 0.48, 0, -0.44495937, 0, -0.32328185, 1.5, -0.15, 2.5)
+
+[node name="SpaRock3" type="Node3D" parent="." unique_id=352508338 instance=ExtResource("3_7kgmn")]
+transform = Transform3D(-0.5432286, 0, -0.08603891, 0, 0.48, 0, 0.08603891, 0, -0.5432286, -0.4091883, -0.15, 1.767767)
+
+[node name="SpaRock4" type="Node3D" parent="." unique_id=143506640 instance=ExtResource("4_end82")]
+transform = Transform3D(-0.16995941, 0, -0.52308106, 0, 0.48, 0, 0.52308106, 0, -0.16995941, -1.2, -0.15, 3.061617e-16)
+
+[node name="SpaRock5" type="Node3D" parent="." unique_id=1867319385 instance=ExtResource("5_aco4q")]
+transform = Transform3D(0.38890865, 0, -0.3889088, 0, 0.48, 0, 0.3889088, 0, 0.38890865, -0.4091883, -0.15, -1.767767)
+
+[node name="SpaRock6" type="Node3D" parent="." unique_id=1241224991 instance=ExtResource("3_7kgmn")]
+transform = Transform3D(0.5230811, 0, 0.16995926, 0, 0.48, 0, -0.16995926, 0, 0.5230811, 1.5, -0.15, -2.5)
+
+[node name="SpaRock7" type="Node3D" parent="." unique_id=1546270422 instance=ExtResource("4_end82")]
+transform = Transform3D(0.086039074, 0, 0.54322857, 0, 0.48, 0, -0.54322857, 0, 0.086039074, 3.4091883, -0.15, -1.767767)
+
+[node name="SpaLily1" type="Node3D" parent="." unique_id=605197058 instance=ExtResource("6_7x7uv")]
+transform = Transform3D(0.56291646, 0, 0.325, 0, 0.65, 0, -0.325, 0, 0.56291646, 0.4, 0.22, -0.8)
+
+[node name="SpaFern1" type="Node3D" parent="." unique_id=2010607742 instance=ExtResource("7_xobpj")]
+transform = Transform3D(0.65113777, 0, -0.54636943, 0, 0.85, 0, 0.54636943, 0, 0.65113777, 3.8, 0, -2.6)
+
+[node name="SpaTree1" type="Node3D" parent="." unique_id=733066163 instance=ExtResource("8_3hwh3")]
+transform = Transform3D(0.5022814, 0, 0.1345859, 0, 0.52, 0, -0.1345859, 0, 0.5022814, 5.2, 0, -2.2)
+
+[node name="SpaLantern" type="MeshInstance3D" parent="." unique_id=337989762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.35, -2.2)
+material_override = SubResource("StandardMaterial3D_0w3m7")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_mhlex")
+
+[node name="Slots" type="Node3D" parent="." unique_id=1818136544]
+
+[node name="Slot0" type="Marker3D" parent="Slots" unique_id=776451709]
+transform = Transform3D(-0.34202012, 0, -0.9396926, 0, 1, 0, 0.9396926, 0, -0.34202012, 0.7, 0.22, -0.65)
+
+[node name="Slot1" type="Marker3D" parent="Slots" unique_id=1356874020]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 2.2, 0.22, 0.55)
+
+[node name="Slot2" type="Marker3D" parent="Slots" unique_id=1130120226]
+transform = Transform3D(-0.9396926, 0, -0.3420202, 0, 1, 0, 0.3420202, 0, -0.9396926, 1.6, 0.22, -1.25)

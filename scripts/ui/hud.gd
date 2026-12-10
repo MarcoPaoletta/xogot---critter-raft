@@ -145,7 +145,9 @@ func spawn_world_pop(text: String, world_pos: Vector3, is_splash: bool) -> void:
 		screen_pt = cam.unproject_position(world_pos)
 	lb.visible = true
 	lb.modulate.a = 1.0
-	lb.position = screen_pt - Vector2(180.0, 36.0)
+	var pop_x: float = clampf(screen_pt.x - 240.0, 40.0, maxf(40.0, size.x - 560.0))
+	var pop_y: float = clampf(screen_pt.y - 36.0, 120.0, maxf(120.0, size.y - 260.0))
+	lb.position = Vector2(pop_x, pop_y)
 	lb.scale = Vector2(0.7, 0.7)
 	var tw: Tween = create_tween()
 	tw.set_parallel(true)

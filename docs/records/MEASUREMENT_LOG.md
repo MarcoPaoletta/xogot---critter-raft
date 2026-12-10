@@ -84,3 +84,17 @@ Every human input during the build: an answer to a blocker, a restart, a permiss
 | API pricing equivalent of the tokens | **`$18.42 USD`** *(Not what was paid: flat subscription shared across all of Marco's projects)* |
 
 This is the list price equivalent of the tokens. Nobody pays it, including Marco: his plan is a flat subscription that runs all his projects, so no cent of it is the cost of this game.
+
+---
+
+## V2 Round (Marco Playtest Feedback — 2026-12-10 10:24 to 10:57 -0300)
+
+| Item | Value |
+| :-- | :-- |
+| V2 start / end (local time) | `2026-12-10 10:24 -0300` to `2026-12-10 10:57 -0300` (`0:33` wall clock) |
+| Plan usage at V2 start (Marco's screenshot, saved locally `_raw_v2_plan_limits_start.jpg`) | Gemini 5h: `100% left` (`0% used`); Weekly: `44% left` (`56% used`, resets in `2d 10h`) |
+| Plan usage at V2 end (Marco's reading) | *(awaiting end screenshot from Marco)* |
+| V2 delta tokens (`v2_end` minus `v2_start`, 37 generations) | Input: `3,392,660`; Cache write: `0`; Cache read: `9,434,262`; Output (thinking incl.): `72,926` (Thinking: `17,538`) |
+| Cumulative V1 + V2 tokens (`USAGE_LOG.md`, 336 generations) | Input: `5,125,868`; Cache write: `0`; Cache read: `69,746,160`; Output (thinking incl.): `444,718` (Thinking: `119,897`) |
+| V2 interventions | `none` (after Marco's V2 feedback kickoff) |
+| V2 delta API pricing equivalent *(NOT what was paid)* | **`$12.69 USD`** (Cumulative V1+V2: `$32.51 USD`) at Gemini 4 Neon list rates (`$3.00 / $0.00 / $0.15 / $15.00` per 1M, `https://ai.google.dev/gemini-api/docs/pricing`, read `2026-12-10`) |

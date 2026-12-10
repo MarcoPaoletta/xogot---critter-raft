@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://dlkf6u8pwkxgm"]
+
+[ext_resource type="Script" path="res://scripts/world/stop_activity.gd" id="1_30m8f"]
+[ext_resource type="PackedScene" uid="uid://bol2graiefgs3" path="res://assets/quaternius/nature/RockPath_Round_Wide.gltf" id="2_diocm"]
+[ext_resource type="PackedScene" uid="uid://cuaaxkl20rkoy" path="res://assets/quaternius/nature/Pebble_Round_1.gltf" id="3_h41yo"]
+[ext_resource type="PackedScene" uid="uid://y3150qrayil0" path="res://assets/quaternius/nature/Pebble_Round_2.gltf" id="4_1o18u"]
+[ext_resource type="PackedScene" uid="uid://cnpjmcyl1p17" path="res://assets/quaternius/nature/Pebble_Round_3.gltf" id="5_tllym"]
+[ext_resource type="PackedScene" uid="uid://c1scsxqu45h1x" path="res://assets/quaternius/nature/Pebble_Round_4.gltf" id="6_joigf"]
+[ext_resource type="PackedScene" uid="uid://dlc6dppxo26wm" path="res://assets/quaternius/nature/Pebble_Round_5.gltf" id="7_f1i7m"]
+[ext_resource type="PackedScene" uid="uid://dyfbsjh6iry1u" path="res://assets/quaternius/nature/DeadTree_2.gltf" id="8_d4g6w"]
+[ext_resource type="PackedScene" uid="uid://dkbhainkcfdc6" path="res://assets/quaternius/nature/DeadTree_4.gltf" id="9_mpytp"]
+[ext_resource type="PackedScene" uid="uid://wjk2lkbc3dkl" path="res://assets/quaternius/nature/Pine_2.gltf" id="10_jxxd8"]
+[ext_resource type="PackedScene" uid="uid://i4uc8bxrm8dc" path="res://assets/quaternius/nature/Pine_4.gltf" id="11_15cqx"]
+[ext_resource type="PackedScene" uid="uid://bub4hmoc2nd2y" path="res://assets/quaternius/nature/Fern_1.gltf" id="12_1d7f6"]
+[ext_resource type="PackedScene" uid="uid://cv7r8j0je0mka" path="res://assets/quaternius/nature/Mushroom_Common.gltf" id="13_h33ef"]
+[ext_resource type="PackedScene" uid="uid://cm285byxx7cbn" path="res://assets/quaternius/nature/Mushroom_Laetiporus.gltf" id="14_rlvv0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rjfxq"]
+shading_mode = 0
+albedo_color = Color(1, 0.57254905, 0.18039216, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_u0xmd"]
+radius = 0.34
+height = 0.68
+radial_segments = 14
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dh12h"]
+shading_mode = 0
+albedo_color = Color(1, 0.89411765, 0.41960785, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_lccss"]
+radius = 0.22
+height = 0.44
+radial_segments = 14
+rings = 8
+
+[node name="StopActivityCamp" type="Node3D" unique_id=491664788]
+script = ExtResource("1_30m8f")
+
+[node name="StepStone1" type="Node3D" parent="." unique_id=1176855682 instance=ExtResource("2_diocm")]
+transform = Transform3D(0.9292402, 0, 0.19751611, 0, 1, 0, -0.19751611, 0, 0.9292402, -3, 0.02, 0.2)
+
+[node name="StepStone2" type="Node3D" parent="." unique_id=1970332505 instance=ExtResource("2_diocm")]
+transform = Transform3D(0.8559509, 0, -0.2781153, 0, 1, 0, 0.2781153, 0, 0.8559509, -1.2, 0.02, -0.3)
+
+[node name="FireRock0" type="Node3D" parent="." unique_id=234952487 instance=ExtResource("3_h41yo")]
+transform = Transform3D(1.4, 0, 0, 0, 2.2, 0, 0, 0, 1.4, 2.15, 0.06, 0)
+
+[node name="FireRock1" type="Node3D" parent="." unique_id=845876993 instance=ExtResource("4_1o18u")]
+transform = Transform3D(0.87288576, 0, 1.094564, 0, 2.2, 0, -1.094564, 0, 0.87288576, 1.7923154, 0.06, 0.7427399)
+
+[node name="FireRock2" type="Node3D" parent="." unique_id=1624791456 instance=ExtResource("5_tllym")]
+transform = Transform3D(-0.31152916, 0, 1.3648992, 0, 2.2, 0, -1.3648992, 0, -0.31152916, 0.98860514, 0.06, 0.9261815)
+
+[node name="FireRock3" type="Node3D" parent="." unique_id=686546952 instance=ExtResource("6_joigf")]
+transform = Transform3D(-1.2613565, 0, 0.607437, 0, 2.2, 0, -0.607437, 0, -1.2613565, 0.34407958, 0.06, 0.41218954)
+
+[node name="FireRock4" type="Node3D" parent="." unique_id=1040640423 instance=ExtResource("7_f1i7m")]
+transform = Transform3D(-1.2613566, 0, -0.60743695, 0, 2.2, 0, 0.60743695, 0, -1.2613566, 0.34407958, 0.06, -0.41218954)
+
+[node name="FireRock5" type="Node3D" parent="." unique_id=833935726 instance=ExtResource("3_h41yo")]
+transform = Transform3D(-0.3115294, 0, -1.364899, 0, 2.2, 0, 1.364899, 0, -0.3115294, 0.98860514, 0.06, -0.9261815)
+
+[node name="FireRock6" type="Node3D" parent="." unique_id=2104509906 instance=ExtResource("4_1o18u")]
+transform = Transform3D(0.87288606, 0, -1.0945638, 0, 2.2, 0, 1.0945638, 0, 0.87288606, 1.7923154, 0.06, -0.7427399)
+
+[node name="FlameCore" type="MeshInstance3D" parent="." unique_id=568562884]
+transform = Transform3D(0.85, 0, 0, 0, 1.35, 0, 0, 0, 0.85, 1.2, 0.34, 0)
+material_override = SubResource("StandardMaterial3D_rjfxq")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_u0xmd")
+
+[node name="FlameTip" type="MeshInstance3D" parent="." unique_id=1607722936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.62, 0)
+material_override = SubResource("StandardMaterial3D_dh12h")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_lccss")
+
+[node name="LogBench1" type="Node3D" parent="." unique_id=1840727890 instance=ExtResource("8_d4g6w")]
+transform = Transform3D(0.007432878, -0.21284978, 0.14912987, 0.25984162, 0.009073868, 0, -0.0052045574, 0.14903903, 0.21297953, 2.8, 0.22, -1.6)
+
+[node name="LogBench2" type="Node3D" parent="." unique_id=139426603 instance=ExtResource("9_mpytp")]
+transform = Transform3D(0.006416295, -0.18373866, -0.15426901, 0.2398538, 0.008375878, 0, 0.005383911, -0.15417504, 0.18385066, 2.6, 0.22, 1.9)
+
+[node name="CampPine1" type="Node3D" parent="." unique_id=943912680 instance=ExtResource("10_jxxd8")]
+transform = Transform3D(0.892708, 0, 0.3249191, 0, 0.95, 0, -0.3249191, 0, 0.892708, 4.8, 0, -3.2)
+
+[node name="CampPine2" type="Node3D" parent="." unique_id=732444151 instance=ExtResource("11_15cqx")]
+transform = Transform3D(0.63639605, 0, -0.63639605, 0, 0.9, 0, 0.63639605, 0, 0.63639605, 5.2, 0, 2.6)
+
+[node name="CampFern1" type="Node3D" parent="." unique_id=2010607742 instance=ExtResource("12_1d7f6")]
+transform = Transform3D(0.57453334, 0, 0.48209068, 0, 0.75, 0, -0.48209068, 0, 0.57453334, -0.2, 0, -2.5)
+
+[node name="CampFern2" type="Node3D" parent="." unique_id=370977785 instance=ExtResource("12_1d7f6")]
+transform = Transform3D(-0.35000002, 0, 0.60621774, 0, 0.7, 0, -0.60621774, 0, -0.35000002, 3.2, 0, 2.8)
+
+[node name="CampShroom1" type="Node3D" parent="." unique_id=1544698226 instance=ExtResource("13_h33ef")]
+transform = Transform3D(1.0422539, 0, 0.486011, 0, 1.15, 0, -0.486011, 0, 1.0422539, 0.3, 0, 2.1)
+
+[node name="CampShroom2" type="Node3D" parent="." unique_id=841408966 instance=ExtResource("14_rlvv0")]
+transform = Transform3D(0.91762954, 0, -0.24587809, 0, 0.95, 0, 0.24587809, 0, 0.91762954, 3.4, 0, -2.4)
+
+[node name="Slots" type="Node3D" parent="." unique_id=345578704]
+
+[node name="Slot0" type="Marker3D" parent="Slots" unique_id=1352469043]
+transform = Transform3D(-0.81915206, 0, 0.57357645, 0, 1, 0, -0.57357645, 0, -0.81915206, 0.3, 0.05, -1.45)
+
+[node name="Slot1" type="Marker3D" parent="Slots" unique_id=2136070782]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 2.3, 0.05, -0.95)
+
+[node name="Slot2" type="Marker3D" parent="Slots" unique_id=715599620]
+transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, 0.8, 0.05, 1.55)

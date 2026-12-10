@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://cd4r6xyyp2ub"]
+
+[ext_resource type="Script" path="res://scripts/world/stop_activity.gd" id="1_qq5xe"]
+[ext_resource type="PackedScene" uid="uid://gmxmjypmmagt" path="res://assets/quaternius/nature/RockPath_Square_Wide.gltf" id="2_hnb8j"]
+[ext_resource type="PackedScene" uid="uid://dwr6177pntcs6" path="res://assets/quaternius/nature/Flower_3_Group.gltf" id="3_iniwl"]
+[ext_resource type="PackedScene" uid="uid://dplfsapt3cu1x" path="res://assets/quaternius/nature/Flower_4_Group.gltf" id="4_kdnrh"]
+[ext_resource type="PackedScene" uid="uid://kn4v5m2j8btq" path="res://assets/quaternius/nature/Bush_Common_Flowers.gltf" id="5_n3k6q"]
+[ext_resource type="PackedScene" uid="uid://dg8iv8yeii0ae" path="res://assets/quaternius/nature/CommonTree_5.gltf" id="6_cxbd7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lnlaa"]
+shading_mode = 0
+albedo_color = Color(1, 0.8862745, 0.47843137, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ac7jm"]
+radius = 0.36
+height = 0.72
+radial_segments = 14
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3uqgq"]
+shading_mode = 0
+albedo_color = Color(1, 0.61960787, 0.78039217, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_xeeuq"]
+radius = 0.36
+height = 0.72
+radial_segments = 14
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iqpeh"]
+shading_mode = 0
+albedo_color = Color(1, 0.8862745, 0.47843137, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_iwdqj"]
+radius = 0.36
+height = 0.72
+radial_segments = 14
+rings = 8
+
+[node name="StopActivityGarden" type="Node3D" unique_id=442540868]
+script = ExtResource("1_qq5xe")
+dock_index = 4
+activity_name = "Lantern Garden"
+delivery_points_each = 70
+
+[node name="Path1" type="Node3D" parent="." unique_id=1953425515 instance=ExtResource("2_hnb8j")]
+transform = Transform3D(0.95, 0, 0, 0, 1, 0, 0, 0, 0.95, -3, 0.02, 0)
+
+[node name="Path2" type="Node3D" parent="." unique_id=1882288628 instance=ExtResource("2_hnb8j")]
+transform = Transform3D(0.9447958, 0, 0.09930204, 0, 1, 0, -0.09930204, 0, 0.9447958, -0.8, 0.02, 0)
+
+[node name="Path3" type="Node3D" parent="." unique_id=1028480548 instance=ExtResource("2_hnb8j")]
+transform = Transform3D(1.1471987, 0, -0.08021994, 0, 1, 0, 0.08021994, 0, 1.1471987, 1.4, 0.02, 0)
+
+[node name="FlowerPatch1" type="Node3D" parent="." unique_id=866792297 instance=ExtResource("3_iniwl")]
+transform = Transform3D(0.6577848, 0, 0.23941408, 0, 0.7, 0, -0.23941408, 0, 0.6577848, 0.5, 0, -2)
+
+[node name="FlowerPatch2" type="Node3D" parent="." unique_id=1951248367 instance=ExtResource("4_kdnrh")]
+transform = Transform3D(0.5570234, 0, -0.390032, 0, 0.68, 0, 0.390032, 0, 0.5570234, 2.8, 0, -1.8)
+
+[node name="FlowerPatch3" type="Node3D" parent="." unique_id=909842452 instance=ExtResource("3_iniwl")]
+transform = Transform3D(0.12502673, 0, 0.7090616, 0, 0.72, 0, -0.7090616, 0, 0.12502673, 2.4, 0, 2.2)
+
+[node name="FlowerBush1" type="Node3D" parent="." unique_id=727193111 instance=ExtResource("5_n3k6q")]
+transform = Transform3D(1.0625184, 0, 0.28470096, 0, 1.1, 0, -0.28470096, 0, 1.0625184, 4.2, 0, -2.4)
+
+[node name="FlowerBush2" type="Node3D" parent="." unique_id=1360354118 instance=ExtResource("5_n3k6q")]
+transform = Transform3D(-0.8043466, 0, 0.674927, 0, 1.05, 0, -0.674927, 0, -0.8043466, 4, 0, 2.4)
+
+[node name="GardenTree" type="Node3D" parent="." unique_id=1845681796 instance=ExtResource("6_cxbd7")]
+transform = Transform3D(0.8609924, 0, -0.40148735, 0, 0.95, 0, 0.40148735, 0, 0.8609924, 5.6, 0, 0)
+
+[node name="GardenLantern0" type="MeshInstance3D" parent="." unique_id=1474722969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 2.15, -2.2)
+material_override = SubResource("StandardMaterial3D_lnlaa")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_ac7jm")
+
+[node name="GardenLantern1" type="MeshInstance3D" parent="." unique_id=715422922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 2.15, 2.2)
+material_override = SubResource("StandardMaterial3D_3uqgq")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_xeeuq")
+
+[node name="GardenLantern2" type="MeshInstance3D" parent="." unique_id=884948531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 2.15, -2.2)
+material_override = SubResource("StandardMaterial3D_iqpeh")
+cast_shadow = 0
+mesh = SubResource("SphereMesh_iwdqj")
+
+[node name="Slots" type="Node3D" parent="." unique_id=465164783]
+
+[node name="Slot0" type="Marker3D" parent="Slots" unique_id=1096252771]
+transform = Transform3D(-0.1736482, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, -0.1736482, 0.9, 0.06, -0.95)
+
+[node name="Slot1" type="Marker3D" parent="Slots" unique_id=1927526545]
+transform = Transform3D(-0.64278764, 0, -0.76604444, 0, 1, 0, 0.76604444, 0, -0.64278764, 2.1, 0.06, 0.75)
+
+[node name="Slot2" type="Marker3D" parent="Slots" unique_id=1915951063]
+transform = Transform3D(-0.34202012, 0, -0.9396926, 0, 1, 0, 0.9396926, 0, -0.34202012, 1.4, 0.06, 0)

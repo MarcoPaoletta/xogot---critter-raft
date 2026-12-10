@@ -1,19 +1,25 @@
 [gd_scene format=3 uid="uid://blqt8m0mgef7h"]
 
-[ext_resource type="PackedScene" uid="uid://bccyen8h5kxkw" path="res://assets/gobkit/nature/Rock001.glb" id="1_ludxi"]
-[ext_resource type="Material" uid="uid://bnmdfedjgwgjp" path="res://assets/materials/raft_wake.tres" id="2_311lp"]
+[ext_resource type="PackedScene" uid="uid://ccfbjx6nm26ee" path="res://assets/quaternius/nature/Rock_Medium_1.gltf" id="1_ludxi"]
+[ext_resource type="Shader" path="res://assets/shaders/rapid_patch.gdshader" id="2_311lp"]
 
-[sub_resource type="QuadMesh" id="QuadMesh_j3au1"]
-size = Vector2(3.6, 3.6)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j3au1"]
+render_priority = 0
+shader = ExtResource("2_311lp")
+shader_parameter/foam_color = Color(0.94, 0.99, 1, 0.88)
+shader_parameter/swirl_aqua = Color(0.42, 0.88, 0.94, 0.55)
+
+[sub_resource type="QuadMesh" id="QuadMesh_f7bye"]
+size = Vector2(3.24, 3.24)
 orientation = 1
 
-[node name="RiverRock" type="Node3D" unique_id=1489216979]
+[node name="RockRiver" type="Node3D" unique_id=698448800]
 
-[node name="Model" parent="." unique_id=254567452 instance=ExtResource("1_ludxi")]
-transform = Transform3D(0.0065, 0, 0, 0, 0.0065, 0, 0, 0, 0.0065, 0, -0.35, 0)
+[node name="RockModel" type="Node3D" parent="." unique_id=112415781 instance=ExtResource("1_ludxi")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, -0.32, 0)
 
-[node name="FoamRing" type="MeshInstance3D" parent="." unique_id=925481216]
+[node name="FoamRing" type="MeshInstance3D" parent="." unique_id=213796312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
-material_override = ExtResource("2_311lp")
+material_override = SubResource("ShaderMaterial_j3au1")
 cast_shadow = 0
-mesh = SubResource("QuadMesh_j3au1")
+mesh = SubResource("QuadMesh_f7bye")

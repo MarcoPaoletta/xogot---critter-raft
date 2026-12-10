@@ -35,3 +35,16 @@ frames,avg_ms,p95_ms,p99_ms,max_ms,frames_over_16_7ms,avg_gpu_ms,p50_gpu_ms,p99_
 3. **Simplified water & bank shading:** Disabled full GGX specular on `river_water.gdshader` and `river_banks_mat.tres` (stylized caustics and foam remain in albedo), and reduced sky radiance cubemap size to `64` with incremental updates.
 4. **Active-section particle gating:** Only the active river section's ambient `GPUParticles3D` emits, keeping simultaneous live emitters `<= 4` (within the `<= 6` budget), with `FxPool.warm_up()` called at boot behind the fade-in.
 5. **Measurement note (Xogot embedded Metal viewport):** Xogot's `Local Editor` play viewport enforces 60 Hz VSync (`DisplayServer.window_set_vsync_mode(VSYNC_DISABLED)` is ignored by the host view), which injects Metal `CAMetalDrawable` wait time into Godot's 1-second-latched `Performance.TIME_PROCESS` and into alternating GPU command buffers. The benchmark therefore records true per-frame CPU work (`RenderingServer` render CPU + setup + Jolt physics + script time, verified at `0.022–0.030 ms` for `GameController._process`), GPU render time, wall-clock FPS, draw calls, and triangles side by side.
+
+## V2 Benchmark (Quaternius Stylized Nature MegaKit + 15 Obstacles + 3 Stop Activities)
+
+Measured 2026-12-10 10:48 -0300 on the same Apple A18 Pro (8 GB) inside Xogot 4.8 Mobile (Metal 4.0) with `tests/game/test_benchmark_t11.gd`:
+
+| Metric | Budget | V2 Measured (1,749 frames) | Status |
+| :-- | :-- | --: | :-- |
+| Average CPU work frame time | `<= 6.0 ms` | **`1.866 ms`** | **PASS** |
+| p95 / p99 / Max CPU work | `p99 <= 10.0 ms` | **`3.839 ms` / `6.750 ms` / `6.885 ms`** | **PASS** |
+| Frames over `16.7 ms` (CPU) | `0` | **`0`** | **PASS** |
+| Delivered FPS (60 Hz embedded editor) | 60 FPS target | **`59.99 FPS`** (`avg_wall: 16.668 ms`) | **PASS** |
+| Average / Max draw calls | `<= 350` | **`206.2` / `267`** | **PASS** |
+| Average / Max visible triangles | `<= 250,000` | **`188,552` / `225,588`** | **PASS** |

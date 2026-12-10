@@ -9,6 +9,7 @@
 [ext_resource type="Material" uid="uid://bcdih736a7iv8" path="res://assets/materials/telegraph_rapid.tres" id="7_3blqc"]
 [ext_resource type="Material" uid="uid://54s516dkc8pj" path="res://assets/materials/telegraph_swell.tres" id="8_nm7t4"]
 [ext_resource type="Script" uid="uid://cdbjpoyy0ib7y" path="res://scripts/world/river_section.gd" id="9_gq5oa"]
+[ext_resource type="ArrayMesh" uid="uid://b6u4f277dykdu" path="res://assets/materials/swell_wave_mesh.res" id="9_o1osu"]
 [ext_resource type="PackedScene" uid="uid://c7v2f363321vj" path="res://scenes/world/dock.tscn" id="10_74f0n"]
 [ext_resource type="PackedScene" uid="uid://cxm6khip7ux5g" path="res://scenes/picnic/picnic.tscn" id="11_b4rin"]
 [ext_resource type="Script" uid="uid://mao3x68aq5xr" path="res://scripts/world/dock.gd" id="11_nm7t4"]
@@ -17,6 +18,14 @@
 [ext_resource type="Script" uid="uid://bt0okfpe6w8of" path="res://scripts/picnic/picnic_area.gd" id="13_gq5oa"]
 [ext_resource type="PackedScene" uid="uid://bhr6fntwm2ibv" path="res://scenes/world/section_rapids.tscn" id="14_nm7t4"]
 [ext_resource type="PackedScene" uid="uid://bog0outg5f072" path="res://scenes/world/section_golden_hour.tscn" id="15_gq5oa"]
+[ext_resource type="PackedScene" uid="uid://dlkf6u8pwkxgm" path="res://scenes/world/stop_activity_camp.tscn" id="19_ahxks"]
+[ext_resource type="Script" path="res://scripts/world/stop_activity.gd" id="20_mbrd3"]
+[ext_resource type="PackedScene" uid="uid://cf3s63j6o1ivk" path="res://scenes/world/stop_activity_hotspring.tscn" id="21_owjdf"]
+[ext_resource type="PackedScene" uid="uid://cd4r6xyyp2ub" path="res://scenes/world/stop_activity_garden.tscn" id="22_66y8e"]
+[ext_resource type="PackedScene" uid="uid://u2qtq786x65j" path="res://scenes/world/obstacle_log.tscn" id="23_7i6cm"]
+[ext_resource type="Script" path="res://scripts/world/river_obstacle.gd" id="24_1oibm"]
+[ext_resource type="PackedScene" uid="uid://bxx36k58evkis" path="res://scenes/world/obstacle_swimmer.tscn" id="25_qe88f"]
+[ext_resource type="PackedScene" uid="uid://ckfauale2kh5g" path="res://scenes/world/obstacle_rock.tscn" id="26_is7y7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ykotk"]
 sky_top_color = Color(0.18431373, 0.5411765, 0.9098039, 1)
@@ -50,9 +59,6 @@ adjustment_saturation = 1.12
 [sub_resource type="QuadMesh" id="QuadMesh_qaf1e"]
 size = Vector2(6.5, 4)
 orientation = 1
-
-[sub_resource type="BoxMesh" id="BoxMesh_80skx"]
-size = Vector3(11, 0.28, 1.4)
 
 [node name="RiverWorld" type="Node3D" unique_id=1501860656]
 script = ExtResource("1_ykotk")
@@ -95,7 +101,7 @@ mesh = SubResource("QuadMesh_qaf1e")
 visible = false
 material_override = ExtResource("8_nm7t4")
 cast_shadow = 0
-mesh = SubResource("BoxMesh_80skx")
+mesh = ExtResource("9_o1osu")
 
 [node name="Sections" type="Node3D" parent="." unique_id=1096069327]
 
@@ -234,3 +240,161 @@ script = ExtResource("13_gq5oa")
 [node name="SectionRapids" type="Node3D" parent="Dressing" unique_id=373450498 instance=ExtResource("14_nm7t4")]
 
 [node name="SectionGoldenHour" type="Node3D" parent="Dressing" unique_id=1626781453 instance=ExtResource("15_gq5oa")]
+
+[node name="StopActivities" type="Node3D" parent="." unique_id=2029411822]
+
+[node name="ActivityStop2_Camp" type="Node3D" parent="StopActivities" unique_id=491664788 instance=ExtResource("19_ahxks")]
+transform = Transform3D(0.9632057, 0, -0.26876494, 0, 1, 0, 0.26876494, 0, 0.9632057, 14.348349, 0.86, -110.805954)
+script = ExtResource("20_mbrd3")
+
+[node name="ActivityStop3_HotSpring" type="Node3D" parent="StopActivities" unique_id=227616233 instance=ExtResource("21_owjdf")]
+transform = Transform3D(0.7699025, 0, -0.6381615, 0, 1, 0, 0.6381615, 0, 0.7699025, 22.78557, 0.86, -204.2552)
+script = ExtResource("20_mbrd3")
+dock_index = 3
+activity_name = "Hot Spring Spa"
+delivery_points_each = 60
+is_water_activity = true
+
+[node name="ActivityStop4_Garden" type="Node3D" parent="StopActivities" unique_id=442540868 instance=ExtResource("22_66y8e")]
+transform = Transform3D(0.94964844, 0, -0.31331748, 0, 1, 0, 0.31331748, 0, 0.94964844, 20.026134, 0.86, -312.89914)
+script = ExtResource("20_mbrd3")
+dock_index = 4
+activity_name = "Lantern Garden"
+delivery_points_each = 70
+
+[node name="Obstacles" type="Node3D" parent="." unique_id=1856735151]
+
+[node name="Obs_S1_Log1" type="Node3D" parent="Obstacles" unique_id=195007921 instance=ExtResource("23_7i6cm")]
+transform = Transform3D(0.996381, 0, 0.084999286, 0, 1, 0, -0.084999286, 0, 0.996381, -3.9401703, 0, -33.76623)
+script = ExtResource("24_1oibm")
+kind = 1
+hit_radius = 1.45
+bump_roll_deg = 26.0
+bob_amplitude = 0.07
+bob_speed = 1.8
+
+[node name="Obs_S1_Swimmer1" type="Node3D" parent="Obstacles" unique_id=2089656342 instance=ExtResource("25_qe88f")]
+transform = Transform3D(0.9998905, 0, 0.014797361, 0, 1, 0, -0.014797361, 0, 0.9998905, -3.118673, 0, -63.838047)
+script = ExtResource("24_1oibm")
+kind = 2
+hit_radius = 1.15
+bump_roll_deg = 24.0
+bob_amplitude = 0.14
+bob_speed = 2.8
+patrol_amplitude = 1.8
+patrol_speed = 0.75
+patrol_axis = Vector3(0.99989057, 0, -0.014797362)
+
+[node name="Obs_S1_Rock1" type="Node3D" parent="Obstacles" unique_id=1041090242 instance=ExtResource("26_is7y7")]
+transform = Transform3D(0.99117976, 0, -0.13252424, 0, 1, 0, 0.13252424, 0, 0.99117976, -0.57104397, 0, -89.44285)
+script = ExtResource("24_1oibm")
+hit_radius = 1.35
+bump_roll_deg = 30.0
+bob_amplitude = 0.0
+
+[node name="Obs_S2_Rock1" type="Node3D" parent="Obstacles" unique_id=269329353 instance=ExtResource("26_is7y7")]
+transform = Transform3D(0.7713722, 0, -0.63638425, 0, 1, 0, 0.63638425, 0, 0.7713722, 14.027505, 0, -136.22394)
+script = ExtResource("24_1oibm")
+hit_radius = 1.35
+bump_roll_deg = 30.0
+bob_amplitude = 0.0
+
+[node name="Obs_S2_Log1" type="Node3D" parent="Obstacles" unique_id=376662863 instance=ExtResource("23_7i6cm")]
+transform = Transform3D(0.7504144, 0, 0.6609677, 0, 1, 0, -0.6609677, 0, 0.7504144, 19.009464, 0, -159.3042)
+script = ExtResource("24_1oibm")
+kind = 1
+hit_radius = 1.45
+bump_roll_deg = 26.0
+bob_amplitude = 0.07
+bob_speed = 1.8
+
+[node name="Obs_S2_Swimmer1" type="Node3D" parent="Obstacles" unique_id=2063469000 instance=ExtResource("25_qe88f")]
+transform = Transform3D(0.71237755, 0, 0.7017964, 0, 1, 0, -0.7017964, 0, 0.71237755, -2.5033016, 0, -174.60687)
+script = ExtResource("24_1oibm")
+kind = 2
+hit_radius = 1.15
+bump_roll_deg = 24.0
+bob_amplitude = 0.14
+bob_speed = 2.8
+patrol_amplitude = 2.4
+patrol_speed = 0.75
+patrol_axis = Vector3(0.71237755, 0, -0.7017964)
+
+[node name="Obs_S2_Rock2" type="Node3D" parent="Obstacles" unique_id=964242627 instance=ExtResource("26_is7y7")]
+transform = Transform3D(0.7750855, 0, -0.6318564, 0, 1, 0, 0.6318564, 0, 0.7750855, -3.1877718, 0, -194.90773)
+script = ExtResource("24_1oibm")
+hit_radius = 1.35
+bump_roll_deg = 30.0
+bob_amplitude = 0.0
+
+[node name="Obs_S3_Rock1" type="Node3D" parent="Obstacles" unique_id=1261672827 instance=ExtResource("26_is7y7")]
+transform = Transform3D(0.84728444, 0, 0.5311394, 0, 1, 0, -0.5311394, 0, 0.84728444, 10.143854, 0, -233.47496)
+script = ExtResource("24_1oibm")
+hit_radius = 1.35
+bump_roll_deg = 30.0
+bob_amplitude = 0.0
+
+[node name="Obs_S3_Log1" type="Node3D" parent="Obstacles" unique_id=601241045 instance=ExtResource("23_7i6cm")]
+transform = Transform3D(0.9042798, 0, 0.42694032, 0, 1, 0, -0.42694032, 0, 0.9042798, 5.1464863, 0, -253.47961)
+script = ExtResource("24_1oibm")
+kind = 1
+hit_radius = 1.45
+bump_roll_deg = 26.0
+bob_amplitude = 0.07
+bob_speed = 1.8
+
+[node name="Obs_S3_Swimmer1" type="Node3D" parent="Obstacles" unique_id=1011500271 instance=ExtResource("25_qe88f")]
+transform = Transform3D(0.932118, 0, 0.36215478, 0, 1, 0, -0.36215478, 0, 0.932118, -4.883153, 0, -270.85086)
+script = ExtResource("24_1oibm")
+kind = 2
+hit_radius = 1.15
+bump_roll_deg = 24.0
+bob_amplitude = 0.14
+bob_speed = 2.8
+patrol_amplitude = 2.5
+patrol_speed = 0.75
+patrol_axis = Vector3(0.932118, 0, -0.36215478)
+
+[node name="Obs_S3_Rock2" type="Node3D" parent="Obstacles" unique_id=649159294 instance=ExtResource("26_is7y7")]
+transform = Transform3D(0.9751696, 0, -0.22145928, 0, 1, 0, 0.22145928, 0, 0.9751696, -10.050854, 0, -288.6588)
+script = ExtResource("24_1oibm")
+hit_radius = 1.35
+bump_roll_deg = 30.0
+bob_amplitude = 0.0
+
+[node name="Obs_S3_Log2" type="Node3D" parent="Obstacles" unique_id=533630311 instance=ExtResource("23_7i6cm")]
+transform = Transform3D(0.82344776, 0, -0.5673921, 0, 1, 0, 0.5673921, 0, 0.82344776, -0.074346304, 0, -299.39063)
+script = ExtResource("24_1oibm")
+kind = 1
+hit_radius = 1.45
+bump_roll_deg = 26.0
+bob_amplitude = 0.07
+bob_speed = 1.8
+
+[node name="Obs_S4_Swimmer1" type="Node3D" parent="Obstacles" unique_id=543952942 instance=ExtResource("25_qe88f")]
+transform = Transform3D(0.93347055, 0, 0.35865402, 0, 1, 0, -0.35865402, 0, 0.93347055, 4.0601172, 0, -345.23956)
+script = ExtResource("24_1oibm")
+kind = 2
+hit_radius = 1.15
+bump_roll_deg = 24.0
+bob_amplitude = 0.14
+bob_speed = 2.8
+patrol_amplitude = 2.1
+patrol_speed = 0.75
+patrol_axis = Vector3(0.93347055, 0, -0.35865402)
+
+[node name="Obs_S4_Log1" type="Node3D" parent="Obstacles" unique_id=1016855463 instance=ExtResource("23_7i6cm")]
+transform = Transform3D(0.94966096, 0, 0.31327945, 0, 1, 0, -0.31327945, 0, 0.94966096, -5.921019, 0, -371.27505)
+script = ExtResource("24_1oibm")
+kind = 1
+hit_radius = 1.45
+bump_roll_deg = 26.0
+bob_amplitude = 0.07
+bob_speed = 1.8
+
+[node name="Obs_S4_Rock1" type="Node3D" parent="Obstacles" unique_id=1528470243 instance=ExtResource("26_is7y7")]
+transform = Transform3D(0.9775423, 0, 0.21073933, 0, 1, 0, -0.21073933, 0, 0.9775423, -9.581446, 0, -397.179)
+script = ExtResource("24_1oibm")
+hit_radius = 1.35
+bump_roll_deg = 30.0
+bob_amplitude = 0.0

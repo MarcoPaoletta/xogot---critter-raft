@@ -97,3 +97,29 @@ Google AI plan in Antigravity, shared with every other session of the account: f
 API pricing equivalent of the tokens above at 3.00,0.00,0.15,15.00 USD per million: 18.83 USD. Not what was paid: the plan is a flat subscription shared by every project of the user.
 
 End reading from Marco's screenshot: Gemini 5h 93% left (7% used, reset occurred ~00:24 -0300, resets in 3h 49m), Weekly 44% left (56% used, +3 pp vs start, resets in 2d 19h)
+
+## v2_start
+Snapshot at 2026-12-10 13:25 UTC (10:25 -0300 local). Conversations counted from 2026-12-09T23:20:00-03:00.
+
+Google AI plan in Antigravity, shared with every other session of the account: five hour quota: 0% used; weekly quota: 56% used, resets 2d 10h.
+
+| Conversation | Generations | Input | Cache write | Cache read | Output (thinking incl.) | Thinking | Created | Last change |
+| :-- | --: | --: | --: | --: | --: | --: | :-- | :-- |
+| antigravity-cli cbee3dc9 | 299 | 1,733,208 | 0 | 60,311,898 | 371,792 | 102,359 | 2026-12-10 10:24 | 2026-12-10 10:24 |
+| **All conversations** | 299 | 1,733,208 | 0 | 60,311,898 | 371,792 | 102,359 | | |
+
+V2 start from Marco's screenshot: Gemini 5h 100% left (0% used), Weekly 44% left (56% used, resets in 2d 10h)
+
+## v2_end
+Snapshot at 2026-12-10 13:57 UTC (10:57 -0300 local). Conversations counted from 2026-12-09T23:20:00-03:00.
+
+PLAN LIMITS NOT READABLE by this tool and no reading given: stop before building and ask Marco for a screenshot of the Antigravity model selector, Five Hour and Weekly Limit Remaining, then run again with --five-hour and --weekly.
+
+| Conversation | Generations | Input | Cache write | Cache read | Output (thinking incl.) | Thinking | Created | Last change |
+| :-- | --: | --: | --: | --: | --: | --: | :-- | :-- |
+| antigravity-cli cbee3dc9 | 336 | 5,125,868 | 0 | 69,746,160 | 444,718 | 119,897 | 2026-12-10 10:56 | 2026-12-10 10:56 |
+| **All conversations** | 336 | 5,125,868 | 0 | 69,746,160 | 444,718 | 119,897 | | |
+
+API pricing equivalent of the tokens above at 3.00,0.00,0.15,15.00 USD per million: 32.51 USD. Not what was paid: the plan is a flat subscription shared by every project of the user.
+
+V2 complete (2026-12-10 10:56 -0300, 0:32 elapsed): all 8 Marco playtest items verified + T11 (59.99 FPS) + T12 PASS + 0 warnings/errors

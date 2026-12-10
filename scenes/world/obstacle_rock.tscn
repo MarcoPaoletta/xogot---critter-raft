@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://ckfauale2kh5g"]
+
+[ext_resource type="Script" path="res://scripts/world/river_obstacle.gd" id="1_cyw1b"]
+[ext_resource type="PackedScene" uid="uid://8txyj2s4lnm0" path="res://assets/quaternius/nature/Rock_Medium_2.gltf" id="2_idun6"]
+[ext_resource type="Shader" path="res://assets/shaders/rapid_patch.gdshader" id="3_xhsq0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v0tsy"]
+render_priority = 0
+shader = ExtResource("3_xhsq0")
+shader_parameter/foam_color = Color(0.94, 0.99, 1, 0.88)
+shader_parameter/swirl_aqua = Color(0.42, 0.88, 0.94, 0.55)
+
+[sub_resource type="QuadMesh" id="QuadMesh_6qoin"]
+size = Vector2(3.72, 3.72)
+orientation = 1
+
+[node name="ObstacleRock" type="Node3D" unique_id=1041090242]
+script = ExtResource("1_cyw1b")
+hit_radius = 1.35
+bump_roll_deg = 30.0
+bob_amplitude = 0.0
+
+[node name="Visual" type="Node3D" parent="." unique_id=1942706228]
+
+[node name="RockModel" type="Node3D" parent="Visual" unique_id=1925856582 instance=ExtResource("2_idun6")]
+transform = Transform3D(0.82, 0, 0, 0, 0.88, 0, 0, 0, 0.82, 0, -0.35, 0)
+
+[node name="FoamRing" type="MeshInstance3D" parent="." unique_id=1457833000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+material_override = SubResource("ShaderMaterial_v0tsy")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_6qoin")

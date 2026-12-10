@@ -1,7 +1,9 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://bcdih736a7iv8"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bcdih736a7iv8"]
+
+[ext_resource type="Shader" path="res://assets/shaders/rapid_patch.gdshader" id="1_3l3h7"]
 
 [resource]
-transparency = 1
-cull_mode = 2
-shading_mode = 0
-albedo_color = Color(0.95, 0.99, 1, 0.85)
+render_priority = 0
+shader = ExtResource("1_3l3h7")
+shader_parameter/foam_color = Color(0.94, 0.99, 1, 0.88)
+shader_parameter/swirl_aqua = Color(0.42, 0.88, 0.94, 0.55)

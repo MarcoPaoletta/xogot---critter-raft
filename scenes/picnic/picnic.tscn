@@ -40,6 +40,12 @@
 [ext_resource type="Material" uid="uid://dwi0x34y0h8gm" path="res://assets/materials/lantern_warm.tres" id="37_0b6fo"]
 [ext_resource type="Material" uid="uid://c05516y4yswrb" path="res://assets/materials/lantern_pink.tres" id="38_hgj7s"]
 [ext_resource type="PackedScene" uid="uid://dmpfo0wphecp4" path="res://scenes/fx/confetti.tscn" id="39_8jotg"]
+[ext_resource type="PackedScene" uid="uid://bol2graiefgs3" path="res://assets/quaternius/nature/RockPath_Round_Wide.gltf" id="41_oly1s"]
+[ext_resource type="PackedScene" uid="uid://dwr6177pntcs6" path="res://assets/quaternius/nature/Flower_3_Group.gltf" id="42_82ltk"]
+[ext_resource type="PackedScene" uid="uid://dplfsapt3cu1x" path="res://assets/quaternius/nature/Flower_4_Group.gltf" id="43_mmafc"]
+[ext_resource type="PackedScene" uid="uid://kn4v5m2j8btq" path="res://assets/quaternius/nature/Bush_Common_Flowers.gltf" id="44_wcf2j"]
+[ext_resource type="PackedScene" uid="uid://cas5mcshupd62" path="res://assets/quaternius/nature/CommonTree_1.gltf" id="45_13xi2"]
+[ext_resource type="PackedScene" uid="uid://3fjmnefgcfwb" path="res://assets/quaternius/nature/CommonTree_3.gltf" id="46_2wxec"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_5ss4y"]
 top_radius = 0.11
@@ -591,3 +597,29 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 4.6, 11.8)
 
 [node name="PicnicLookPos" type="Marker3D" parent="." unique_id=1112831161]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.8, -0.5)
+
+[node name="QuaterniusDecor" type="Node3D" parent="." unique_id=2071046567]
+
+[node name="PicnicStep1" type="Node3D" parent="QuaterniusDecor" unique_id=1176855682 instance=ExtResource("41_oly1s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0.86, 0.5)
+
+[node name="PicnicStep2" type="Node3D" parent="QuaterniusDecor" unique_id=1198791020 instance=ExtResource("41_oly1s")]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 8.6, 0.86, 0)
+
+[node name="PicnicFlower1" type="Node3D" parent="QuaterniusDecor" unique_id=866792297 instance=ExtResource("42_82ltk")]
+transform = Transform3D(0.7244444, 0, 0.19411428, 0, 0.75, 0, -0.19411428, 0, 0.7244444, 10.5, 0.84, -4.6)
+
+[node name="PicnicFlower2" type="Node3D" parent="QuaterniusDecor" unique_id=1951248367 instance=ExtResource("43_mmafc")]
+transform = Transform3D(0.614364, 0, -0.43018234, 0, 0.75, 0, 0.43018234, 0, 0.614364, 14.5, 0.84, 4.8)
+
+[node name="PicnicBush1" type="Node3D" parent="QuaterniusDecor" unique_id=727193111 instance=ExtResource("44_wcf2j")]
+transform = Transform3D(0.91925335, 0, 0.77134514, 0, 1.2, 0, -0.77134514, 0, 0.91925335, 16.8, 0.82, -5.2)
+
+[node name="PicnicBush2" type="Node3D" parent="QuaterniusDecor" unique_id=1913264272 instance=ExtResource("44_wcf2j")]
+transform = Transform3D(-0.39332312, 0, 1.0806465, 0, 1.15, 0, -1.0806465, 0, -0.39332312, 17.5, 0.82, 3.8)
+
+[node name="PicnicTree1" type="Node3D" parent="QuaterniusDecor" unique_id=702595917 instance=ExtResource("45_13xi2")]
+transform = Transform3D(1.0422539, 0, 0.486011, 0, 1.2, 0, -0.486011, 0, 1.0422539, 19.5, 0.75, -6.5)
+
+[node name="PicnicTree2" type="Node3D" parent="QuaterniusDecor" unique_id=1220207036 instance=ExtResource("46_2wxec")]
+transform = Transform3D(0.7070664, 0, -0.8426489, 0, 1.15, 0, 0.8426489, 0, 0.7070664, 20.5, 0.75, 5.2)

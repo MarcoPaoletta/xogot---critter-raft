@@ -40,6 +40,12 @@ var touch_mode_detected: bool = false
 
 var active_critters: Array[Critter] = []
 var swimmers: Array[Critter] = []
+var delivered_critters: Array[Critter] = []
+var lateral_offset_m: float = 0.0
+var lateral_vel_mps: float = 0.0
+var _obstacle_grace_s: float = 0.0
+var _shown_steer_hint: bool = false
+var _dock_seq_id: int = 0
 
 var river_world: RiverWorld = null
 var raft: AnimatableBody3D = null
@@ -266,6 +272,7 @@ func _fade_transition(mid_callback: Callable) -> void:
 
 
 func _clear_all_critters() -> void:
+	_dock_seq_id += 1
 	if drop_controller != null:
 		drop_controller.stop_dock()
 		drop_controller.clear_queue()
@@ -278,6 +285,15 @@ func _clear_all_critters() -> void:
 		if is_instance_valid(s):
 			s.queue_free()
 	swimmers.clear()
+	for d in delivered_critters:
+		if is_instance_valid(d):
+			d.queue_free()
+	delivered_critters.clear()
+	if river_world != null:
+		river_world.reset_all_activities()
+	lateral_offset_m = 0.0
+	lateral_vel_mps = 0.0
+	_obstacle_grace_s = 0.0
 	if critters_container != null:
 		for ch in critters_container.get_children():
 			ch.queue_free()
@@ -285,6 +301,8 @@ func _clear_all_critters() -> void:
 
 func _position_raft_at(dist: float, reset_floater: bool = false) -> void:
 	river_distance = dist
+	lateral_offset_m = 0.0
+	lateral_vel_mps = 0.0
 	var pose: Dictionary = river_world.sample_path(dist) if river_world != null else {"position": Vector3.ZERO, "yaw": 0.0}
 	var pos: Vector3 = pose["position"]
 	var yaw: float = float(pose["yaw"])
@@ -298,12 +316,16 @@ func _position_raft_at(dist: float, reset_floater: bool = false) -> void:
 
 
 func _begin_dock(dock_idx: int) -> void:
+	_dock_seq_id += 1
+	var my_seq: int = _dock_seq_id
 	current_dock_idx = dock_idx
 	state = GameState.DROPPING
 	if floater != null:
 		floater.moored = true
 		floater.lean_input = 0.0
 	current_speed = 0.0
+	lateral_offset_m = 0.0
+	lateral_vel_mps = 0.0
 	_set_rapids_spray(false)
 
 	var dock: RiverDock = river_world.get_dock(dock_idx) if river_world != null else null
@@ -317,15 +339,6 @@ func _begin_dock(dock_idx: int) -> void:
 		_award_arrival_score()
 		_play_sfx("dock_bell")
 
-	if camera_rig != null:
-		camera_rig.set_mode(CameraRig.Mode.DOCKED)
-		var pose: Dictionary = river_world.sample_path(river_distance) if river_world != null else {"position": Vector3.ZERO, "yaw": 0.0}
-		if dock_idx == 0:
-			camera_rig.snap_to(pose["position"], float(pose["yaw"]), tower_height)
-		else:
-			camera_rig.target_pos = pose["position"]
-			camera_rig.target_yaw = float(pose["yaw"])
-
 	var ids: Array[String] = []
 	if dock != null and not dock.queue_critter_ids.is_empty():
 		ids = dock.queue_critter_ids.duplicate()
@@ -336,10 +349,93 @@ func _begin_dock(dock_idx: int) -> void:
 	var rejoining: Array[Critter] = swimmers.duplicate()
 	swimmers.clear()
 
+	# Stop-by-stop delivery loop (Stops 2, 3, 4): top critters hop off in arcs to enjoy the stop's activity!
+	var activity: StopActivity = river_world.get_stop_activity(dock_idx + 1) if (river_world != null and dock_idx > 0) else null
+	var stacked_now: Array[Critter] = []
+	for c in active_critters:
+		if is_instance_valid(c) and c.state == Critter.State.STACKED:
+			stacked_now.append(c)
+
+	if activity != null and stacked_now.size() >= 2 and not _bench_active:
+		_run_stop_delivery_then_board(my_seq, dock_idx, dock, activity, stacked_now, ids, rejoining)
+		state_changed.emit(state)
+		return
+
+	_start_dock_boarding(dock_idx, dock, ids, rejoining)
+	state_changed.emit(state)
+
+
+func _run_stop_delivery_then_board(
+	my_seq: int,
+	dock_idx: int,
+	dock: RiverDock,
+	activity: StopActivity,
+	stacked_now: Array[Critter],
+	ids: Array[String],
+	rejoining: Array[Critter]
+) -> void:
+	# Frame both raft and cozy activity clearing while critters hop ashore!
+	if camera_rig != null:
+		camera_rig.set_mode(CameraRig.Mode.ACTIVITY)
+		var pose: Dictionary = river_world.sample_path(river_distance) if river_world != null else {"position": Vector3.ZERO, "yaw": 0.0}
+		camera_rig.target_pos = pose["position"]
+		camera_rig.target_yaw = float(pose["yaw"])
+
+	# Pick top critters (highest Y first), leaving at least 1 critter on raft if possible
+	stacked_now.sort_custom(func(a: Critter, b: Critter) -> bool: return a.global_position.y > b.global_position.y)
+	var deliver_n: int = mini(activity.delivery_count, maxi(1, stacked_now.size() - 1))
+	var to_deliver: Array[Critter] = []
+	for i in range(deliver_n):
+		var c: Critter = stacked_now[i]
+		to_deliver.append(c)
+		active_critters.erase(c)
+		delivered_critters.append(c)
+
+	for c in to_deliver:
+		if my_seq != _dock_seq_id:
+			return
+		var slot_tf: Transform3D = activity.claim_slot_transform()
+		var target_yaw: float = slot_tf.basis.get_euler().y
+		if is_instance_valid(c):
+			c.hop_to(slot_tf.origin, target_yaw, 0.52, 1.55, func() -> void:
+				if is_instance_valid(c):
+					c.enter_picnic_state()
+					if activity.is_water_activity and fx_pool != null:
+						fx_pool.spawn_splash(slot_tf.origin)
+						_play_sfx("splash")
+					else:
+						if fx_pool != null:
+							fx_pool.spawn_dust(slot_tf.origin)
+					if audio_ctrl != null and audio_ctrl.has_method("play_squeak"):
+						audio_ctrl.call("play_squeak", c.squeak_pitch_base)
+			)
+		await get_tree().create_timer(0.28).timeout
+
+	if my_seq != _dock_seq_id:
+		return
+	var bonus: int = deliver_n * activity.delivery_points_each
+	score += bonus
+	_play_sfx("star_chime")
+	score_pop_requested.emit("+%d to %s! (+%d)" % [deliver_n, activity.activity_name, bonus], activity.global_position + Vector3(0.0, 2.0, 0.0), false)
+	await get_tree().create_timer(0.65).timeout
+	if my_seq != _dock_seq_id:
+		return
+	_start_dock_boarding(dock_idx, dock, ids, rejoining)
+
+
+func _start_dock_boarding(dock_idx: int, dock: RiverDock, ids: Array[String], rejoining: Array[Critter]) -> void:
+	if camera_rig != null:
+		camera_rig.set_mode(CameraRig.Mode.DOCKED)
+		var pose: Dictionary = river_world.sample_path(river_distance) if river_world != null else {"position": Vector3.ZERO, "yaw": 0.0}
+		if dock_idx == 0:
+			camera_rig.snap_to(pose["position"], float(pose["yaw"]), tower_height)
+		else:
+			camera_rig.target_pos = pose["position"]
+			camera_rig.target_yaw = float(pose["yaw"])
+
 	if drop_controller != null and dock != null:
 		drop_controller.stacked_critters = active_critters.duplicate()
 		drop_controller.start_dock(dock, ids, rejoining)
-	state_changed.emit(state)
 
 
 func _on_dock_completed() -> void:
@@ -391,21 +487,22 @@ func _begin_picnic() -> void:
 	_recompute_tower_height_now()
 	_award_arrival_score()
 	var arriving_count: int = _count_on_raft()
+	var total_delivered: int = arriving_count + delivered_critters.size()
 	var stars: int = 0
-	if arriving_count >= 10:
+	if total_delivered >= 9:
 		stars = 3
-	elif arriving_count >= 7:
+	elif total_delivered >= 6:
 		stars = 2
-	elif arriving_count >= 1:
+	elif total_delivered >= 1:
 		stars = 1
 	if audio_ctrl != null and audio_ctrl.has_method("play_picnic_fanfare"):
 		audio_ctrl.call("play_picnic_fanfare")
 	if hud_ui != null:
 		hud_ui.visible = false
 	if picnic_area != null and picnic_area.has_method("start_picnic_sequence"):
-		picnic_area.call("start_picnic_sequence", active_critters, swimmers, arriving_count, tower_height, score, stars, camera_rig, end_panel, audio_ctrl)
+		picnic_area.call("start_picnic_sequence", active_critters, swimmers, total_delivered, tower_height, score, stars, camera_rig, end_panel, audio_ctrl)
 	elif end_panel != null and end_panel.has_method("show_results"):
-		end_panel.call("show_results", stars, arriving_count, tower_height, score)
+		end_panel.call("show_results", stars, total_delivered, tower_height, score)
 	state_changed.emit(state)
 
 
@@ -547,24 +644,35 @@ func _physics_process(delta: float) -> void:
 		current_speed = target_speed * (_sail_accel_t * _sail_accel_t * (3.0 - 2.0 * _sail_accel_t))
 		river_distance += current_speed * delta
 
-		# Apply lean input (keyboard overrides mouse/touch when pressed)
-		var kb_lean: float = Input.get_axis("lean_left", "lean_right")
-		if absf(kb_lean) > 0.05:
-			floater.lean_input = kb_lean
+		# Apply steer & lean input (A/D or Arrows steer laterally across river AND lean against waves!)
+		var kb_steer: float = Input.get_axis("lean_left", "lean_right")
+		var active_steer: float = 0.0
+		if absf(kb_steer) > 0.05:
+			active_steer = kb_steer
 		elif _touch_lean_active:
-			floater.lean_input = _touch_lean
+			active_steer = _touch_lean
 		else:
-			floater.lean_input = _mouse_lean
+			active_steer = _mouse_lean
+		floater.lean_input = active_steer
+
+		# Smooth lateral raft movement across river channel (clamped inside +/- 4.1 m safe water)
+		# Cushioned acceleration keeps tall critter towers stable while remaining nimble enough to dodge obstacles!
+		var target_lat_vel: float = active_steer * 3.5
+		lateral_vel_mps = lerpf(lateral_vel_mps, target_lat_vel, 1.0 - exp(-3.8 * delta))
+		lateral_offset_m = clampf(lateral_offset_m + lateral_vel_mps * delta, -4.1, 4.1)
+		if (lateral_offset_m <= -4.09 and lateral_vel_mps < 0.0) or (lateral_offset_m >= 4.09 and lateral_vel_mps > 0.0):
+			lateral_vel_mps = 0.0
 
 		# Section transitions & events
 		if sec != null and river_world != null and sec.section_index != river_world.active_section_idx:
 			_apply_current_section_waves()
 		_update_section_events(delta, sec)
+		_check_obstacle_collisions(delta)
 
-		# Check next dock or picnic approach (start 2 s ease-out ~4 m ahead)
+		# Check next dock or picnic approach (start 2 s ease-out ~5 m ahead)
 		var next_dock_idx: int = current_dock_idx + 1
 		var target_stop: float = DOCK_DISTANCES[next_dock_idx] if next_dock_idx < DOCK_DISTANCES.size() else PICNIC_DISTANCE
-		if river_distance >= target_stop - 4.0:
+		if river_distance >= target_stop - 5.0:
 			if _bench_active and _bench_stage == "rapids":
 				_advance_benchmark()
 			else:
@@ -575,16 +683,19 @@ func _physics_process(delta: float) -> void:
 		var ease_out: float = 1.0 - pow(1.0 - _dock_decel_t, 3.0)
 		river_distance = lerpf(_dock_start_dist, _dock_target_dist, ease_out)
 		current_speed = _dock_start_speed * (1.0 - _dock_decel_t)
+		lateral_offset_m = lerpf(lateral_offset_m, 0.0, minf(1.0, delta * 3.5))
+		lateral_vel_mps = 0.0
 		floater.lean_input = 0.0
 		if _dock_decel_t >= 1.0:
 			river_distance = _dock_target_dist
+			lateral_offset_m = 0.0
 			var next_idx: int = current_dock_idx + 1
 			if next_idx < DOCK_DISTANCES.size():
 				_begin_dock(next_idx)
 			else:
 				_begin_picnic()
 
-	# Update raft path pose & yaw rate
+	# Update raft path pose, lateral offset & yaw rate
 	var raft_vel := Vector3.ZERO
 	if river_world != null and (state == GameState.SAILING or state == GameState.DOCKING):
 		var pose: Dictionary = river_world.sample_path(river_distance)
@@ -592,8 +703,10 @@ func _physics_process(delta: float) -> void:
 		var yaw_rate: float = wrapf(yaw - _prev_yaw, -PI, PI) / maxf(delta, 0.0001)
 		_prev_yaw = yaw
 		var fwd: Vector3 = pose["forward"]
-		raft_vel = fwd * current_speed
-		floater.set_pose_from_path(pose["position"], yaw, current_speed, yaw_rate)
+		var right_v: Vector3 = pose.get("right", Vector3.RIGHT)
+		var world_pos: Vector3 = (pose["position"] as Vector3) + right_v * lateral_offset_m
+		raft_vel = fwd * current_speed + right_v * lateral_vel_mps
+		floater.set_pose_from_path(world_pos, yaw, current_speed, yaw_rate)
 
 	for c in active_critters:
 		if is_instance_valid(c):
@@ -694,6 +807,41 @@ func _update_section_events(delta: float, sec: RiverSection) -> void:
 			_telegraph_countdown = 2.0
 			if river_world != null:
 				river_world.show_swell_telegraph(river_distance + current_speed * 2.0 + 3.0, 2.0)
+
+
+func _check_obstacle_collisions(delta: float) -> void:
+	if river_world == null or raft == null or floater == null or god_mode or _bench_active:
+		return
+	if _obstacle_grace_s > 0.0:
+		_obstacle_grace_s -= delta
+		return
+	var r_pos: Vector3 = floater.base_position
+	var raft_hit_r: float = 1.35
+	for obs in river_world.obstacles:
+		if not is_instance_valid(obs) or not obs.can_hit():
+			continue
+		var diff_xz := Vector2(r_pos.x - obs.global_position.x, r_pos.z - obs.global_position.z)
+		var dist: float = diff_xz.length()
+		if dist < raft_hit_r + obs.hit_radius:
+			obs.trigger_hit_feedback()
+			_obstacle_grace_s = 0.85
+			# Push raft away laterally and apply a dramatic but recoverable roll jolt!
+			var pose: Dictionary = river_world.sample_path(river_distance)
+			var right_v: Vector3 = pose.get("right", Vector3.RIGHT)
+			var side_dot: float = (r_pos - obs.global_position).dot(right_v)
+			var push_dir: float = 1.0 if side_dot >= 0.0 else -1.0
+			lateral_vel_mps = push_dir * 3.6
+			floater.apply_rapid_hit(push_dir * obs.bump_roll_deg, randf_range(-8.0, 8.0))
+			if camera_rig != null:
+				camera_rig.add_shake(0.90)
+			if fx_pool != null:
+				fx_pool.spawn_splash(obs.global_position)
+			_play_sfx("splash")
+			_play_sfx("thump_medium")
+			var msg: String = "BONK! Steer with A / D!" if not _shown_steer_hint else "WHOA!"
+			_shown_steer_hint = true
+			score_pop_requested.emit(msg, r_pos + Vector3(0.0, tower_height + 1.6, 0.0), true)
+			break
 
 
 func _update_tower_and_overboard(_delta: float) -> void:

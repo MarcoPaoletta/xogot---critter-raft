@@ -103,10 +103,10 @@ transform = Transform3D(0.033828933, 0, -0.012312724, 0, 0.03, 0, 0.012312724, 0
 transform = Transform3D(0.030641777, 0, 0.025711503, 0, 0.032, 0, -0.025711503, 0, 0.030641777, -4, 28, -115)
 
 [node name="MountainFar1" type="Node3D" parent="." unique_id=239380951 instance=ExtResource("19_l1jq1")]
-transform = Transform3D(0.09176295, 0, 0.024587808, 0, 0.085, 0, -0.024587808, 0, 0.09176295, -55, -1, -135)
+transform = Transform3D(0.106251836, 0, 0.028470095, 0, 0.095, 0, -0.028470095, 0, 0.106251836, -115, -2, -595)
 
 [node name="MountainFar2" type="Node3D" parent="." unique_id=2083767531 instance=ExtResource("20_86fqx")]
-transform = Transform3D(0.09516231, 0, -0.044374917, 0, 0.09, 0, 0.044374917, 0, 0.09516231, 52, -1, -145)
+transform = Transform3D(0.09969385, 0, -0.046488013, 0, 0.1, 0, 0.046488013, 0, 0.09969385, 110, -2, -610)
 
 [node name="Fugu1" type="Node3D" parent="." unique_id=268518803 instance=ExtResource("21_ay3xx")]
 transform = Transform3D(0.76604444, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, 0.76604444, 2.2, 0.08, -7.5)

@@ -14,6 +14,8 @@ var water_mat: ShaderMaterial = null
 
 var sections: Array[RiverSection] = []
 var docks: Array[RiverDock] = []
+var obstacles: Array[RiverObstacle] = []
+var stop_activities: Dictionary = {}
 var active_section_idx: int = 1
 
 var _crossfade_t: float = 1.0
@@ -80,6 +82,21 @@ func _ready() -> void:
 				docks.append(ch as RiverDock)
 	docks.sort_custom(func(a: RiverDock, b: RiverDock) -> bool: return a.dock_index < b.dock_index)
 
+	obstacles.clear()
+	var obs_root: Node = get_node_or_null("Obstacles")
+	if obs_root != null:
+		for ch in obs_root.get_children():
+			if ch is RiverObstacle:
+				obstacles.append(ch as RiverObstacle)
+
+	stop_activities.clear()
+	var act_root: Node = get_node_or_null("StopActivities")
+	if act_root != null:
+		for ch in act_root.get_children():
+			if ch is StopActivity:
+				var sa := ch as StopActivity
+				stop_activities[sa.dock_index] = sa
+
 	if not sections.is_empty():
 		apply_section_immediate(sections[0])
 
@@ -120,7 +137,19 @@ func sample_path(distance_m: float) -> Dictionary:
 		fwd = fwd.normalized()
 	# Raft forward is local -Z -> yaw where -Z aligns with fwd
 	var yaw: float = atan2(-fwd.x, -fwd.z)
-	return {"position": Vector3(p0.x, 0.0, p0.z), "yaw": yaw, "forward": fwd}
+	var right: Vector3 = Vector3(-fwd.z, 0.0, fwd.x).normalized()
+	return {"position": Vector3(p0.x, 0.0, p0.z), "yaw": yaw, "forward": fwd, "right": right}
+
+
+func get_stop_activity(dock_index_one_based: int) -> StopActivity:
+	return stop_activities.get(dock_index_one_based, null) as StopActivity
+
+
+func reset_all_activities() -> void:
+	for k in stop_activities.keys():
+		var sa: StopActivity = stop_activities[k] as StopActivity
+		if sa != null:
+			sa.reset_activity()
 
 
 func get_section_at_distance(distance_m: float) -> RiverSection:

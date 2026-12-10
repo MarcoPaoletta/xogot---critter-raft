@@ -74,24 +74,25 @@ func _run() -> void:
 			await tree.process_frame
 			pw += 1.0 / 60.0
 		var arrived: int = gc.active_critters.size()
+		var delivered_stops: int = gc.delivered_critters.size()
 		var sc: int = gc.score
 		var tier: String = picnic.last_tier_name
 		Engine.time_scale = 1.0
-		return {"reached_picnic": gc.state == GameController.GameState.PICNIC, "end_visible": end_panel.visible, "arrived": arrived, "score": sc, "tier": tier, "drops": drop_idx}
+		return {"reached_picnic": gc.state == GameController.GameState.PICNIC, "end_visible": end_panel.visible, "arrived": arrived, "delivered_stops": delivered_stops, "total_delivered": arrived + delivered_stops, "score": sc, "tier": tier, "drops": drop_idx}
 
 	# Run 1 (Perfect run) + Return to Title (T12 cycle 1)
 	var r1: Dictionary = await run_full_voyage.call("perfect")
 	print("PLAYTEST_1_PERFECT ", JSON.stringify(r1))
 	gc._enter_title_state()
 	await tree.create_timer(0.25).timeout
-	var t12_c1_ok: bool = title_ui.visible and gc.active_critters.is_empty() and gc.swimmers.is_empty()
+	var t12_c1_ok: bool = title_ui.visible and gc.active_critters.is_empty() and gc.swimmers.is_empty() and gc.delivered_critters.is_empty()
 
 	# Run 2 (Sloppy run with overboard falls/rejoin) + Return to Title (T12 cycle 2)
 	var r2: Dictionary = await run_full_voyage.call("sloppy")
 	print("PLAYTEST_2_SLOPPY ", JSON.stringify(r2))
 	gc._enter_title_state()
 	await tree.create_timer(0.25).timeout
-	var t12_c2_ok: bool = title_ui.visible and gc.active_critters.is_empty() and gc.swimmers.is_empty()
+	var t12_c2_ok: bool = title_ui.visible and gc.active_critters.is_empty() and gc.swimmers.is_empty() and gc.delivered_critters.is_empty()
 
 	# Run 3 (Emulated Touch run)
 	var r3: Dictionary = await run_full_voyage.call("touch")

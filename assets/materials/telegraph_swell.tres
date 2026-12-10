@@ -1,7 +1,9 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://54s516dkc8pj"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://54s516dkc8pj"]
+
+[ext_resource type="Shader" path="res://assets/shaders/wave_crest.gdshader" id="1_jd84p"]
 
 [resource]
-transparency = 1
-cull_mode = 2
-shading_mode = 0
-albedo_color = Color(0.95, 0.85, 0.65, 0.72)
+render_priority = 0
+shader = ExtResource("1_jd84p")
+shader_parameter/crest_foam = Color(0.95, 0.99, 1, 0.92)
+shader_parameter/wave_aqua = Color(0.24, 0.78, 0.86, 0.72)
