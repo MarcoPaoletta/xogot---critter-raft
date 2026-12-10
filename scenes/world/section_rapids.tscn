@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://bhr6fntwm2ibv"]
+
+[ext_resource type="MultiMesh" uid="uid://bpgtp302v32ps" path="res://assets/materials/mm_s3_cliffs.res" id="1_htceb"]
+[ext_resource type="MultiMesh" uid="uid://vmhmdjivjdur" path="res://assets/materials/mm_s3_rocks.res" id="2_q6wkd"]
+[ext_resource type="MultiMesh" uid="uid://bchxl1fsqxath" path="res://assets/materials/mm_s3_trees_high.res" id="3_ppnti"]
+[ext_resource type="MultiMesh" uid="uid://bvycafvjr0bn" path="res://assets/materials/mm_s3_bushes.res" id="4_rgqer"]
+[ext_resource type="Material" uid="uid://deghidicsqv5f" path="res://assets/materials/amb_mist_proc.tres" id="5_aifbq"]
+[ext_resource type="QuadMesh" uid="uid://bqtvosd5n66sn" path="res://assets/materials/amb_mist_mesh.tres" id="6_5lh47"]
+[ext_resource type="PackedScene" uid="uid://blqt8m0mgef7h" path="res://scenes/world/rock_river.tscn" id="7_6roao"]
+[ext_resource type="PackedScene" uid="uid://c5o482lp8qy75" path="res://assets/gobkit/nature/Cloud001.glb" id="8_wtanv"]
+
+[node name="SectionRapidsDressing" type="Node3D" unique_id=373450498]
+
+[node name="ScatterCliffs" type="MultiMeshInstance3D" parent="." unique_id=1379310325]
+cast_shadow = 0
+visibility_range_end = 160.0
+multimesh = ExtResource("1_htceb")
+
+[node name="ScatterRocks" type="MultiMeshInstance3D" parent="." unique_id=460201806]
+cast_shadow = 0
+visibility_range_end = 110.0
+multimesh = ExtResource("2_q6wkd")
+
+[node name="ScatterTreesHigh" type="MultiMeshInstance3D" parent="." unique_id=793907251]
+cast_shadow = 0
+visibility_range_end = 160.0
+multimesh = ExtResource("3_ppnti")
+
+[node name="ScatterBushes" type="MultiMeshInstance3D" parent="." unique_id=701664736]
+cast_shadow = 0
+visibility_range_end = 90.0
+multimesh = ExtResource("4_rgqer")
+
+[node name="RapidsMist" type="GPUParticles3D" parent="." unique_id=1048389684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -296)
+cast_shadow = 0
+visibility_range_end = 95.0
+amount = 32
+lifetime = 3.2
+visibility_aabb = AABB(-24, -4, -60, 48, 12, 120)
+process_material = ExtResource("5_aifbq")
+draw_pass_1 = ExtResource("6_5lh47")
+
+[node name="RapidBoulder1" parent="." unique_id=1489216979 instance=ExtResource("7_6roao")]
+transform = Transform3D(-0.38639975, 0, 0.8678682, 0, 0.95, 0, -0.8678682, 0, -0.38639975, 12.465544, 0, -223.35707)
+
+[node name="RapidBoulder2" parent="." unique_id=1302018127 instance=ExtResource("7_6roao")]
+transform = Transform3D(-0.8546165, 0, 0.7695002, 0, 1.15, 0, -0.7695002, 0, -0.8546165, 15.142833, 0, -236.60867)
+
+[node name="RapidBoulder3" parent="." unique_id=1124984620 instance=ExtResource("7_6roao")]
+transform = Transform3D(-0.17672488, 0, 0.8314255, 0, 0.85, 0, -0.8314255, 0, -0.17672488, 2.8458436, 0, -243.66763)
+
+[node name="RapidBoulder4" parent="." unique_id=1225179972 instance=ExtResource("7_6roao")]
+transform = Transform3D(-1.0825317, 0, 0.62500006, 0, 1.25, 0, -0.62500006, 0, -1.0825317, 5.9192333, 0, -256.05692)
+
+[node name="RapidBoulder5" parent="." unique_id=1548215556 instance=ExtResource("7_6roao")]
+transform = Transform3D(-0.6171744, 0, 0.8494678, 0, 1.05, 0, -0.8494678, 0, -0.6171744, -6.088732, 0, -263.7967)
+
+[node name="RapidBoulder6" parent="." unique_id=172045342 instance=ExtResource("7_6roao")]
+transform = Transform3D(-0.27811524, 0, 0.8559509, 0, 0.9, 0, -0.8559509, 0, -0.27811524, -3.1196153, 0, -277.74796)
+
+[node name="RapidBoulder7" parent="." unique_id=176440486 instance=ExtResource("7_6roao")]
+transform = Transform3D(-0.9708205, 0, 0.70534223, 0, 1.2, 0, -0.70534223, 0, -0.9708205, -12.196227, 0, -289.14603)
+
+[node name="RapidBoulder8" parent="." unique_id=272703411 instance=ExtResource("7_6roao")]
+transform = Transform3D(-0.38639975, 0, 0.8678682, 0, 0.95, 0, -0.8678682, 0, -0.38639975, 0.0711503, 0, -296.93634)
+
+[node name="RapidBoulder9" parent="." unique_id=1244256059 instance=ExtResource("7_6roao")]
+transform = Transform3D(-0.73604375, 0, 0.8174593, 0, 1.1, 0, -0.8174593, 0, -0.73604375, -0.59718394, 0, -309.36307)
+
+[node name="RapidsCloud1" parent="." unique_id=1739250074 instance=ExtResource("8_wtanv")]
+transform = Transform3D(0.036, 0, 0, 0, 0.03, 0, 0, 0, 0.036, -14, 24, -315)

@@ -421,7 +421,7 @@ mesh = SubResource("PrismMesh_rkta5")
 [node name="TierBig" type="Node3D" parent="." unique_id=393853294]
 
 [node name="BlanketGreen" parent="TierBig" unique_id=2010006547 instance=ExtResource("27_sfwp4")]
-transform = Transform3D(0.9292402, 0, 0.19751611, 0, 1, 0, -0.19751611, 0, 0.9292402, 7, 0.89, 4.1)
+transform = Transform3D(0.9292402, 0, 0.19751611, 0, 1, 0, -0.19751611, 0, 0.9292402, 7.6, 0.89, 3.9)
 
 [node name="Cooler" parent="TierBig" unique_id=1544033807 instance=ExtResource("28_2m1po")]
 transform = Transform3D(0.9829825, 0, -0.6882918, 0, 1.2, 0, 0.6882918, 0, 0.9829825, 9.4, 0.95, 2.8)

@@ -10,8 +10,8 @@
 | 6 | Balance meter & lean | Done | Lean + curve lean + rapids/swell telegraphs verified in T3 (HUD dial in Step 10) |
 | 7 | Falls, swimmers, queues & score | Done | T6 PASS (`corgi` rejoined END of Dock 2 queue), `step7_swimmer_rejoin.png` |
 | 8 | Picnic ending (3 tiers) | Done | T7 PASS (3 stars, Big tier, 12 cheering), T8 PASS (Small tier, restart), `step8_picnic_big.png` |
-| 9 | Section dressing & lighting | In progress | Concept match 1–3 pending |
-| 10 | UI, portraits, font & touch | Pending | T9, T10 pending |
+| 9 | Section dressing & lighting | Done | 4 dressed sections + `rock_river.tscn`, `step9_four_sections_grid.png` |
+| 10 | UI, portraits, font & touch | In progress | T9, T10 + Concept match 1–3 pending |
 | 11 | Audio (music, ambience, SFX) | Pending | |
 | 12 | Presenter panel & OBS benchmark | Pending | T11 pending |
 | 13 | Full playtests & fixes | Pending | 3 runs + T12 pending |

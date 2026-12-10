@@ -11,6 +11,10 @@
 [ext_resource type="Script" uid="uid://cdbjpoyy0ib7y" path="res://scripts/world/river_section.gd" id="9_gq5oa"]
 [ext_resource type="PackedScene" uid="uid://c7v2f363321vj" path="res://scenes/world/dock.tscn" id="10_74f0n"]
 [ext_resource type="PackedScene" uid="uid://cxm6khip7ux5g" path="res://scenes/picnic/picnic.tscn" id="11_b4rin"]
+[ext_resource type="PackedScene" uid="uid://cfk5ehf83r5uf" path="res://scenes/world/section_meadow.tscn" id="12_45yjx"]
+[ext_resource type="PackedScene" uid="uid://ch20t44lr2bes" path="res://scenes/world/section_pine_bend.tscn" id="13_3blqc"]
+[ext_resource type="PackedScene" uid="uid://bhr6fntwm2ibv" path="res://scenes/world/section_rapids.tscn" id="14_nm7t4"]
+[ext_resource type="PackedScene" uid="uid://bog0outg5f072" path="res://scenes/world/section_golden_hour.tscn" id="15_gq5oa"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ykotk"]
 sky_top_color = Color(0.18431373, 0.5411765, 0.9098039, 1)
@@ -208,3 +212,13 @@ queue_critter_ids = Array[String](["whale", "bee"])
 
 [node name="PicnicArea" parent="." unique_id=444490421 instance=ExtResource("11_b4rin")]
 transform = Transform3D(0.9519118, 0, -0.3063722, 0, 1, 0, 0.3063722, 0, 0.9519118, -1.1455889, 0, -431.23325)
+
+[node name="Dressing" type="Node3D" parent="." unique_id=2137197565]
+
+[node name="SectionMeadow" parent="Dressing" unique_id=2044986054 instance=ExtResource("12_45yjx")]
+
+[node name="SectionPineBend" parent="Dressing" unique_id=1878140965 instance=ExtResource("13_3blqc")]
+
+[node name="SectionRapids" parent="Dressing" unique_id=373450498 instance=ExtResource("14_nm7t4")]
+
+[node name="SectionGoldenHour" parent="Dressing" unique_id=1626781453 instance=ExtResource("15_gq5oa")]

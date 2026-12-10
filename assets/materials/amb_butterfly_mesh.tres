@@ -1,0 +1,10 @@
+[gd_resource type="QuadMesh" format=3 uid="uid://fx02urojb1jj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tnr2y"]
+shading_mode = 0
+albedo_color = Color(1, 0.9137255, 0.41960785, 1)
+billboard_mode = 1
+
+[resource]
+material = SubResource("StandardMaterial3D_tnr2y")
+size = Vector2(0.24, 0.18)

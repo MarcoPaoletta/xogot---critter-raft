@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bwsbpwhneg8kh"]
+
+[ext_resource type="Shader" uid="uid://doir6vt7qi0h6" path="res://assets/shaders/waterfall.gdshader" id="1_3ywct"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_3ywct")
+shader_parameter/water_color = Color(0.42, 0.88, 0.9, 0.95)
+shader_parameter/foam_color = Color(0.95, 0.99, 1, 1)
+shader_parameter/scroll_speed = 2.4

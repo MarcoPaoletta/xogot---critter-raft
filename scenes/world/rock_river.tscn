@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://blqt8m0mgef7h"]
+
+[ext_resource type="PackedScene" uid="uid://bccyen8h5kxkw" path="res://assets/gobkit/nature/Rock001.glb" id="1_ludxi"]
+[ext_resource type="Material" uid="uid://bnmdfedjgwgjp" path="res://assets/materials/raft_wake.tres" id="2_311lp"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_j3au1"]
+size = Vector2(3.6, 3.6)
+orientation = 1
+
+[node name="RiverRock" type="Node3D" unique_id=1489216979]
+
+[node name="Model" parent="." unique_id=254567452 instance=ExtResource("1_ludxi")]
+transform = Transform3D(0.0065, 0, 0, 0, 0.0065, 0, 0, 0, 0.0065, 0, -0.35, 0)
+
+[node name="FoamRing" type="MeshInstance3D" parent="." unique_id=925481216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+material_override = ExtResource("2_311lp")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_j3au1")

@@ -257,6 +257,8 @@ func _process(delta: float) -> void:
 		_next_hop_timer -= delta
 		if _next_hop_timer <= 0.0 and queue_critters.size() > 0:
 			_begin_next_hop()
+	if held_critter != null and not is_instance_valid(held_critter):
+		held_critter = null
 	if held_critter != null and not _hopping_in:
 		_update_held_transform()
 	if _waiting_for_settle:
@@ -329,7 +331,8 @@ func _compute_hover_world_pos() -> Vector3:
 
 
 func _update_held_transform() -> void:
-	if held_critter == null or raft == null:
+	if not is_instance_valid(held_critter) or raft == null:
+		held_critter = null
 		return
 	var hover_pos: Vector3 = _compute_hover_world_pos()
 	held_critter.global_position = hover_pos

@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://ch20t44lr2bes"]
+
+[ext_resource type="MultiMesh" uid="uid://8ltht7a2want" path="res://assets/materials/mm_s2_trees_high.res" id="1_drhr5"]
+[ext_resource type="MultiMesh" uid="uid://d254ersda3icu" path="res://assets/materials/mm_s2_trees_med.res" id="2_df5k8"]
+[ext_resource type="MultiMesh" uid="uid://dtlrhnsd0lepo" path="res://assets/materials/mm_s2_cliffs.res" id="3_drsej"]
+[ext_resource type="MultiMesh" uid="uid://lwh74a3b2ewu" path="res://assets/materials/mm_s2_bushes.res" id="4_e12oe"]
+[ext_resource type="Material" uid="uid://obkyxeffu1ep" path="res://assets/materials/amb_needles_proc.tres" id="5_qr3ab"]
+[ext_resource type="QuadMesh" uid="uid://dife85m1nydp4" path="res://assets/materials/amb_needle_mesh.tres" id="6_uyctn"]
+[ext_resource type="PackedScene" uid="uid://bu6vksr7ulpmd" path="res://assets/gobkit/nature/Cliff003.glb" id="7_46w2y"]
+[ext_resource type="Material" uid="uid://bwsbpwhneg8kh" path="res://assets/materials/waterfall_mat.tres" id="8_kvdmf"]
+[ext_resource type="PackedScene" uid="uid://blqt8m0mgef7h" path="res://scenes/world/rock_river.tscn" id="9_q7de3"]
+[ext_resource type="PackedScene" uid="uid://cp121hfepab1f" path="res://assets/gobkit/nature/Cloud002.glb" id="10_pyr6x"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_2nb1h"]
+size = Vector2(3.8, 7.2)
+
+[node name="SectionPineBendDressing" type="Node3D" unique_id=1878140965]
+
+[node name="ScatterTreesHigh" type="MultiMeshInstance3D" parent="." unique_id=283701078]
+cast_shadow = 0
+visibility_range_end = 160.0
+multimesh = ExtResource("1_drhr5")
+
+[node name="ScatterTreesMed" type="MultiMeshInstance3D" parent="." unique_id=1168082582]
+cast_shadow = 0
+visibility_range_end = 160.0
+multimesh = ExtResource("2_df5k8")
+
+[node name="ScatterCliffs" type="MultiMeshInstance3D" parent="." unique_id=254235971]
+cast_shadow = 0
+visibility_range_end = 160.0
+multimesh = ExtResource("3_drsej")
+
+[node name="ScatterBushes" type="MultiMeshInstance3D" parent="." unique_id=498572752]
+cast_shadow = 0
+visibility_range_end = 90.0
+multimesh = ExtResource("4_e12oe")
+
+[node name="PineNeedles" type="GPUParticles3D" parent="." unique_id=1059376743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 6, -178)
+cast_shadow = 0
+visibility_range_end = 95.0
+amount = 30
+lifetime = 5.5
+visibility_aabb = AABB(-24, -4, -60, 48, 12, 120)
+process_material = ExtResource("5_qr3ab")
+draw_pass_1 = ExtResource("6_uyctn")
+
+[node name="Waterfall" type="Node3D" parent="." unique_id=1227908523]
+transform = Transform3D(0.7730655, 0, 0.63432616, 0, 1, 0, -0.63432616, 0, 0.7730655, 12.127665, 0, -152.2738)
+
+[node name="CliffBehind" parent="Waterfall" unique_id=93647506 instance=ExtResource("7_46w2y")]
+transform = Transform3D(0.015, 0, 0, 0, 0.016, 0, 0, 0, 0.015, -1.5, -0.5, 0)
+
+[node name="StreamQuad" type="MeshInstance3D" parent="Waterfall" unique_id=1450379657]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.5, 3.2, 0.2)
+material_override = ExtResource("8_kvdmf")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_2nb1h")
+
+[node name="PineRock1" parent="." unique_id=1489216979 instance=ExtResource("9_q7de3")]
+transform = Transform3D(0.892708, 0, 0.3249191, 0, 0.95, 0, -0.3249191, 0, 0.892708, 15, 0, -138)
+
+[node name="PineRock2" parent="." unique_id=350620859 instance=ExtResource("9_q7de3")]
+transform = Transform3D(0.8043466, 0, -0.67492694, 0, 1.05, 0, 0.67492694, 0, 0.8043466, -13.5, 0, -184)
+
+[node name="PineRock3" parent="." unique_id=634645496 instance=ExtResource("9_q7de3")]
+transform = Transform3D(0.44999996, 0, 0.7794229, 0, 0.9, 0, -0.7794229, 0, 0.44999996, 20.5, 0, -214)
+
+[node name="PineCloud1" parent="." unique_id=764505185 instance=ExtResource("10_pyr6x")]
+transform = Transform3D(0.035453077, 0, 0.006251334, 0, 0.03, 0, -0.006251334, 0, 0.035453077, 8, 26, -188)

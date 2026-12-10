@@ -1,0 +1,13 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://obkyxeffu1ep"]
+
+[resource]
+emission_shape = 3
+emission_box_extents = Vector3(16, 5, 50)
+direction = Vector3(0, -1, 0)
+spread = 35.0
+initial_velocity_min = 0.5
+initial_velocity_max = 1.2
+gravity = Vector3(0, -0.8, 0)
+scale_min = 0.7
+scale_max = 1.2
+color = Color(0.3019608, 0.4862745, 0.24705882, 1)
