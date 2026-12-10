@@ -73,28 +73,34 @@ func _ready() -> void:
 			wav.loop_begin = 0
 			wav.loop_end = wav.data.size() >> 1
 
-	if _amb_river != null:
-		_amb_river.stream = _amb_river_stream
-		_amb_river.play()
-	if _amb_rapids != null:
-		_amb_rapids.stream = _amb_rapids_stream
-		_amb_rapids.play()
-	if _amb_birds != null:
-		_amb_birds.stream = _amb_birds_stream
-		_amb_birds.play()
-	if _amb_crickets != null:
-		_amb_crickets.stream = _amb_crickets_stream
-		_amb_crickets.play()
-
 	if _fanfare_player != null:
 		_fanfare_player.stream = _music_fanfare_stream
 		_fanfare_player.finished.connect(_on_fanfare_finished)
 
 	_apply_volumes()
-	play_river_music()
+	# On Web browsers, defer playback until the first user gesture (play_river_music on Play click)
+	if not OS.has_feature("web"):
+		_start_ambience_players()
+		play_river_music()
+
+
+func _start_ambience_players() -> void:
+	if _amb_river != null and not _amb_river.playing:
+		_amb_river.stream = _amb_river_stream
+		_amb_river.play()
+	if _amb_rapids != null and not _amb_rapids.playing:
+		_amb_rapids.stream = _amb_rapids_stream
+		_amb_rapids.play()
+	if _amb_birds != null and not _amb_birds.playing:
+		_amb_birds.stream = _amb_birds_stream
+		_amb_birds.play()
+	if _amb_crickets != null and not _amb_crickets.playing:
+		_amb_crickets.stream = _amb_crickets_stream
+		_amb_crickets.play()
 
 
 func play_river_music() -> void:
+	_start_ambience_players()
 	if _fanfare_player != null and _fanfare_player.playing:
 		_fanfare_player.stop()
 	if _music_player != null:

@@ -176,20 +176,17 @@ func _wire_ui_signals() -> void:
 
 
 func _warm_up_and_boot() -> void:
+	var is_web: bool = OS.has_feature("web")
 	if fade_rect != null:
-		fade_rect.visible = true
-		fade_rect.modulate.a = 1.0
-	if fx_pool != null:
+		fade_rect.visible = false
+		fade_rect.modulate.a = 0.0
+	if fx_pool != null and not is_web:
 		fx_pool.warm_up()
 	_position_raft_at(0.0, true)
 	if title_ui == null or auto_start_gameplay:
 		_enter_gameplay_direct()
 	else:
 		_enter_title_state()
-	if fade_rect != null:
-		var tw: Tween = create_tween()
-		tw.tween_property(fade_rect, "modulate:a", 0.0, 0.35).set_trans(Tween.TRANS_SINE)
-		tw.tween_callback(func() -> void: fade_rect.visible = false)
 
 
 func _enter_title_state() -> void:

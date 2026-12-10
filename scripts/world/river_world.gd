@@ -50,6 +50,10 @@ func _ready() -> void:
 	world_env = get_node_or_null("WorldEnvironment") as WorldEnvironment
 	if world_env != null and world_env.environment != null:
 		_env = world_env.environment.duplicate() as Environment
+		if OS.has_feature("web"):
+			# WebGL2 (gl_compatibility) Safari/Chrome safety: avoid extra post-process FBO blit black screens
+			_env.adjustment_enabled = false
+			_env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 		world_env.environment = _env
 		if _env.sky != null and _env.sky.sky_material is ProceduralSkyMaterial:
 			_sky_mat = (_env.sky.sky_material as ProceduralSkyMaterial).duplicate() as ProceduralSkyMaterial

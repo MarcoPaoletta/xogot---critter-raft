@@ -297,19 +297,24 @@ jolt_physics_3d/simulation/position_steps=4
 jolt_physics_3d/simulation/penetration_slop=0.02
 jolt_physics_3d/simulation/speculative_contact_distance=0.02
 common/physics_interpolation=true
+3d/physics_engine.web="DEFAULT"
+common/physics_ticks_per_second.web=60
+common/physics_interpolation.web=false
 
 [rendering]
 
 renderer/rendering_method="mobile"
+textures/vram_compression/import_s3tc_bptc=true
 textures/vram_compression/import_etc2_astc=true
 lights_and_shadows/directional_shadow/size=2048
 anti_aliasing/quality/msaa_3d=1
+anti_aliasing/quality/msaa_3d.web=0
 
 [xogot]
 
 project/editorState=[{
-"column": 0,
-"line": 0,
+"column": 13,
+"line": 8,
 "path": "res://scripts/core/drop_controller.gd",
 "transient": true,
 "type": "file"
@@ -317,3 +322,4 @@ project/editorState=[{
 project/shaderEditorState=[]
 project/breakpoints={}
 project/disabled_breakpoints={}
+project/xogot_game_id="7688_critter-raft"

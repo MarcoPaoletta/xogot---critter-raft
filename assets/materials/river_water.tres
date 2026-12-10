@@ -1,7 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://dyjsfdypnc6h2"]
 
 [ext_resource type="Shader" uid="uid://dvaw264mfn1sd" path="res://assets/shaders/river_water.gdshader" id="1_xuw22"]
-[ext_resource type="Texture2D" uid="uid://mmv6f7tx1or7" path="res://assets/materials/water_noise.tres" id="2_05p5i"]
+[ext_resource type="Texture2D" path="res://assets/materials/water_noise.png" id="2_05p5i"]
 
 [resource]
 render_priority = 0
