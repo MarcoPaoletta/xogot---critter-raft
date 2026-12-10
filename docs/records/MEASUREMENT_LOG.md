@@ -25,10 +25,10 @@ The numbers of the video for this build. Fill as you go, from tools and files, n
 | Step 2: Critter scenes (12) + T4 & T5 | 2026-12-09 23:34 -0300 | 0:14 |
 | Step 3: Raft and floater + T1 | 2026-12-09 23:50 -0300 | 0:30 |
 | Step 4: Drop mechanic (First playable: dock 1 with 4 critters) | 2026-12-09 23:59 -0300 | 0:39 |
-| Step 5: River & sections blockout + T2 & T3 | *(in progress)* | |
-| Step 6: Balance meter, lean, curve lean & events | | |
-| Step 7: Falls, swimmers, queues & score (T6) | | |
-| Step 8: Picnic ending (3 tiers) + T7 & T8 | | |
+| Step 5: River & sections blockout + T2 & T3 | 2026-12-10 00:16 -0300 | 0:56 |
+| Step 6: Balance meter, lean, curve lean & events | 2026-12-10 00:16 -0300 | 0:56 |
+| Step 7: Falls, swimmers, queues & score (T6) | 2026-12-10 00:16 -0300 | 0:56 |
+| Step 8: Picnic ending (3 tiers) + T7 & T8 | *(in progress)* | |
 | Step 9: Section dressing, lighting & concept match | | |
 | Step 10: UI, portraits, font, touch + T9 & T10 | | |
 | Step 11: Audio (music, ambience, SFX) | | |

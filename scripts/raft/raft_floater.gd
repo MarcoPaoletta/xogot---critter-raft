@@ -203,7 +203,7 @@ func _physics_process(delta: float) -> void:
 
 	heave_vel_m += heave_acc * delta
 	heave_m += heave_vel_m * delta
-	heave_m = clampf(heave_m, -0.22, 0.25)
+	heave_m = clampf(heave_m, -0.16, 0.25)
 
 	_apply_raft_transform()
 

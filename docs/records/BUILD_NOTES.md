@@ -53,3 +53,14 @@ Decisions, measurements, tuning values, and video moments logged throughout the 
 - Authored modular FX scenes (`scenes/fx/dust.tscn`, `splash.tscn`, `spray.tscn`, `confetti.tscn`, `wiggle_marks.tscn`), zero-allocation `FxPool`, `scenes/camera/camera_rig.tscn`, `DropController` (dock queue, 0.4 s hop arc into hand, 70% translucent ghost + cyan rim glow + `HeldRing`, green/orange `LandingShadow` disc 1 cm above raycast hit, 45° tweened rotation, 0.9 m zero-velocity release, elastic squash, dust burst, sympathetic tower wiggle, settle detection, bell ring + cast-off), `scenes/world/river_world.tscn` (475 m `RiverPath`, baked `WaterMesh` & `BanksMesh`, 4 `RiverSection` nodes, 4 `RiverDock` instances), and `scenes/main.tscn` (set as `run/main_scene`).
 - **Visual catch & fix:** First screenshot revealed inverted winding order on `WaterMesh` & `BanksMesh`; flipped triangle winding to face `+Y` and verified crisp turquoise river with white foam banks (`docs/records/evidence/step4_drop_held.png`, `docs/records/evidence/step4_drop_sailing.png`).
 - **First Playable verified:** All 4 Dock 1 critters (`hippo`, `corgi`, `goat`, `duck`) aim, rotate, drop with landing shadow + squash + dust, reach `2.58 m` tower height, ring dock bell, and cast off into sailing with zero runtime errors.
+
+## Steps 5–7: Sailing, Lean, Rapids Events, Falls, Swimmers & T2/T3/T6 (2026-12-10 00:16 -0300)
+
+- Enabled `vertex_color_is_srgb = true` on `river_banks_mat.tres` so grassy banks read rich meadow green.
+- **Repair round 2 (sailing physics & overboard detection):**
+  - Added Galilean-invariant linear damping in `critter.gd::_integrate_forces` (`phys_state.linear_velocity += reference_velocity * (linear_damp * step)`) so critters resting on the moving raft feel zero artificial headwind while relative wobble remains damped.
+  - Fixed overboard check in `game_controller.gd`: critters sitting squarely inside the deck bounds no longer trigger `global_position.y < 0.10` during heavy-load wave troughs; clamped `RaftFloater` heave minimum to `-0.16 m` so the deck never dips underwater.
+  - Disabled physics interpolation on `CameraRig` so smooth `_process` follow produces zero engine warnings.
+- **T2 PASS:** 12-critter tower sailed Section 1 for 30 s with no lean (`12/12` survived, `0` fell).
+- **T3 PASS:** Rapids no-lean dropped `10/12` (real challenge); balanced 9-critter tower with active leaning survived `9/9` (`docs/records/evidence/step5_sailing_rapids.png`).
+- **T6 PASS:** Overboard `corgi` splashed, entered `SWIMMING` beside the raft, and rejoined the END of Dock 2's queue (`docs/records/evidence/step7_swimmer_rejoin.png`).

@@ -564,12 +564,19 @@ func _physics_process(delta: float) -> void:
 				_begin_picnic()
 
 	# Update raft path pose & yaw rate
+	var raft_vel := Vector3.ZERO
 	if river_world != null and (state == GameState.SAILING or state == GameState.DOCKING):
 		var pose: Dictionary = river_world.sample_path(river_distance)
 		var yaw: float = float(pose["yaw"])
 		var yaw_rate: float = wrapf(yaw - _prev_yaw, -PI, PI) / maxf(delta, 0.0001)
 		_prev_yaw = yaw
+		var fwd: Vector3 = pose["forward"]
+		raft_vel = fwd * current_speed
 		floater.set_pose_from_path(pose["position"], yaw, current_speed, yaw_rate)
+
+	for c in active_critters:
+		if is_instance_valid(c):
+			c.reference_velocity = raft_vel
 
 	# Compute tower mass, CoM, height, and detect overboard critters
 	_update_tower_and_overboard(delta)
@@ -681,10 +688,10 @@ func _update_tower_and_overboard(_delta: float) -> void:
 		if c.state != Critter.State.STACKED and c.state != Critter.State.FALLING:
 			continue
 		var local_p: Vector3 = raft.to_local(c.global_position)
-		var outside_deck: bool = absf(local_p.x) > 1.80 or absf(local_p.z) > 1.40
+		var outside_deck: bool = absf(local_p.x) > 1.75 or absf(local_p.z) > 1.38
 		var below_deck: bool = local_p.y < -0.05 # more than 0.3 m below deck top 0.25
 		var hit_water: bool = c.global_position.y < 0.10
-		if not god_mode and ((below_deck and outside_deck) or hit_water):
+		if not god_mode and ((outside_deck and (below_deck or hit_water)) or local_p.y < -0.45):
 			fell_now.append(c)
 			continue
 		if c.state == Critter.State.STACKED:
@@ -821,24 +828,27 @@ func jump_to_dock(dock_num: int) -> void:
 func _spawn_prebuilt_tower(ids: Array[String]) -> void:
 	if raft == null or drop_controller == null:
 		return
-	# Place critters cleanly in balanced centered slots matching T1 stability geometry
-	var slots := [
-		[Vector3( 0.00, 0.254,  0.00), 0.0],
-		[Vector3( 0.00, 1.016,  0.00), 0.0],
-		[Vector3( 0.78, 0.254,  0.00), 0.0],
-		[Vector3( 0.00, 1.658,  0.00), 0.0],
-		[Vector3( 0.00, 0.254, -0.88), 0.0],
-		[Vector3( 0.00, 2.280,  0.00), 0.0],
-		[Vector3( 0.00, 2.792,  0.00), 0.0],
-		[Vector3(-0.92, 0.254,  0.00), 0.0],
-		[Vector3( 0.78, 0.936,  0.00), 0.0],
-		[Vector3(-0.92, 0.936,  0.00), 0.0],
-		[Vector3( 0.00, 0.254,  0.81), 90.0],
-		[Vector3( 0.00, 1.016, -0.88), 0.0],
-	]
+	# Map each critter ID to its balanced CoM=0 tower slot (heavy boxes at base, light on top)
+	var id_slots := {
+		"hippo":     [Vector3( 0.00, 0.252,  0.00), 0.0],
+		"corgi":     [Vector3( 0.00, 1.014,  0.00), 0.0],
+		"red_panda": [Vector3( 0.00, 1.656,  0.00), 0.0],
+		"owl":       [Vector3( 0.00, 2.278,  0.00), 0.0],
+		"duck":      [Vector3( 0.00, 2.790,  0.00), 0.0],
+		"rhino":     [Vector3( 0.00, 0.252, -0.88), 0.0],
+		"bee":       [Vector3( 0.00, 1.014, -0.88), 0.0],
+		"whale":     [Vector3( 0.00, 0.252,  0.76), 0.0],
+		"boar":      [Vector3(-0.92, 0.252,  0.00), 0.0],
+		"rat":       [Vector3(-0.92, 0.934,  0.00), 0.0],
+		"goat":      [Vector3( 0.78, 0.252,  0.00), 0.0],
+		"seal":      [Vector3( 0.78, 0.934,  0.00), 0.0],
+	}
+	# If red_panda isn't spawned yet (e.g. jump to dock 2 with only dock 1 critters), drop duck onto corgi
+	var has_red: bool = ids.has("red_panda")
+	var has_owl: bool = ids.has("owl")
 	var yaw_b := Basis(Vector3.UP, floater.base_yaw_rad)
-	for i in range(ids.size()):
-		var packed: PackedScene = drop_controller.get_critter_scene(ids[i])
+	for id in ids:
+		var packed: PackedScene = drop_controller.get_critter_scene(id)
 		if packed == null:
 			continue
 		var c: Critter = packed.instantiate() as Critter
@@ -846,8 +856,10 @@ func _spawn_prebuilt_tower(ids: Array[String]) -> void:
 			critters_container.add_child(c)
 		else:
 			add_child(c)
-		var slot: Array = slots[i % slots.size()]
+		var slot: Array = id_slots.get(id, [Vector3(0.0, 0.252, 0.0), 0.0])
 		var lp: Vector3 = slot[0]
+		if id == "duck" and not has_red and not has_owl:
+			lp = Vector3(0.00, 1.656, 0.00)
 		var lyaw: float = deg_to_rad(float(slot[1]))
 		c.global_position = floater.base_position + yaw_b * lp
 		c.global_rotation = Vector3(0.0, floater.base_yaw_rad + lyaw, 0.0)

@@ -65,6 +65,7 @@ var _swim_slot_index: int = 0
 var _swim_phase: float = 0.0
 var _base_linear_damp: float = 0.2
 var _base_angular_damp: float = 1.2
+var reference_velocity: Vector3 = Vector3.ZERO # Raft translational velocity for Galilean-invariant damping
 
 
 func _ready() -> void:
@@ -347,13 +348,18 @@ func _integrate_forces(phys_state: PhysicsDirectBodyState3D) -> void:
 	if best_y > 0.35:
 		_has_support_contact = true
 		_surface_tilt_rad = acos(clampf(_surface_normal.y, -1.0, 1.0))
+	# Galilean-invariant linear damping: cancel artificial world-space drag against the raft's
+	# smooth forward motion so critters don't feel a fake headwind while sailing (damping still damps relative wobble).
+	if state == State.STACKED and not is_god_frozen and reference_velocity.length_squared() > 0.0001:
+		phys_state.linear_velocity += reference_velocity * (linear_damp * phys_state.step)
 	# Static rolling/settling resistance (Jolt has no rolling_friction material property):
 	# On calm surfaces (< 3.0 deg tilt) when nearly at rest, damp micro-roll & micro-jitter
 	# so stacked towers and round critters (Bee, Whale, Rat) don't creep on moored ripples.
 	# Releases completely on real waves/rapids (> 3.0 deg) or active drops.
 	if state == State.STACKED and _has_support_contact and not is_god_frozen:
 		var calm_tilt_deg: float = rad_to_deg(_surface_tilt_rad)
-		if calm_tilt_deg < 3.0 and phys_state.angular_velocity.length() < 0.35 and phys_state.linear_velocity.length() < 0.25:
+		var rel_vel: Vector3 = phys_state.linear_velocity - reference_velocity
+		if calm_tilt_deg < 3.0 and phys_state.angular_velocity.length() < 0.35 and rel_vel.length() < 0.25:
 			var damp_k: float = 0.0 if (is_slippery and calm_tilt_deg >= 2.2) else 32.0
 			if damp_k > 0.0:
 				var factor: float = clampf(1.0 - damp_k * phys_state.step, 0.0, 1.0)

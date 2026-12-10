@@ -33,3 +33,15 @@ PLAN LIMITS NOT READABLE by this tool and no reading given: stop before building
 | **All conversations** | 89 | 436,596 | 0 | 10,974,227 | 108,095 | 33,842 | | |
 
 After Step 3: T1, T4, T5 all PASS
+
+## step4_first_playable
+Snapshot at 2026-12-10 03:00 UTC (00:00 -0300 local). Conversations counted from 2026-12-09T23:20:00-03:00.
+
+PLAN LIMITS NOT READABLE by this tool and no reading given: stop before building and ask Marco for a screenshot of the Antigravity model selector, Five Hour and Weekly Limit Remaining, then run again with --five-hour and --weekly.
+
+| Conversation | Generations | Input | Cache write | Cache read | Output (thinking incl.) | Thinking | Created | Last change |
+| :-- | --: | --: | --: | --: | --: | --: | :-- | :-- |
+| antigravity-cli cbee3dc9 | 103 | 503,606 | 0 | 14,961,039 | 150,427 | 39,116 | 2026-12-10 00:00 | 2026-12-10 00:00 |
+| **All conversations** | 103 | 503,606 | 0 | 14,961,039 | 150,427 | 39,116 | | |
+
+First playable achieved: Dock 1 with 4 critters droppable, squash/dust/shadow/cast-off verified

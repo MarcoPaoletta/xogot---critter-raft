@@ -48,6 +48,7 @@ var _camera: Camera3D = null
 
 
 func _ready() -> void:
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	_camera = get_node_or_null("Camera3D") as Camera3D
 
 

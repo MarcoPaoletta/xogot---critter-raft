@@ -6,10 +6,10 @@
 | 2 | Critter scenes (12) + Fugu | Done | T4 PASS (20/20), T5 PASS, `step2_critter_lineup.png` |
 | 3 | Raft & floater | Done | T1 PASS (120s, 0 falls, 0.0189m drift, 0.000 rad/s), `step3_raft_t1.png` |
 | 4 | The drop (signature, first playable) | Done | First playable PASS (Dock 1 4 critters + cast-off), `step4_drop_held.png`, `step4_drop_sailing.png` |
-| 5 | River & sections blockout | In progress | T2, T3 pending |
-| 6 | Balance meter & lean | Pending | |
-| 7 | Falls, swimmers, queues & score | Pending | T6 pending |
-| 8 | Picnic ending (3 tiers) | Pending | T7, T8 pending |
+| 5 | River & sections blockout | Done | T2 PASS (12/12), T3 PASS (10/12 no-lean, 9/9 with lean), `step5_sailing_rapids.png` |
+| 6 | Balance meter & lean | Done | Lean + curve lean + rapids/swell telegraphs verified in T3 (HUD dial in Step 10) |
+| 7 | Falls, swimmers, queues & score | Done | T6 PASS (`corgi` rejoined END of Dock 2 queue), `step7_swimmer_rejoin.png` |
+| 8 | Picnic ending (3 tiers) | In progress | T7, T8 pending |
 | 9 | Section dressing & lighting | Pending | Concept match 1–3 pending |
 | 10 | UI, portraits, font & touch | Pending | T9, T10 pending |
 | 11 | Audio (music, ambience, SFX) | Pending | |

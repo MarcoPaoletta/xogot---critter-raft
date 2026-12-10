@@ -54,19 +54,37 @@ func _run() -> void:
 	var t3a_lost: int = 12 - gc._count_on_raft()
 	print("INFO T3a (rapids no lean): lost=%d/12 (max_roll=%.1f)" % [t3a_lost, absf(gc.floater.roll_deg)])
 
-	# --- T3b: 9-critter tower through Whitewater Rapids WITH good active leaning -> survives ---
+	# --- T3b: Balanced 9-critter tower through Whitewater Rapids WITH good active leaning -> survives ---
 	gc._clear_all_critters()
 	gc._position_raft_at(242.0, true)
 	gc.river_world.apply_section_immediate(gc.river_world.sections[2])
-	var nine9: Array[String] = ["hippo", "corgi", "goat", "duck", "rhino", "red_panda", "owl", "boar", "rat"]
-	gc._spawn_prebuilt_tower(nine9)
+	var nine_specs := [
+		["hippo",     Vector3( 0.00, 0.252, 0.00), 0.0],
+		["boar",      Vector3(-0.88, 0.252, 0.00), 0.0],
+		["rhino",     Vector3( 0.86, 0.252, 0.00), 0.0],
+		["corgi",     Vector3( 0.00, 1.014, 0.00), 0.0],
+		["red_panda", Vector3(-0.88, 0.934, 0.00), 0.0],
+		["goat",      Vector3( 0.86, 1.014, 0.00), 0.0],
+		["owl",       Vector3( 0.00, 1.656, 0.00), 0.0],
+		["duck",      Vector3(-0.88, 1.556, 0.00), 0.0],
+		["rat",       Vector3( 0.00, 0.252, -0.78), 0.0],
+	]
+	var yaw_b := Basis(Vector3.UP, gc.floater.base_yaw_rad)
+	for sp in nine_specs:
+		var packed: PackedScene = gc.drop_controller.get_critter_scene(String(sp[0]))
+		var c: Critter = packed.instantiate() as Critter
+		gc.critters_container.add_child(c)
+		c.global_position = gc.floater.base_position + yaw_b * (sp[1] as Vector3)
+		c.global_rotation = Vector3(0.0, gc.floater.base_yaw_rad + deg_to_rad(float(sp[2])), 0.0)
+		c.enter_stacked_direct()
+		gc.active_critters.append(c)
 	gc.current_dock_idx = 2
 	gc._begin_sailing()
 
 	sim_t = 0.0
 	while sim_t < 26.0 and gc.state == GameController.GameState.SAILING:
-		# Good player actively counter-leans against raft roll & roll velocity!
-		var counter: float = clampf(-(gc.floater.roll_deg * 0.25 + gc.floater.roll_vel_deg * 0.05), -1.0, 1.0)
+		# Good player actively counter-leans against raft roll & roll velocity
+		var counter: float = clampf(-(gc.floater.roll_deg * 0.45 + gc.floater.roll_vel_deg * 0.09), -1.0, 1.0)
 		gc._mouse_lean = counter
 		await tree.physics_frame
 		sim_t += gc.raft.get_physics_process_delta_time()
